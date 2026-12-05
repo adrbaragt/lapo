@@ -116,6 +116,18 @@
         <div class="grid" id="countList"></div>
       </fieldset>
 
+      <fieldset>
+        <legend>🎯 Entraînement adaptatif</legend>
+        <div class="grid" style="align-items:center">
+          <div class="chk">
+            <input type="checkbox" id="adaptive" checked>
+            <label for="adaptive">Priorité à mes erreurs</label>
+          </div>
+          <button class="link-btn" id="resetProg" type="button">Réinitialiser la progression</button>
+        </div>
+        <div class="tiny" id="progStatus" style="margin-top:8px"></div>
+      </fieldset>
+
       <button class="btn-start" id="startBtn" type="button">Démarrer</button>
       <div class="warn" id="configWarn"></div>
     </div>
@@ -228,12 +240,40 @@ document.getElementById("subtitle").textContent =
 document.getElementById("allVoc").onclick=()=>document.querySelectorAll("#vocList input").forEach(i=>i.checked=true);
 document.getElementById("noneVoc").onclick=()=>document.querySelectorAll("#vocList input").forEach(i=>i.checked=false);
 
+/* ---- progression adaptative (localStorage, 100% local) ---- */
+const STORE_KEY = "vocab9e.progress.v1";
+function loadStats(){ try{ return JSON.parse(localStorage.getItem(STORE_KEY)||"{}")||{}; }catch(e){ return {}; } }
+let STATS = loadStats();
+function saveStats(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(STATS)); }catch(e){} }
+function wordId(e){ return (e.lemme||e.forme||"")+"|"+(e.traduction_fr||""); }
+function weightOf(e){ const s=STATS[wordId(e)]; if(!s||typeof s.w!=="number") return 1; return Math.min(Math.max(s.w,1),32); }
+function recordAnswer(e, ok){ const id=wordId(e); const s=STATS[id]||(STATS[id]={w:1,c:0,e:0});
+  if(ok){ s.w=Math.max(1,(s.w||1)/2); s.c=(s.c||0)+1; } else { s.w=Math.min(32,(s.w||1)*2); s.e=(s.e||0)+1; }
+  s.t=Date.now(); saveStats(); }
+function trackedCount(){ return Object.keys(STATS).length; }
+function weakCount(){ let n=0; for(const id in STATS){ if((STATS[id].w||1)>=4) n++; } return n; }
+function resetProgress(){ STATS={}; saveStats(); updateProgStatus(); }
+
+/* tirage SANS doublon, pondéré par weightOf → les mots ratés sortent davantage */
+function weightedSample(items, k, wt){
+  const pool=items.slice(), out=[];
+  while(out.length<k && pool.length){
+    let total=0; for(const it of pool) total+=wt(it);
+    let pick=pool.length-1;
+    if(total>0){ let r=Math.random()*total; for(let i=0;i<pool.length;i++){ r-=wt(pool[i]); if(r<=0){ pick=i; break; } } }
+    else { pick=Math.floor(Math.random()*pool.length); }
+    out.push(pool[pick]); pool.splice(pick,1);
+  }
+  return out;
+}
+
 /* ---- sélection courante ---- */
 function readConfig(){
   const vols=[...document.querySelectorAll("#vocList input:checked")].map(i=>+i.value);
   const typeKeys=[...document.querySelectorAll('#typeList input[name="type"]:checked')].map(i=>i.value).filter(v=>v!=="tous");
   const count=+(document.querySelector('input[name="count"]:checked')||{}).value||20;
-  return {vols,typeKeys,count};
+  const adaptive=document.getElementById("adaptive").checked;
+  return {vols,typeKeys,count,adaptive};
 }
 function filterPool(cfg){
   const cats=cfg.typeKeys.map(catByKey);
@@ -247,6 +287,10 @@ function makeDeck(cfg){
   // déduplique (lemme + traduction) pour éviter les répétitions exactes
   const seen=new Set(), uniq=[];
   for(const e of shuffle(pool.slice())){ const k=(e.lemme||e.forme)+"|"+e.traduction_fr; if(!seen.has(k)){seen.add(k);uniq.push(e);} }
+  if(cfg.adaptive && trackedCount()>0){
+    // privilégie les mots déjà ratés (poids) ; sans doublon dans la session
+    return weightedSample(uniq, cfg.count, weightOf);
+  }
   return uniq.slice(0, cfg.count);
 }
 function makeOptions(entry){
@@ -306,11 +350,13 @@ function askQuestion(){
 }
 function choose(btn,txt,correct){
   if(locked) return; locked=true;
+  const ok=(txt===correct);
+  recordAnswer(deck[idx], ok); // alimente l'entraînement adaptatif
   const optsBox=document.getElementById("opts");
   const btns=[...optsBox.querySelectorAll(".opt")];
   btns.forEach(b=>b.disabled=true);
   const fb=document.getElementById("feedback");
-  if(txt===correct){
+  if(ok){
     btn.classList.add("ok"); fb.textContent="✅ Bien !"; fb.className="feedback good";
     score++;
     later(next, 3000); // 3 s d'affichage avant la question suivante
@@ -334,7 +380,12 @@ function finish(){
 }
 
 document.getElementById("startBtn").onclick=startQuiz;
-document.getElementById("againBtn").onclick=()=>{ clearTimers(); show("config"); };
+document.getElementById("againBtn").onclick=()=>{ clearTimers(); updateProgStatus(); show("config"); };
+function updateProgStatus(){ const el=document.getElementById("progStatus"); if(!el) return; const t=trackedCount();
+  el.textContent = t===0 ? "Aucun historique : les questions sont tirées au hasard. Les mots ratés seront privilégiés ensuite."
+    : `${t} mot(s) suivis · ${weakCount()} fragile(s) — les ratés reviennent plus souvent.`; }
+document.getElementById("resetProg").onclick=()=>{ if(confirm("Effacer toute la progression ? Les mots ne seront plus privilégiés.")) resetProgress(); };
+updateProgStatus();
 document.addEventListener("keydown",e=>{
   if(screens.quiz.classList.contains("hidden")) return;
   if(locked||!["1","2","3","4"].includes(e.key)) return;
