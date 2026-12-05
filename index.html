@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<!-- iOS : comportement « app » plein écran + pas de détection d'appels -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Latin 9e">
+<meta name="format-detection" content="telephone=no,address=no,email=no">
+<title>Latin 9ᵉ — Vocabulaire</title>
+<style>
+  :root{
+    --bg:#0f172a; --card:#ffffff; --ink:#0f172a; --muted:#64748b;
+    --accent:#4338ca; --accent2:#6366f1; --ok:#16a34a; --okbg:#dcfce7;
+    --ko:#dc2626; --kobg:#fee2e2; --line:#e2e8f0; --pill:#eef2ff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:linear-gradient(160deg,#eef2ff 0%,#f8fafc 40%);
+    color:var(--ink); min-height:100vh; -webkit-tap-highlight-color:transparent;
+    /* iOS : pas de délai de tap 300ms, pas de zoom double-tap, pas de sur-défilement */
+    touch-action:manipulation; overscroll-behavior-y:none;
+    -webkit-user-select:none; user-select:none;
+  }
+  /* Les éléments interactifs n'héritent pas de la sélection texte */
+  button{ -webkit-tap-highlight-color:transparent; touch-action:manipulation; font-family:inherit; }
+  .wrap{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+  header{text-align:center;margin:8px 0 20px}
+  header .kicker{color:var(--accent);font-weight:700;letter-spacing:.08em;font-size:12px;text-transform:uppercase}
+  header h1{margin:4px 0 2px;font-size:26px}
+  header p{margin:0;color:var(--muted);font-size:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;
+        box-shadow:0 8px 30px rgba(15,23,42,.06);padding:20px;margin:16px 0}
+  fieldset{border:0;margin:0 0 18px;padding:0}
+  legend{font-weight:800;font-size:15px;margin:0 0 10px;padding:0;color:var(--ink)}
+  .grid{display:flex;flex-wrap:wrap;gap:8px}
+  .chk{position:relative}
+  .chk input{position:absolute;opacity:0;pointer-events:none}
+  .chk label{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border:1.5px solid var(--line);
+       border-radius:999px;background:#fff;cursor:pointer;font-size:14px;font-weight:600;user-select:none;transition:.12s}
+  .chk input:checked + label{background:var(--pill);border-color:var(--accent2);color:var(--accent)}
+  .chk label:hover{border-color:var(--accent2)}
+  .tiny{font-size:12px;color:var(--muted);font-weight:600;margin-left:6px}
+  .rowlinks{display:flex;gap:10px;margin-top:8px}
+  .link-btn{background:none;border:0;color:var(--accent2);font-weight:700;cursor:pointer;font-size:13px;padding:0}
+  .btn-start{display:block;width:100%;margin-top:6px;padding:20px;font-size:22px;font-weight:800;color:#fff;
+     background:linear-gradient(135deg,var(--accent),var(--accent2));border:0;border-radius:16px;cursor:pointer;
+     box-shadow:0 10px 24px rgba(67,56,202,.35)}
+  .btn-start:active{transform:translateY(1px)}
+  .warn{color:var(--ko);font-weight:700;font-size:14px;text-align:center;min-height:18px;margin-top:10px}
+  /* quiz */
+  .topbar{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-weight:700;font-size:14px;margin-bottom:6px}
+  .progress{height:8px;background:var(--line);border-radius:999px;overflow:hidden;margin:6px 0 18px}
+  .progress>i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0;transition:width .3s}
+  .latin{font-size:clamp(30px,9vw,52px);font-weight:800;text-align:center;margin:26px 0 4px;line-height:1.15}
+  .latin .pos{display:block;font-size:13px;color:var(--muted);font-weight:700;margin-bottom:6px;text-transform:uppercase;letter-spacing:.06em}
+  .think{text-align:center;color:var(--muted);font-weight:700;height:56px;display:flex;align-items:center;justify-content:center;gap:8px}
+  .dots i{width:8px;height:8px;background:var(--accent2);border-radius:50%;display:inline-block;margin:0 2px;animation:b 1s infinite}
+  .dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
+  @keyframes b{0%,100%{opacity:.2;transform:translateY(0)}50%{opacity:1;transform:translateY(-4px)}}
+  /* Accessibilité + économie CPU : aucune animation si l'utilisateur le demande */
+  @media (prefers-reduced-motion: reduce){
+    .dots i{animation:none;opacity:.6}
+    .progress>i{transition:none}
+    .opt,.chk label{transition:none}
+  }
+  .opts{display:grid;gap:12px;margin-top:14px}
+  .opt{padding:16px;font-size:18px;font-weight:700;text-align:left;border:2px solid var(--line);border-radius:14px;
+       background:#fff;cursor:pointer;transition:.12s;color:var(--ink)}
+  .opt:hover:not(:disabled){border-color:var(--accent2)}
+  .opt:disabled{cursor:default}
+  .opt.ok{background:var(--okbg);border-color:var(--ok);color:#14532d}
+  .opt.ko{background:var(--kobg);border-color:var(--ko);color:#7f1d1d}
+  .feedback{text-align:center;font-weight:800;height:24px;margin-top:10px}
+  .feedback.good{color:var(--ok)} .feedback.bad{color:var(--ko)}
+  /* score */
+  .score{text-align:center}
+  .score .big{font-size:64px;font-weight:900;margin:6px 0}
+  .score .msg{font-size:18px;color:var(--muted);font-weight:700;margin-bottom:18px}
+  .hidden{display:none!important}
+  footer{text-align:center;color:var(--muted);font-size:12px;margin-top:24px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Vocabulaire latin</div>
+    <h1>Forum 9ᵉ</h1>
+    <p id="subtitle">Entraîne-toi sur les mots du manuel</p>
+  </header>
+
+  <!-- ============ ÉCRAN 1 : CONFIGURATION ============ -->
+  <section id="screen-config">
+    <div class="card">
+      <fieldset>
+        <legend>📚 Choix du vocabulaire</legend>
+        <div class="grid" id="vocList"></div>
+        <div class="rowlinks">
+          <button class="link-btn" id="allVoc" type="button">Tout cocher</button>
+          <button class="link-btn" id="noneVoc" type="button">Tout décocher</button>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>🏷️ Type de questions</legend>
+        <div class="grid" id="typeList"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>🔢 Nombre de questions</legend>
+        <div class="grid" id="countList"></div>
+      </fieldset>
+
+      <button class="btn-start" id="startBtn" type="button">Démarrer</button>
+      <div class="warn" id="configWarn"></div>
+    </div>
+  </section>
+
+  <!-- ============ ÉCRAN 2 : QUIZ ============ -->
+  <section id="screen-quiz" class="hidden">
+    <div class="card">
+      <div class="topbar"><span id="qCount">Question 1 / 20</span><span id="qType"></span></div>
+      <div class="progress"><i id="progBar"></i></div>
+      <div class="latin"><span class="pos" id="qPos"></span><span id="qLatin">…</span></div>
+      <div class="think" id="think"><span>Réfléchis…</span><span class="dots"><i></i><i></i><i></i></span></div>
+      <div class="opts hidden" id="opts"></div>
+      <div class="feedback" id="feedback"></div>
+    </div>
+  </section>
+
+  <!-- ============ ÉCRAN 3 : SCORE ============ -->
+  <section id="screen-score" class="hidden">
+    <div class="card score">
+      <p class="kicker" style="color:var(--accent);font-weight:700;letter-spacing:.08em;font-size:12px;text-transform:uppercase">Résultat</p>
+      <div class="big" id="scoreBig">0 / 0</div>
+      <div class="msg" id="scoreMsg"></div>
+      <button class="btn-start" id="againBtn" type="button">🔁 Recommencer</button>
+    </div>
+  </section>
+
+  <footer>Application autonome — données Forum 9ᵉ embarquées (fonctionne hors-ligne).</footer>
+</div>
+
+<script>
+const VOCAB = {"meta":{"source":"Vocabulaire latin — Forum 9e","description":"Dictionnaire latin-français extrait du vocabulaire Forum 9e (p. 6-25).","nb_entrees":231,"types":["nom","adjectif","verbe","adverbe","préposition","conjonction","interrogatif","nombre"],"note":"Les métadonnées (déclinaison, genre, conjugaison…) sont dérivées des désinences indiquées dans le manuel.","classe":"9e","annee":"9e","forum":"Forum 9e","regle_vocabulaire":"Chaque « Vocabulaire N » occupe 2 pages du manuel ; le premier commence p.6 pour Forum 9e => N = (page - 6) // 2 + 1.","champ_ajoute":"Chaque entrée porte « annee » (9e/10e) et « vocabulaire » (n° N).","couverture_vocabulaires":{"1":{"pages":[6,7],"present":true},"2":{"pages":[8,9],"present":true},"3":{"pages":[10,11],"present":true},"4":{"pages":[12,13],"present":true},"5":{"pages":[14,15],"present":true},"6":{"pages":[16,17],"present":true},"7":{"pages":[18,19],"present":true},"8":{"pages":[20,21],"present":true},"9":{"pages":[22,23],"present":true},"10":{"pages":[24,25],"present":true}}},"entrees":[{"type":"interrogatif","lemme":"-ne ?","note":"se soude au mot placé en tête de phrase (ex. Amasne dominum ? = Aimes-tu le maître ?)","traduction_fr":"est-ce que ?","page_source":17,"annee":"9e","vocabulaire":6,"forme":"-ne ?"},{"type":"conjonction","lemme":"-que","sous_type":"coordonnante","traduction_fr":"et","page_source":13,"annee":"9e","vocabulaire":4,"forme":"-que"},{"type":"préposition","lemme":"a / ab","régime":"ablatif","phrase":"a / ab + abl.","traduction_fr":"loin de ; de, depuis ; par (agent du passif)","page_source":[15,19],"annee":"9e","vocabulaire":[5,7],"forme":"a / ab + abl."},{"type":"verbe","lemme":"absum","conjugaison":"verbe composé de esse (défectif)","formes_principales":"absum, abes, abesse, afui (a / ab + abl.)","traduction_fr":"être absent (de), être loin (de)","page_source":16,"annee":"9e","vocabulaire":6,"forme":"absum, abes, abesse, afui (a / ab + abl.)"},{"type":"verbe","lemme":"accipio","conjugaison":"3e conjugaison","formes_principales":"accipio, -is, -ere, accepi, acceptum","traduction_fr":"recevoir de qqn (ab + abl.) ; apprendre que (+ prop. inf.)","page_source":22,"annee":"9e","vocabulaire":9,"forme":"accipio, -is, -ere, accepi, acceptum"},{"type":"préposition","lemme":"ad","régime":"accusatif","phrase":"ad + acc.","traduction_fr":"vers, auprès de","page_source":8,"annee":"9e","vocabulaire":2,"forme":"ad + acc."},{"type":"verbe","lemme":"adsum","conjugaison":"verbe composé de esse (défectif)","formes_principales":"adsum, ades, adesse, adfui (+ dat.)","traduction_fr":"être présent, être près de ; assister (à)","page_source":16,"annee":"9e","vocabulaire":6,"forme":"adsum, ades, adesse, adfui (+ dat.)"},{"type":"nom","lemme":"ager","genitif":"agri","declinaison":2,"genre":"masculin","nombre":"singulier","traduction_fr":"le champ ; le territoire","page_source":12,"annee":"9e","vocabulaire":4,"forme":"ager, agri, m."},{"type":"nom","lemme":"amicus","genitif":"-i","declinaison":2,"genre":"masculin","nombre":"singulier","traduction_fr":"l'ami","page_source":12,"annee":"9e","vocabulaire":4,"forme":"amicus, -i, m."},{"type":"verbe","lemme":"amo","conjugaison":"1re conjugaison","formes_principales":"amo, -as, -are, -avi, -atum","traduction_fr":"aimer","page_source":14,"annee":"9e","vocabulaire":5,"forme":"amo, -as, -are, -avi, -atum"},{"type":"nom","lemme":"animal","genitif":"animalis","declinaison":3,"genre":"neutre","nombre":"singulier","traduction_fr":"l'être vivant, l'animal","page_source":24,"annee":"9e","vocabulaire":10,"forme":"animal, animalis, n."},{"type":"nom","lemme":"animus","genitif":"-i","declinaison":2,"genre":"masculin","nombre":"singulier","traduction_fr":"l'esprit ; le courage","page_source":12,"annee":"9e","vocabulaire":4,"forme":"animus, -i, m."},{"type":"nom","lemme":"annus","genitif":"-i","declinaison":2,"genre":"masculin","nombre":"singulier","traduction_fr":"l'année, l'an","page_source":12,"annee":"9e","vocabulaire":4,"forme":"annus, -i, m."},{"type":"préposition","lemme":"ante","régime":"accusatif","phrase":"ante + acc.","traduction_fr":"avant ; devant","page_source":8,"annee":"9e","vocabulaire":2,"forme":"ante + acc."},{"type":"nom","lemme":"aqua","genitif":"-ae","declinaison":1,"genre":"féminin","nombre":"singulier","traduction_fr":"l'eau","page_source":10,"annee":"9e","vocabulaire":3,"forme":"aqua, -ae, f."},{"type":"nom","lemme":"ara","genitif":"-ae","declinaison":1,"genre":"féminin","nombre":"singulier","traduction_fr":"l'autel","page_source":10,"annee":"9e","vocabulaire":3,"forme":"ara, -ae, f."},{"type":"nom","lemme":"arma","genitif":"-orum","declinaison":3,"genre":"neutre","nombre":"pluriel","traduction_fr":"les armes","page_source":18,"annee":"9e","vocabulaire":7,"forme":"arma, -orum, n. pl."},{"type":"verbe","lemme":"audio","conjugaison":"4e conjugaison","formes_principales":"audio, -is, -ire, -i(v), -itum","traduction_fr":"entendre ; écouter","page_source":14,"annee":"9e","vocabulaire":5,"forme":"audio, -is, -ire, -i(v), -itum"},{"type":"conjonction","lemme":"aut","sous_type":"coordonnante","traduction_fr":"ou","page_source":23,"annee":"9e","vocabulaire":9,"forme":"aut"},{"type":"adverbe","lemme":"autem","traduction_fr":"or ; quant à ; mais","page_source":22,"annee":"9e","vocabulaire":9,"forme":"autem"},{"type":"conjonction","lemme":"aut… aut…","sous_type":"coordonnante","traduction_fr":"soit… soit…","page_source":23,"annee":"9e","vocabulaire":9,"forme":"aut… aut…"},{"type":"nom","lemme":"auxilium","genitif":"auxilii","declinaison":2,"genre":"neutre","nombre":"singulier","traduction_fr":"l'aide, le secours","page_source":18,"annee":"9e","vocabulaire":7,"forme":"auxilium, auxilii, n."},{"type":"adjectif","lemme":"beatus","type_declinaison":"adjectif à 2 terminaisons (m./f. 1re, n. 2e)","nombre":"singulier","traduction_fr":"heureux","page_source":20,"annee":"9e","vocabulaire":8,"forme":"beatus, -a, -um"},{"type":"nom","lemme":"bellum","genitif":"-i","declinaison":2,"genre":"neutre","nombre":"singulier","traduction_fr":"la guerre","page_source":18,"annee":"9e","vocabulaire":7,"forme":"bellum, -i, n."},{"type":"verbe","lemme":"bellum gerere cum (+ abl.)","conjugaison":null,"formes_principales":"bellum gerere cum (+ abl.)","traduction_fr":"faire la guerre à, contre","page_source":18,"annee":"9e","vocabulaire":7,"forme":"bellum gerere cum (+ abl.)"},{"type":"adverbe","lemme":"bene","traduction_fr":"bien","page_source":17,"annee":"9e","vocabulaire":6,"forme":"bene"},{"type":"adjectif","lemme":"bona","type_declinaison":"adjectif (pluriel, -orum/-arum)","nombre":"pluriel","traduction_fr":"les biens","page_source":20,"annee":"9e","vocabulaire":8,"forme":"bona, -orum, n. pl."},{"type":"adjectif","lemme":"boni","type_declinaison":"adjectif (pluriel, -orum/-arum)","nombre":"pluriel","traduction_fr":"les gens de bien, les honnêtes gens","page_source":20,"annee":"9e","vocabulaire":8,"forme":"boni, -orum, m. pl."},{"type":"adjectif","lemme":"bonus","type_declinaison":"adjectif à 2 terminaisons (m./f. 1re, n. 2e)","nombre":"singulier","traduction_fr":"bon","page_source":20,"annee":"9e","vocabulaire":8,"forme":"bonus, -a, -um"},{"type":"nom","lemme":"caedes","genitif":"caedis","declinaison":3,"genre":"féminin","nombre":"singulier","traduction_fr":"le massacre, le meurtre","page_source":24,"annee":"9e","vocabulaire":10,"forme":"caedes, caedis, f."},{"type":"verbe","lemme":"capio","conjugaison":"3e conjugaison","formes_principales":"capio, -is, -ere, cepi, captum","traduction_fr":"prendre","page_source":14,"annee":"9e","vocabulaire":5,"forme":"capio, -is, -ere, cepi, captum"},{"type":"nom","lemme":"castra","genitif":"-orum","declinaison":3,"genre":"neutre","nombre":"pluriel","traduction_fr":"le camp","page_source":18,"annee":"9e","vocabulaire":7,"forme":"castra, -orum, n. pl."},{"type":"nom","lemme":"causa","genitif":"-ae","declinaison":1,"genre":"féminin","nombre":"singulier","traduction_fr":"la cause, la raison","page_source":8,"annee":"9e","vocabulaire":2,"forme":"causa, -ae, f."},{"type":"verbe","lemme":"cedo","conjugaison":"3e conjugaison","formes_principales":"cedo, -is, -ere, cessi, cessum","traduction_fr":"partir, se retirer ; céder à (+ dat.)","page_source":22,"annee":"9e","vocabulaire":9,"forme":"cedo, -is, -ere, cessi, cessum"},{"type":"nombre","lemme":"centesimus","sous_type":"nombre ordinal","declinable":true,"formes":"centesimus, -a, -um","traduction_fr":"centième","page_source":6,"annee":"9e","vocabulaire":1,"forme":"centesimus, -a, -um"},{"type":"nombre","lemme":"centum","sous_type":"nombre cardinal","declinable":false,"formes":"centum","traduction_fr":"cent","page_source":6,"annee":"9e","vocabulaire":1,"forme":"centum"},{"type":"adjectif","lemme":"ceteri","type_declinaison":"adjectif à 3 terminaisons (3e décl.)","nombre":"singulier","traduction_fr":"les autres, tous les autres","page_source":25,"annee":"9e","vocabulaire":10,"forme":"ceteri, -ae, -a"},{"type":"nom","lemme":"civis","genitif":"civis","declinaison":3,"genre":"masculin","nombre":"singulier","traduction_fr":"le citoyen ; le concitoyen","page_source":24,"annee":"9e","vocabulaire":10,"forme":"civis, civis, m."},{"type":"nom","lemme":"civitas","genitif":"civitatis","declinaison":3,"genre":"féminin","nombre":"singulier","traduction_fr":"la cité","page_source":24,"annee":"9e","vocabulaire":10,"forme":"civitas, civitatis, f."},{"type":"adjectif","lemme":"clarus","type_declinaison":"adjectif à 2 terminaisons (m./f. 1re, n. 2e)","nombre":"singulier","traduction_fr":"célèbre, illustre","page_source":20,"annee":"9e","vocabulaire":8,"forme":"clarus, -a, -um"},{"type":"nom","lemme":"conjux","genitif":"conjugis","declinaison":3,"genre":"commun (m. ou f.)","nombre":"singulier","traduction_fr":"l'époux, l'épouse","page_source":24,"annee":"9e","vocabulaire":10,"forme":"conjux, conjugis, m. ou f."},{"type":"nom","lemme":"consilium","genitif":"consilii","declinaison":2,"genre":"neutre","nombre":"singulier","traduction_fr":"le projet ; la décision ; l'assemblée ; le conseil","page_source":18,"annee":"9e","vocabulaire":7,"forme":"consilium, consilii, n."},{"type":"nom","lemme":"consul","genitif":"consulis","declinaison":3,"genre":"masculin","nombre":"singulier","traduction_fr":"le consul","page_source":24,"annee":"9e","vocabulaire":10,"forme":"consul, consulis, m."},{"type":"nom","lemme":"copia","genitif":"-ae","declinaison":1,"genre":"féminin","nombre":"singulier","traduction_fr":"l'abondance, la quantité","page_source":10,"annee":"9e","vocabulaire":3,"forme":"copia, -ae, f."},{"type":"nom","lemme":"copiae","genitif":"-arum","declinaison":1,"genre":"féminin","nombre":"pluriel","traduction_fr":"les troupes","page_source":10,"annee":"9e","vocabulaire":3,"forme":"copiae, -arum, f. pl."},{"type":"nom","lemme":"corpus","genitif":"corporis","declinaison":3,"genre":"neutre","nombre":"singulier","traduction_fr":"le corps","page_source":24,"annee":"9e","vocabulaire":10,"forme":"corpus, corporis, n."},{"type":"préposition","lemme":"cum","régime":"ablatif","phrase":"cum + abl.","traduction_fr":"avec, en compagnie de","page_source":11,"annee":"9e","vocabulaire":3,"forme":"cum + abl."},{"type":"adjectif","lemme":"cuncti","type_declinaison":"adjectif à 3 terminaisons (3e décl.)","nombre":"singulier","traduction_fr":"tous (sans exception)","page_source":25,"annee":"9e","vocabulaire":10,"forme":"cuncti, -ae, -a"},{"type":"verbe","lemme":"cupio","conjugaison":"3e conjugaison","formes_principales":"cupio, -is, -ere, cupi(v), cupitum","traduction_fr":"désirer","page_source":14,"annee":"9e","vocabulaire":5,"forme":"cupio, -is, -ere, cupi(v), cupitum"},{"type":"interrogatif","lemme":"cur ?","note":null,"traduction_fr":"pourquoi ?","page_source":17,"annee":"9e","vocabulaire":6,"forme":"cur ?"},{"type":"nom","lemme":"cura","genitif":"-ae","declinaison":1,"genre":"féminin","nombre":"singulier","traduction_fr":"le soin ; le souci","page_source":10,"annee":"9e","vocabulaire":3,"forme":"cura, -ae, f."},{"type":"préposition","lemme":"de","régime":"ablatif","phrase":"de + abl.","traduction_fr":"de, du haut de ; au sujet de","page_source":25,"annee":"9e","vocabulaire":10,"forme":"de + abl."},{"type":"verbe","lemme":"debeo","conjugaison":"3e conjugaison","formes_principales":"debeo, -es, -ere, debui, debitum (+ inf.)","traduction_fr":"devoir","page_source":14,"annee":"9e","vocabulaire":5,"forme":"debeo, -es, -ere, debui, debitum (+ inf.)"},{"type":"nombre","lemme":"decem","sous_type":"nombre cardinal","declinable":false,"formes":"decem","traduction_fr":"dix","page_source":6,"annee":"9e","vocabulaire":1,"forme":"decem"},{"type":"nombre","lemme":"decimus","sous_type":"nombre ordinal","declinable":true,"formes":"decimus, -a, -um","traduction_fr":"dixième","page_source":6,"annee":"9e","vocabulaire":1,"forme":"decimus, -a, -um"},{"type":"verbe","lemme":"defendo","conjugaison":"3e conjugaison","formes_principales":"defendo, -is, -ere, -di, -sum","traduction_fr":"défendre","page_source":22,"annee":"9e","vocabulaire":9,"forme":"defendo, -is, -ere, -di, -sum"},{"type":"verbe","lemme":"delecto","conjugaison":"1re conjugaison","formes_principales":"delecto, -as, -are, -avi, -atum (+ acc.)","traduction_fr":"charmer, plaire à","page_source":16,"annee":"9e","vocabulaire":6,"forme":"delecto, -as, -are, -avi, -atum (+ acc.)"},{"type":"verbe","lemme":"desum","conjugaison":"verbe composé de esse (défectif)","formes_principales":"desum, dees, deesse, defui (+ dat.)","traduction_fr":"manquer (à), faire défaut (à)","page_source":16,"annee":"9e","vocabulaire":6,"forme":"desum, dees, deesse, defui (+ dat.)"},{"type":"nom","lemme":"deus","genitif":"dei","declinaison":2,"genre":"masculin","nombre":"singulier","traduction_fr":"le dieu","page_source":12,"annee":"9e","vocabulaire":4,"forme":"deus, dei, m."},{"type":"verbe","lemme":"dico","conjugaison":"3e conjugaison","formes_principales":"dico, -is, -ere, dixi, dictum","traduction_fr":"dire","page_source":14,"annee":"9e","vocabulaire":5,"forme":"dico, -is, -ere, dixi, dictum"},{"type":"adverbe","lemme":"diu","traduction_fr":"longtemps","page_source":10,"annee":"9e","vocabulaire":3,"forme":"diu"},{"type":"verbe","lemme":"do","conjugaison":"1re conjugaison","formes_principales":"do, das, dare, dedi, datum","traduction_fr":"donner","page_source":14,"annee":"9e","vocabulaire":5,"forme":"do, das, dare, dedi, datum"},{"type":"nom","lemme":"dominus","genitif":"-i","declinaison":2,"genre":"masculin","nombre":"singulier","traduction_fr":"le maître (de maison)","page_source":12,"annee":"9e","vocabulaire":4,"forme":"dominus, -i, m."},{"type":"verbe","lemme":"duco","conjugaison":"3e conjugaison","formes_principales":"duco, -is, -ere, duxi, ductum","traduction_fr":"conduire","page_source":14,"annee":"9e","vocabulaire":5,"forme":"duco, -is, -ere, duxi, ductum"},{"type":"nombre","lemme":"duo","sous_type":"nombre cardinal","declinable":true,"formes":"duo, duae, duo","traduction_fr":"deux","page_source":6,"annee":"9e","vocabulaire":1,"forme":"duo, duae, duo"},{"type":"nom","lemme":"dux","genitif":"ducis","declinaison":3,"genre":"masculin","nombre":"singulier","traduction_fr":"le chef ; le guide","page_source":24,"annee":"9e","vocabulaire":10,"forme":"dux, ducis, m."},{"type":"préposition","lemme":"e / ex","régime":"ablatif","phrase":"e / ex + abl.","traduction_fr":"hors de, de","page_source":11,"annee":"9e","vocabulaire":3,"forme":"e / ex + abl."},{"type":"nom","lemme":"equus","genitif":"-i","declinaison":2,"genre":"masculin","nombre":"singulier","traduction_fr":"le cheval","page_source":16,"annee":"9e","vocabulaire":6,"forme":"equus, -i, m."},{"type":"conjonction","lemme":"et","sous_type":"coordonnante","traduction_fr":"et","page_source":8,"annee":"9e","vocabulaire":2,"forme":"et"},{"type":"adverbe","lemme":"etiam","traduction_fr":"aussi, même, encore","page_source":17,"annee":"9e","vocabulaire":6,"forme":"etiam"},{"type":"verbe","lemme":"facio","conjugaison":"3e conjugaison","formes_principales":"facio, -is, -ere, feci, factum","traduction_fr":"faire","page_source":18,"annee":"9e","vocabulaire":7,"forme":"facio, -is, -ere, feci, factum"},{"type":"nom","lemme":"fama","genitif":"-ae","declinaison":1,"genre":"féminin","nombre":"singulier","traduction_fr":"la rumeur publique ; la réputation","page_source":8,"annee":"9e","vocabulaire":2,"forme":"fama, -ae, f."},{"type":"nom","lemme":"femina","genitif":"-ae","declinaison":1,"genre":"féminin","nombre":"singulier","traduction_fr":"la femme","page_source":8,"annee":"9e","vocabulaire":2,"forme":"femina, -ae, f."},{"type":"nom","lemme":"filius","genitif":"filii","declinaison":2,"genre":"masculin","nombre":"singulier","traduction_fr":"le fils","page_source":12,"annee":"9e","vocabulaire":4,"forme":"filius, filii, m."},{"type":"nom","lemme":"fortuna","genitif":"-ae","declinaison":1,"genre":"féminin","nombre":"singulier","traduction_fr":"le sort, la chance, la fortune","page_source":8,"annee":"9e","vocabulaire":2,"forme":"fortuna, -ae, f."},{"type":"nom","lemme":"forum","genitif":"-i","declinaison":2,"genre":"neutre","nombre":"singulier","traduction_fr":"le forum, la place publique","page_source":18,"annee":"9e","vocabulaire":7,"forme":"forum, -i, n."},{"type":"nom","lemme":"fuga","genitif":"-ae","declinaison":1,"genre":"féminin","nombre":"singulier","traduction_fr":"la fuite","page_source":8,"annee":"9e","vocabulaire":2,"forme":"fuga, -ae, f."},{"type":"nom","lemme":"Gallus","genitif":"-i","declinaison":2,"genre":"masculin","nombre":"singulier","traduction_fr":"le Gaulois","page_source":24,"annee":"9e","vocabulaire":10,"forme":"Gallus, -i, m."},{"type":"nom","lemme":"genus","genitif":"generis","declinaison":3,"genre":"neutre","nombre":"singulier","traduction_fr":"le genre, l'espèce","page_source":24,"annee":"9e","vocabulaire":10,"forme":"genus, generis, n."},{"type":"verbe","lemme":"gero","conjugaison":"3e conjugaison","formes_principales":"gero, -is, -ere, gessi, gestum","traduction_fr":"faire ; mener ; diriger ; exercer","page_source":18,"annee":"9e","vocabulaire":7,"forme":"gero, -is, -ere, gessi, gestum"},{"type":"nom","lemme":"gladius","genitif":"gladii","declinaison":2,"genre":"masculin","nombre":"singulier","traduction_fr":"le glaive, l'épée","page_source":16,"annee":"9e","vocabulaire":6,"forme":"gladius, gladii, m."},{"type":"nom","lemme":"gloria","genitif":"-ae","declinaison":1,"genre":"féminin","nombre":"singulier","traduction_fr":"la gloire","page_source":10,"annee":"9e","vocabulaire":3,"forme":"gloria, -ae, f."},{"type":"nom","lemme":"gratia","genitif":"-ae","declinaison":1,"genre":"féminin","nombre":"singulier","traduction_fr":"la reconnaissance ; la faveur","page_source":10,"annee":"9e","vocabulaire":3,"forme":"gratia, -ae, f."},{"type":"verbe","lemme":"habeo","conjugaison":"3e conjugaison","formes_principales":"habeo, -es, -ere, habui, habitum","traduction_fr":"avoir","page_source":14,"annee":"9e","vocabulaire":5,"forme":"habeo, -es, -ere, habui, habitum"},{"type":"nom","lemme":"homo","genitif":"hominis","declinaison":3,"genre":"masculin","nombre":"singulier","traduction_fr":"l'homme, l'être humain","page_source":24,"annee":"9e","vocabulaire":10,"forme":"homo, hominis, m."},{"type":"nom","lemme":"hostis","genitif":"hostis","declinaison":3,"genre":"masculin","nombre":"singulier","traduction_fr":"l'ennemi (public)","page_source":24,"annee":"9e","vocabulaire":10,"forme":"hostis, hostis, m."},{"type":"adverbe","lemme":"ibi","traduction_fr":"là, y (lieu où l'on est)","page_source":10,"annee":"9e","vocabulaire":3,"forme":"ibi"},{"type":"préposition","lemme":"in","régime":"ablatif","phrase":"in + abl.","traduction_fr":"en, dans, sur (lieu où l'on est)","page_source":8,"annee":"9e","vocabulaire":2,"forme":"in + abl."},{"type":"préposition","lemme":"in","régime":"accusatif","phrase":"in + acc.","traduction_fr":"dans, en, sur (lieu où l'on va)","page_source":15,"annee":"9e","vocabulaire":5,"forme":"in + acc."},{"type":"verbe","lemme":"interficio","conjugaison":"3e conjugaison","formes_principales":"interficio, -is, -ere, -feci, -fectum","traduction_fr":"tuer","page_source":14,"annee":"9e","vocabulaire":5,"forme":"interficio, -is, -ere, -feci, -fectum"},{"type":"verbe","lemme":"invenio","conjugaison":"4e conjugaison","formes_principales":"invenio, -is, -ire, -veni, -ventum","traduction_fr":"trouver","page_source":18,"annee":"9e","vocabulaire":7,"forme":"invenio, -is, -ire, -veni, -ventum"},{"type":"nom","lemme":"ira","genitif":"-ae","declinaison":1,"genre":"féminin","nombre":"singulier","traduction_fr":"la colère","page_source":22,"annee":"9e","vocabulaire":9,"forme":"ira, -ae, f."},{"type":"adverbe","lemme":"ita","traduction_fr":"ainsi","page_source":8,"annee":"9e","vocabulaire":2,"forme":"ita"},{"type":"adverbe","lemme":"itaque","traduction_fr":"c'est pourquoi","page_source":14,"annee":"9e","vocabulaire":5,"forme":"itaque"},{"type":"adverbe","lemme":"jam","traduction_fr":"déjà ; désormais","page_source":21,"annee":"9e","vocabulaire":8,"forme":"jam"},{"type":"adjectif","lemme":"laetus","type_declinaison":"adjectif à 2 terminaisons (m./f. 1re, n. 2e)","nombre":"singulier","traduction_fr":"joyeux","page_source":20,"annee":"9e","vocabulaire":8,"forme":"laetus, -a, -um"},{"type":"verbe","lemme":"laudo","conjugaison":"1re conjugaison","formes_principales":"laudo, -as, -are, -avi, -atum","traduction_fr":"louer (faire l'éloge de)","page_source":18,"annee":"9e","vocabulaire":7,"forme":"laudo, -as, -are, -avi, -atum"},{"type":"nom","lemme":"legatus","genitif":"-i","declinaison":2,"genre":"masculin","nombre":"singulier","traduction_fr":"l'ambassadeur, le représentant, le légat","page_source":20,"annee":"9e","vocabulaire":8,"forme":"legatus, -i, m."},{"type":"verbe","lemme":"lego","conjugaison":"3e conjugaison","formes_principales":"lego, -is, -ere, legi, lectum","traduction_fr":"lire ; élire, choisir","page_source":22,"annee":"9e","vocabulaire":9,"forme":"lego, -is, -ere, legi, lectum"},{"type":"nom","lemme":"liber","genitif":"libri","declinaison":2,"genre":"masculin","nombre":"singulier","traduction_fr":"le livre","page_source":12,"annee":"9e","vocabulaire":4,"forme":"liber, libri, m."},{"type":"adjectif","lemme":"liber","type_declinaison":"adjectif à 2 terminaisons (m./f. 1re, n. 2e)","nombre":"singulier","traduction_fr":"libre","page_source":20,"annee":"9e","vocabulaire":8,"forme":"liber, libera, liberum"},{"type":"nom","lemme":"liberi","genitif":"-orum","declinaison":3,"genre":"masculin","nombre":"pluriel","traduction_fr":"les enfants (par rapport aux parents)","page_source":16,"annee":"9e","vocabulaire":6,"forme":"liberi, -orum, m. pl."},{"type":"nom","lemme":"libertas","genitif":"libertatis","declinaison":3,"genre":"féminin","nombre":"singulier","traduction_fr":"la liberté","page_source":24,"annee":"9e","vocabulaire":10,"forme":"libertas, libertatis, f."},{"type":"nom","lemme":"locus","genitif":"-i","declinaison":2,"genre":"masculin","nombre":"singulier","traduction_fr":"le lieu","page_source":12,"annee":"9e","vocabulaire":4,"forme":"locus, -i, m."},{"type":"adjectif","lemme":"magnus","type_declinaison":"adjectif à 2 terminaisons (m./f. 1re, n. 2e)","nombre":"singulier","traduction_fr":"grand","page_source":20,"annee":"9e","vocabulaire":8,"forme":"magnus, -a, -um"},{"type":"adjectif","lemme":"malus","type_declinaison":"adjectif à 2 terminaisons (m./f. 1re, n. 2e)","nombre":"singulier","traduction_fr":"mauvais ; méchant","page_source":20,"annee":"9e","vocabulaire":8,"forme":"malus, -a, -um"},{"type":"verbe","lemme":"maneo","conjugaison":"3e conjugaison","formes_principales":"maneo, -es, -ere, mansi, mansum","traduction_fr":"rester","page_source":22,"annee":"9e","vocabulaire":9,"forme":"maneo, -es, -ere, mansi, mansum"},{"type":"nom","lemme":"mare","genitif":"maris","declinaison":3,"genre":"neutre","nombre":"singulier","traduction_fr":"la mer","page_source":24,"annee":"9e","vocabulaire":10,"forme":"mare, maris, n."},{"type":"nom","lemme":"memoria","genitif":"-ae","declinaison":1,"genre":"féminin","nombre":"singulier","traduction_fr":"la mémoire, le souvenir","page_source":10,"annee":"9e","vocabulaire":3,"forme":"memoria, -ae, f."},{"type":"adjectif","lemme":"meus","type_declinaison":"adjectif possessif (3e décl.)","nombre":"singulier","traduction_fr":"mon ; le mien","page_source":22,"annee":"9e","vocabulaire":9,"forme":"meus, -a, -um"},{"type":"nom","lemme":"miles","genitif":"militis","declinaison":3,"genre":"masculin","nombre":"singulier","traduction_fr":"le soldat","page_source":24,"annee":"9e","vocabulaire":10,"forme":"miles, militis, m."},{"type":"nombre","lemme":"mille","sous_type":"nombre cardinal","declinable":false,"formes":"mille","traduction_fr":"mille","page_source":6,"annee":"9e","vocabulaire":1,"forme":"mille"},{"type":"nombre","lemme":"millesimus","sous_type":"nombre ordinal","declinable":true,"formes":"millesimus, -a, -um","traduction_fr":"millième","page_source":6,"annee":"9e","vocabulaire":1,"forme":"millesimus, -a, -um"},{"type":"adjectif","lemme":"miser","type_declinaison":"adjectif à 2 terminaisons (m./f. 1re, n. 2e)","nombre":"singulier","traduction_fr":"malheureux, misérable","page_source":20,"annee":"9e","vocabulaire":8,"forme":"miser, misera, miserum"},{"type":"verbe","lemme":"mitto","conjugaison":"3e conjugaison","formes_principales":"mitto, -is, -ere, misi, missum","traduction_fr":"envoyer","page_source":14,"annee":"9e","vocabulaire":5,"forme":"mitto, -is, -ere, misi, missum"},{"type":"nom","lemme":"modus","genitif":"-i","declinaison":2,"genre":"masculin","nombre":"singulier","traduction_fr":"la manière","page_source":22,"annee":"9e","vocabulaire":9,"forme":"modus, -i, m."},{"type":"verbe","lemme":"moneo","conjugaison":"3e conjugaison","formes_principales":"moneo, -es, -ere, monui, monitum","traduction_fr":"avertir ; conseiller","page_source":14,"annee":"9e","vocabulaire":5,"forme":"moneo, -es, -ere, monui, monitum"},{"type":"adverbe","lemme":"mox","traduction_fr":"bientôt","page_source":12,"annee":"9e","vocabulaire":4,"forme":"mox"},{"type":"adjectif","lemme":"multi","type_declinaison":"adjectif à 3 terminaisons (3e décl.)","nombre":"singulier","traduction_fr":"nombreux, beaucoup de","page_source":20,"annee":"9e","vocabulaire":8,"forme":"multi, -ae, -a"},{"type":"adjectif","lemme":"multi","type_declinaison":"adjectif (pluriel, -orum/-arum)","nombre":"pluriel","traduction_fr":"beaucoup de gens, de nombreuses personnes","page_source":20,"annee":"9e","vocabulaire":8,"forme":"multi, -orum, m. pl."},{"type":"nom","lemme":"multitudo","genitif":"multitudinis","declinaison":3,"genre":"féminin","nombre":"singulier","traduction_fr":"la foule","page_source":24,"annee":"9e","vocabulaire":10,"forme":"multitudo, multitudinis, f."},{"type":"nom","lemme":"murus","genitif":"-i","declinaison":2,"genre":"masculin","nombre":"singulier","traduction_fr":"le mur","page_source":12,"annee":"9e","vocabulaire":4,"forme":"murus, -i, m."},{"type":"conjonction","lemme":"nam","sous_type":"coordonnante","traduction_fr":"car ; en effet","page_source":8,"annee":"9e","vocabulaire":2,"forme":"nam"},{"type":"conjonction","lemme":"nec / neque","sous_type":"coordonnante","traduction_fr":"et… ne… pas","page_source":13,"annee":"9e","vocabulaire":4,"forme":"nec / neque"},{"type":"conjonction","lemme":"nec… nec / neque… neque","sous_type":"coordonnante","traduction_fr":"ne pas… et ne pas ; ni… ni","page_source":13,"annee":"9e","vocabulaire":4,"forme":"nec… nec / neque… neque"},{"type":"conjonction","lemme":"nisi","sous_type":"subordonnante","traduction_fr":"si… ne… pas","page_source":23,"annee":"9e","vocabulaire":9,"forme":"nisi"},{"type":"nom","lemme":"nomen","genitif":"nominis","declinaison":3,"genre":"neutre","nombre":"singulier","traduction_fr":"le nom ; le renom","page_source":24,"annee":"9e","vocabulaire":10,"forme":"nomen, nominis, n."},{"type":"adverbe","lemme":"non","traduction_fr":"ne… pas, non","page_source":8,"annee":"9e","vocabulaire":2,"forme":"non"},{"type":"adverbe","lemme":"non jam","traduction_fr":"ne… plus","page_source":21,"annee":"9e","vocabulaire":8,"forme":"non jam"},{"type":"interrogatif","lemme":"nonne ?","note":null,"traduction_fr":"est-ce que… ne… pas ?","page_source":17,"annee":"9e","vocabulaire":6,"forme":"nonne ?"},{"type":"nombre","lemme":"nonus","sous_type":"nombre ordinal","declinable":true,"formes":"nonus, -a, -um","traduction_fr":"neuvième","page_source":6,"annee":"9e","vocabulaire":1,"forme":"nonus, -a, -um"},{"type":"adjectif","lemme":"noster","type_declinaison":"adjectif possessif (3e décl.)","nombre":"singulier","traduction_fr":"notre ; le nôtre","page_source":20,"annee":"9e","vocabulaire":8,"forme":"noster, nostra, nostrum"},{"type":"adjectif","lemme":"nostri","type_declinaison":"adjectif (pluriel, -orum/-arum)","nombre":"pluriel","traduction_fr":"les nôtres (nos parents, nos amis, nos soldats…)","page_source":20,"annee":"9e","vocabulaire":8,"forme":"nostri, -orum, m. pl."},{"type":"nombre","lemme":"novem","sous_type":"nombre cardinal","declinable":false,"formes":"novem","traduction_fr":"neuf","page_source":6,"annee":"9e","vocabulaire":1,"forme":"novem"},{"type":"adjectif","lemme":"novus","type_declinaison":"adjectif à 2 terminaisons (m./f. 1re, n. 2e)","nombre":"singulier","traduction_fr":"nouveau","page_source":20,"annee":"9e","vocabulaire":8,"forme":"novus, -a, -um"},{"type":"interrogatif","lemme":"num ?","note":null,"traduction_fr":"est-ce que (par hasard) ?","page_source":17,"annee":"9e","vocabulaire":6,"forme":"num ?"},{"type":"nom","lemme":"numerus","genitif":"-i","declinaison":2,"genre":"masculin","nombre":"singulier","traduction_fr":"le nombre","page_source":12,"annee":"9e","vocabulaire":4,"forme":"numerus, -i, m."},{"type":"adverbe","lemme":"numquam (nunquam)","traduction_fr":"ne… jamais","page_source":17,"annee":"9e","vocabulaire":6,"forme":"numquam (nunquam)"},{"type":"adverbe","lemme":"nunc","traduction_fr":"maintenant","page_source":8,"annee":"9e","vocabulaire":2,"forme":"nunc"},{"type":"verbe","lemme":"obsum","conjugaison":"verbe composé de esse (défectif)","formes_principales":"obsum, obes, obesse, obfui (+ dat.)","traduction_fr":"s'opposer (à), nuire (à)","page_source":16,"annee":"9e","vocabulaire":6,"forme":"obsum, obes, obesse, obfui (+ dat.)"},{"type":"verbe","lemme":"occupo","conjugaison":"1re conjugaison","formes_principales":"occupo, -as, -are, -avi, -atum","traduction_fr":"s'emparer de, occuper","page_source":22,"annee":"9e","vocabulaire":9,"forme":"occupo, -as, -are, -avi, -atum"},{"type":"nombre","lemme":"octavus","sous_type":"nombre ordinal","declinable":true,"formes":"octavus, -a, -um","traduction_fr":"huitième","page_source":6,"annee":"9e","vocabulaire":1,"forme":"octavus, -a, -um"},{"type":"nombre","lemme":"octo","sous_type":"nombre cardinal","declinable":false,"formes":"octo","traduction_fr":"huit","page_source":6,"annee":"9e","vocabulaire":1,"forme":"octo"},{"type":"nom","lemme":"oppidum","genitif":"-i","declinaison":2,"genre":"neutre","nombre":"singulier","traduction_fr":"la ville (fortifiée), la place forte","page_source":18,"annee":"9e","vocabulaire":7,"forme":"oppidum, -i, n."},{"type":"verbe","lemme":"paro","conjugaison":"1re conjugaison","formes_principales":"paro, -as, -are, -avi, -atum","traduction_fr":"préparer","page_source":14,"annee":"9e","vocabulaire":5,"forme":"paro, -as, -are, -avi, -atum"},{"type":"nom","lemme":"patria","genitif":"-ae","declinaison":1,"genre":"féminin","nombre":"singulier","traduction_fr":"la patrie","page_source":8,"annee":"9e","vocabulaire":2,"forme":"patria, -ae, f."},{"type":"adjectif","lemme":"pauci","type_declinaison":"adjectif à 3 terminaisons (3e décl.)","nombre":"singulier","traduction_fr":"peu nombreux, peu de","page_source":25,"annee":"9e","vocabulaire":10,"forme":"pauci, -ae, -a"},{"type":"nom","lemme":"pecunia","genitif":"-ae","declinaison":1,"genre":"féminin","nombre":"singulier","traduction_fr":"l'argent (monnaie)","page_source":16,"annee":"9e","vocabulaire":6,"forme":"pecunia, -ae, f."},{"type":"préposition","lemme":"per","régime":"accusatif","phrase":"per + acc.","traduction_fr":"à travers ; pendant ; par (l'intermédiaire de)","page_source":12,"annee":"9e","vocabulaire":4,"forme":"per + acc."},{"type":"nom","lemme":"periculum","genitif":"-i","declinaison":2,"genre":"neutre","nombre":"singulier","traduction_fr":"le danger","page_source":24,"annee":"9e","vocabulaire":10,"forme":"periculum, -i, n."},{"type":"verbe","lemme":"peto","conjugaison":"3e conjugaison","formes_principales":"peto, -is, -ere, peti(v)i, petitum","traduction_fr":"chercher à atteindre, chercher à obtenir ; se diriger vers","page_source":18,"annee":"9e","vocabulaire":7,"forme":"peto, -is, -ere, peti(v)i, petitum"},{"type":"verbe","lemme":"peto (ab + abl.)","conjugaison":null,"formes_principales":"peto (ab + abl.)","traduction_fr":"demander à quelqu'un","page_source":18,"annee":"9e","vocabulaire":7,"forme":"peto (ab + abl.)"},{"type":"verbe","lemme":"pono","conjugaison":"3e conjugaison","formes_principales":"pono, -is, -ere, posui, positum","traduction_fr":"placer, poser, installer","page_source":22,"annee":"9e","vocabulaire":9,"forme":"pono, -is, -ere, posui, positum"},{"type":"nom","lemme":"populus","genitif":"-i","declinaison":2,"genre":"masculin","nombre":"singulier","traduction_fr":"le peuple","page_source":12,"annee":"9e","vocabulaire":4,"forme":"populus, -i, m."},{"type":"verbe","lemme":"possum","conjugaison":null,"formes_principales":"possum, potes, posse, potui (+ inf.)","traduction_fr":"pouvoir","page_source":16,"annee":"9e","vocabulaire":6,"forme":"possum, potes, posse, potui (+ inf.)"},{"type":"préposition","lemme":"post","régime":"accusatif","phrase":"post + acc.","traduction_fr":"après ; derrière","page_source":12,"annee":"9e","vocabulaire":4,"forme":"post + acc."},{"type":"conjonction","lemme":"postquam (+ indicatif)","sous_type":"subordonnante","traduction_fr":"après que","page_source":23,"annee":"9e","vocabulaire":9,"forme":"postquam (+ indicatif)"},{"type":"nom","lemme":"praesidium","genitif":"praesidii","declinaison":2,"genre":"neutre","nombre":"singulier","traduction_fr":"la protection, la garnison","page_source":22,"annee":"9e","vocabulaire":9,"forme":"praesidium, praesidii, n."},{"type":"verbe","lemme":"praesum","conjugaison":"verbe composé de esse (défectif)","formes_principales":"praesum, praeas, praeesse, praefui (+ dat.)","traduction_fr":"être à la tête de","page_source":16,"annee":"9e","vocabulaire":6,"forme":"praesum, praeas, praeesse, praefui (+ dat.)"},{"type":"nombre","lemme":"primus","sous_type":"nombre ordinal","declinable":true,"formes":"primus, -a, -um","traduction_fr":"premier","page_source":6,"annee":"9e","vocabulaire":1,"forme":"primus, -a, -um"},{"type":"préposition","lemme":"pro","régime":"ablatif","phrase":"pro + abl.","traduction_fr":"devant ; à la place de ; pour ; en fonction de","page_source":17,"annee":"9e","vocabulaire":6,"forme":"pro + abl."},{"type":"adjectif","lemme":"propinqui","type_declinaison":"adjectif (pluriel, -orum/-arum)","nombre":"pluriel","traduction_fr":"les proches (parents)","page_source":20,"annee":"9e","vocabulaire":8,"forme":"propinqui, -orum, m. pl."},{"type":"adjectif","lemme":"propinquus","type_declinaison":"adjectif à 2 terminaisons (m./f. 1re, n. 2e)","nombre":"singulier","traduction_fr":"proche","page_source":20,"annee":"9e","vocabulaire":8,"forme":"propinquus, -a, -um"},{"type":"préposition","lemme":"propter","régime":"accusatif","phrase":"propter + acc.","traduction_fr":"à cause de","page_source":15,"annee":"9e","vocabulaire":5,"forme":"propter + acc."},{"type":"verbe","lemme":"prosum","conjugaison":"verbe composé de esse (défectif)","formes_principales":"prosum, prodes, prodesse, profui (+ dat.)","traduction_fr":"être utile (à)","page_source":16,"annee":"9e","vocabulaire":6,"forme":"prosum, prodes, prodesse, profui (+ dat.)"},{"type":"nom","lemme":"puella","genitif":"-ae","declinaison":1,"genre":"féminin","nombre":"singulier","traduction_fr":"la jeune fille","page_source":10,"annee":"9e","vocabulaire":3,"forme":"puella, -ae, f."},{"type":"nom","lemme":"puer","genitif":"-eri","declinaison":2,"genre":"masculin","nombre":"singulier","traduction_fr":"l'enfant","page_source":12,"annee":"9e","vocabulaire":4,"forme":"puer, -eri, m."},{"type":"nom","lemme":"pugna","genitif":"-ae","declinaison":1,"genre":"féminin","nombre":"singulier","traduction_fr":"la bataille, le combat","page_source":8,"annee":"9e","vocabulaire":2,"forme":"pugna, -ae, f."},{"type":"verbe","lemme":"pugno","conjugaison":"1re conjugaison","formes_principales":"pugno, -as, -are, -avi, -atum (cum + abl.)","traduction_fr":"se battre (contre), combattre","page_source":14,"annee":"9e","vocabulaire":5,"forme":"pugno, -as, -are, -avi, -atum (cum + abl.)"},{"type":"adjectif","lemme":"pulcher","type_declinaison":"adjectif à 2 terminaisons (m./f. 1re, n. 2e)","nombre":"singulier","traduction_fr":"beau","page_source":20,"annee":"9e","vocabulaire":8,"forme":"pulcher, pulchra, pulchrum"},{"type":"verbe","lemme":"puto","conjugaison":"1re conjugaison","formes_principales":"puto, -as, -are, -avi, -atum","traduction_fr":"estimer, penser","page_source":16,"annee":"9e","vocabulaire":6,"forme":"puto, -as, -are, -avi, -atum"},{"type":"nombre","lemme":"quartus","sous_type":"nombre ordinal","declinable":true,"formes":"quartus, -a, -um","traduction_fr":"quatrième","page_source":6,"annee":"9e","vocabulaire":1,"forme":"quartus, -a, -um"},{"type":"nombre","lemme":"quattuor","sous_type":"nombre cardinal","declinable":false,"formes":"quattuor","traduction_fr":"quatre","page_source":6,"annee":"9e","vocabulaire":1,"forme":"quattuor"},{"type":"conjonction","lemme":"quia / quod","sous_type":"subordonnante","traduction_fr":"parce que","page_source":17,"annee":"9e","vocabulaire":6,"forme":"quia / quod"},{"type":"nombre","lemme":"quinque","sous_type":"nombre cardinal","declinable":false,"formes":"quinque","traduction_fr":"cinq","page_source":6,"annee":"9e","vocabulaire":1,"forme":"quinque"},{"type":"nombre","lemme":"quintus","sous_type":"nombre ordinal","declinable":true,"formes":"quintus, -a, -um","traduction_fr":"cinquième","page_source":6,"annee":"9e","vocabulaire":1,"forme":"quintus, -a, -um"},{"type":"adverbe","lemme":"quoque","traduction_fr":"aussi","page_source":10,"annee":"9e","vocabulaire":3,"forme":"quoque"},{"type":"nom","lemme":"regnum","genitif":"-i","declinaison":2,"genre":"neutre","nombre":"singulier","traduction_fr":"le royaume ; le règne ; la royauté","page_source":18,"annee":"9e","vocabulaire":7,"forme":"regnum, -i, n."},{"type":"verbe","lemme":"respondeo","conjugaison":"3e conjugaison","formes_principales":"respondeo, -es, -ere, -di, -sum","traduction_fr":"répondre","page_source":22,"annee":"9e","vocabulaire":9,"forme":"respondeo, -es, -ere, -di, -sum"},{"type":"nom","lemme":"Roma","genitif":"-ae","declinaison":1,"genre":"féminin","nombre":"singulier","traduction_fr":"Rome","page_source":14,"annee":"9e","vocabulaire":5,"forme":"Roma, -ae, f."},{"type":"nom","lemme":"Romani","genitif":"-orum","declinaison":3,"genre":"masculin","nombre":"pluriel","traduction_fr":"les Romains","page_source":14,"annee":"9e","vocabulaire":5,"forme":"Romani, -orum, m. pl."},{"type":"adjectif","lemme":"Romanus","type_declinaison":"adjectif à 2 terminaisons (m./f. 1re, n. 2e)","nombre":"singulier","traduction_fr":"romain","page_source":20,"annee":"9e","vocabulaire":8,"forme":"Romanus, -a, -um"},{"type":"adverbe","lemme":"saepe","traduction_fr":"souvent","page_source":10,"annee":"9e","vocabulaire":3,"forme":"saepe"},{"type":"adjectif","lemme":"saevus","type_declinaison":"adjectif à 2 terminaisons (m./f. 1re, n. 2e)","nombre":"singulier","traduction_fr":"cruel","page_source":20,"annee":"9e","vocabulaire":8,"forme":"saevus, -a, -um"},{"type":"verbe","lemme":"scribo","conjugaison":"3e conjugaison","formes_principales":"scribo, -is, -ere, scripsi, scriptum","traduction_fr":"écrire","page_source":16,"annee":"9e","vocabulaire":6,"forme":"scribo, -is, -ere, scripsi, scriptum"},{"type":"nombre","lemme":"secundus","sous_type":"nombre ordinal","declinable":true,"formes":"secundus, -a, -um","traduction_fr":"deuxième","page_source":6,"annee":"9e","vocabulaire":1,"forme":"secundus, -a, -um"},{"type":"conjonction","lemme":"sed","sous_type":"coordonnante","traduction_fr":"mais","page_source":8,"annee":"9e","vocabulaire":2,"forme":"sed"},{"type":"adverbe","lemme":"semper","traduction_fr":"toujours","page_source":12,"annee":"9e","vocabulaire":4,"forme":"semper"},{"type":"nom","lemme":"sententia","genitif":"-ae","declinaison":1,"genre":"féminin","nombre":"singulier","traduction_fr":"l'opinion, l'avis","page_source":16,"annee":"9e","vocabulaire":6,"forme":"sententia, -ae, f."},{"type":"nombre","lemme":"septem","sous_type":"nombre cardinal","declinable":false,"formes":"septem","traduction_fr":"sept","page_source":6,"annee":"9e","vocabulaire":1,"forme":"septem"},{"type":"nombre","lemme":"septimus","sous_type":"nombre ordinal","declinable":true,"formes":"septimus, -a, -um","traduction_fr":"septième","page_source":6,"annee":"9e","vocabulaire":1,"forme":"septimus, -a, -um"},{"type":"nom","lemme":"servus","genitif":"-i","declinaison":2,"genre":"masculin","nombre":"singulier","traduction_fr":"l'esclave","page_source":12,"annee":"9e","vocabulaire":4,"forme":"servus, -i, m."},{"type":"nombre","lemme":"sex","sous_type":"nombre cardinal","declinable":false,"formes":"sex","traduction_fr":"six","page_source":6,"annee":"9e","vocabulaire":1,"forme":"sex"},{"type":"nombre","lemme":"sextus","sous_type":"nombre ordinal","declinable":true,"formes":"sextus, -a, -um","traduction_fr":"sixième","page_source":6,"annee":"9e","vocabulaire":1,"forme":"sextus, -a, -um"},{"type":"conjonction","lemme":"si (subordonnant de condition)","sous_type":"subordonnante","traduction_fr":"si","page_source":23,"annee":"9e","vocabulaire":9,"forme":"si (subordonnant de condition)"},{"type":"nom","lemme":"silva","genitif":"-ae","declinaison":1,"genre":"féminin","nombre":"singulier","traduction_fr":"la forêt","page_source":10,"annee":"9e","vocabulaire":3,"forme":"silva, -ae, f."},{"type":"préposition","lemme":"sine","régime":"ablatif","phrase":"sine + abl.","traduction_fr":"sans","page_source":22,"annee":"9e","vocabulaire":9,"forme":"sine + abl."},{"type":"verbe","lemme":"sum","conjugaison":"verbe être (irrégulier)","formes_principales":"sum, es, esse, fui","traduction_fr":"être","page_source":10,"annee":"9e","vocabulaire":3,"forme":"sum, es, esse, fui"},{"type":"adjectif","lemme":"superbus","type_declinaison":"adjectif à 2 terminaisons (m./f. 1re, n. 2e)","nombre":"singulier","traduction_fr":"orgueilleux","page_source":22,"annee":"9e","vocabulaire":9,"forme":"superbus, -a, -um"},{"type":"verbe","lemme":"supersum","conjugaison":"verbe composé de esse (défectif)","formes_principales":"supersum, superes, superesse, superfui (+ dat.)","traduction_fr":"survivre (à) ; rester","page_source":16,"annee":"9e","vocabulaire":6,"forme":"supersum, superes, superesse, superfui (+ dat.)"},{"type":"adverbe","lemme":"tandem","traduction_fr":"enfin","page_source":12,"annee":"9e","vocabulaire":4,"forme":"tandem"},{"type":"adverbe","lemme":"tantum","traduction_fr":"seulement","page_source":17,"annee":"9e","vocabulaire":6,"forme":"tantum"},{"type":"nom","lemme":"templum","genitif":"-i","declinaison":2,"genre":"neutre","nombre":"singulier","traduction_fr":"le temple","page_source":18,"annee":"9e","vocabulaire":7,"forme":"templum, -i, n."},{"type":"nom","lemme":"tempus","genitif":"temporis","declinaison":3,"genre":"neutre","nombre":"singulier","traduction_fr":"le temps ; l'époque ; la circonstance","page_source":24,"annee":"9e","vocabulaire":10,"forme":"tempus, temporis, n."},{"type":"nom","lemme":"terra","genitif":"-ae","declinaison":1,"genre":"féminin","nombre":"singulier","traduction_fr":"la terre","page_source":10,"annee":"9e","vocabulaire":3,"forme":"terra, -ae, f."},{"type":"nombre","lemme":"tertius","sous_type":"nombre ordinal","declinable":true,"formes":"tertius, -a, -um","traduction_fr":"troisième","page_source":6,"annee":"9e","vocabulaire":1,"forme":"tertius, -a, -um"},{"type":"verbe","lemme":"timeo","conjugaison":"3e conjugaison","formes_principales":"timeo, -es, -ere, -ui","traduction_fr":"craindre, avoir peur","page_source":14,"annee":"9e","vocabulaire":5,"forme":"timeo, -es, -ere, -ui"},{"type":"verbe","lemme":"trado","conjugaison":"3e conjugaison","formes_principales":"trado, -is, -ere, tradidi, traditum","traduction_fr":"livrer ; transmettre ; rapporter que (+ prop. inf.)","page_source":24,"annee":"9e","vocabulaire":10,"forme":"trado, -is, -ere, tradidi, traditum"},{"type":"nombre","lemme":"tres","sous_type":"nombre cardinal","declinable":true,"formes":"tres, tres, tria","traduction_fr":"trois","page_source":6,"annee":"9e","vocabulaire":1,"forme":"tres, tres, tria"},{"type":"adverbe","lemme":"tum / tunc","traduction_fr":"alors","page_source":17,"annee":"9e","vocabulaire":6,"forme":"tum / tunc"},{"type":"adjectif","lemme":"tutus","type_declinaison":"adjectif à 2 terminaisons (m./f. 1re, n. 2e)","nombre":"singulier","traduction_fr":"sûr, protégé","page_source":25,"annee":"9e","vocabulaire":10,"forme":"tutus, -a, -um"},{"type":"adjectif","lemme":"tuus","type_declinaison":"adjectif possessif (3e décl.)","nombre":"singulier","traduction_fr":"ton ; le tien","page_source":22,"annee":"9e","vocabulaire":9,"forme":"tuus, -a, -um"},{"type":"nom","lemme":"umbra","genitif":"-ae","declinaison":1,"genre":"féminin","nombre":"singulier","traduction_fr":"l'ombre","page_source":8,"annee":"9e","vocabulaire":2,"forme":"umbra, -ae, f."},{"type":"nombre","lemme":"unus","sous_type":"nombre cardinal","declinable":true,"formes":"unus, -a, -um","traduction_fr":"un, une","page_source":6,"annee":"9e","vocabulaire":1,"forme":"unus, -a, -um"},{"type":"nom","lemme":"urbs","genitif":"urbis","declinaison":3,"genre":"féminin","nombre":"singulier","traduction_fr":"la ville","page_source":24,"annee":"9e","vocabulaire":10,"forme":"urbs, urbis, f."},{"type":"nom","lemme":"Urbs","genitif":"Urbis","declinaison":3,"genre":"féminin","nombre":"singulier","traduction_fr":"Rome","page_source":24,"annee":"9e","vocabulaire":10,"forme":"Urbs, Urbis, f."},{"type":"verbe","lemme":"venio","conjugaison":"4e conjugaison","formes_principales":"venio, -is, -ire, veni, ventum","traduction_fr":"venir, arriver","page_source":14,"annee":"9e","vocabulaire":5,"forme":"venio, -is, -ire, veni, ventum"},{"type":"verbe","lemme":"verba facere","conjugaison":"3e conjugaison","formes_principales":"verba facere","traduction_fr":"parler","page_source":18,"annee":"9e","vocabulaire":7,"forme":"verba facere"},{"type":"nom","lemme":"verbum","genitif":"-i","declinaison":2,"genre":"neutre","nombre":"singulier","traduction_fr":"le mot, la parole","page_source":18,"annee":"9e","vocabulaire":7,"forme":"verbum, -i, n."},{"type":"adverbe","lemme":"vero","traduction_fr":"mais ; quant à","page_source":10,"annee":"9e","vocabulaire":3,"forme":"vero"},{"type":"adjectif","lemme":"vester","type_declinaison":"adjectif possessif (3e décl.)","nombre":"singulier","traduction_fr":"votre ; le vôtre","page_source":20,"annee":"9e","vocabulaire":8,"forme":"vester, vestra, vestrum"},{"type":"nom","lemme":"via","genitif":"-ae","declinaison":1,"genre":"féminin","nombre":"singulier","traduction_fr":"la route, la rue","page_source":10,"annee":"9e","vocabulaire":3,"forme":"via, -ae, f."},{"type":"nom","lemme":"victoria","genitif":"-ae","declinaison":1,"genre":"féminin","nombre":"singulier","traduction_fr":"la victoire","page_source":8,"annee":"9e","vocabulaire":2,"forme":"victoria, -ae, f."},{"type":"verbe","lemme":"video","conjugaison":"3e conjugaison","formes_principales":"video, -es, -ere, vidi, visum","traduction_fr":"voir","page_source":18,"annee":"9e","vocabulaire":7,"forme":"video, -es, -ere, vidi, visum"},{"type":"verbe","lemme":"vinco","conjugaison":"3e conjugaison","formes_principales":"vinco, -is, -ere, vici, victum","traduction_fr":"vaincre","page_source":18,"annee":"9e","vocabulaire":7,"forme":"vinco, -is, -ere, vici, victum"},{"type":"nom","lemme":"vir","genitif":"viri","declinaison":2,"genre":"masculin","nombre":"singulier","traduction_fr":"l'homme","page_source":12,"annee":"9e","vocabulaire":4,"forme":"vir, viri, m."},{"type":"nom","lemme":"virtus","genitif":"virtutis","declinaison":3,"genre":"féminin","nombre":"singulier","traduction_fr":"le courage ; la qualité","page_source":24,"annee":"9e","vocabulaire":10,"forme":"virtus, virtutis, f."},{"type":"nom","lemme":"vita","genitif":"-ae","declinaison":1,"genre":"féminin","nombre":"singulier","traduction_fr":"la vie","page_source":8,"annee":"9e","vocabulaire":2,"forme":"vita, -ae, f."},{"type":"nom","lemme":"vitium","genitif":"vitii","declinaison":2,"genre":"neutre","nombre":"singulier","traduction_fr":"le vice, le défaut","page_source":18,"annee":"9e","vocabulaire":7,"forme":"vitium, vitii, n."},{"type":"verbe","lemme":"vivo","conjugaison":"3e conjugaison","formes_principales":"vivo, -is, -ere, vixi, victum","traduction_fr":"vivre","page_source":16,"annee":"9e","vocabulaire":6,"forme":"vivo, -is, -ere, vixi, victum"},{"type":"verbe","lemme":"voco","conjugaison":"1re conjugaison","formes_principales":"voco, -as, -are, -avi, -atum","traduction_fr":"appeler","page_source":16,"annee":"9e","vocabulaire":6,"forme":"voco, -as, -are, -avi, -atum"}]};
+const ENTREE = VOCAB.entrees || [];
+
+/* ---- classes de questions (dérivées des données) ---- */
+/* Une classe distincte est créée pour chaque type ayant >= SEUIL exemples ;
+   les types rares (peu d'exemples) sont regroupés dans "autres". */
+const SEUIL = 20;
+const PLURIEL = {nom:"noms", verbe:"verbes", adjectif:"adjectifs", adverbe:"adverbes",
+                 nombre:"nombres", préposition:"prépositions", conjonction:"conjonctions",
+                 interrogatif:"interrogatifs", locution:"locutions"};
+const ORDRE = ["nom","verbe","adjectif","adverbe","nombre"]; // priorité d'affichage
+const COUNTS = [10,20,30];
+
+const CATS = (()=>{
+  const counts={};
+  for(const e of ENTREE) counts[e.type]=(counts[e.type]||0)+1;
+  const qualifie=Object.keys(counts).filter(t=>counts[t]>=SEUIL);
+  const propres=ORDRE.filter(t=>qualifie.includes(t))
+                     .concat(qualifie.filter(t=>!ORDRE.includes(t)));
+  const propresSet=new Set(propres);
+  const cats=propres.map(function(t){ return {
+    key:t, label:(PLURIEL[t]||t+"s"), count:counts[t],
+    match:function(tt){ return function(e){ return e.type===tt; }; }(t)
+  };});
+  const nAutres=Object.keys(counts).filter(t=>!propresSet.has(t))
+                               .reduce(function(s,t){ return s+counts[t]; },0);
+  if(nAutres>0) cats.push({ key:"autres", label:"Autres", count:nAutres,
+    match:function(e){ return !propresSet.has(e.type); } });
+  cats.push({ key:"tous", label:"Tous", count:ENTREE.length, match:function(){ return true; } });
+  return cats;
+})();
+function catByKey(k){ return CATS.find(function(c){return c.key===k;}) || CATS[CATS.length-1]; }
+
+/* les vocabulaires réellement présents dans les données */
+const VOLS = (()=>{
+  const s = new Set();
+  for(const e of ENTREE){ const v=e.vocabulaire; (Array.isArray(v)?v:[v]).forEach(x=>s.add(x)); }
+  return [...s].sort((a,b)=>a-b);
+})();
+
+/* ---- utilitaires ---- */
+function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+function distinctTrads(list){ const seen=new Set(),out=[]; for(const e of list){const t=(e.traduction_fr||"").trim(); if(t && !seen.has(t)){seen.add(t);out.push(t);} } return out; }
+
+/* ---- construction de l'écran config ---- */
+const vocList=document.getElementById("vocList");
+for(const v of VOLS){
+  const id="voc_"+v;
+  const d=document.createElement("div"); d.className="chk";
+  d.innerHTML=`<input type="checkbox" id="${id}" value="${v}" checked><label for="${id}">Vocab. ${v}</label>`;
+  vocList.appendChild(d);
+}
+const typeList=document.getElementById("typeList");
+for(const c of CATS){
+  const id="type_"+c.key;
+  const d=document.createElement("div"); d.className="chk";
+  // sélection MULTIPLE : toutes les cases cochées par défaut (« tous » = tout)
+  d.innerHTML=`<input type="checkbox" name="type" id="${id}" value="${c.key}" checked><label for="${id}">${c.label}<span class="tiny">${c.count}</span></label>`;
+  typeList.appendChild(d);
+}
+// « Tous » pilote les autres cases (sélection multiple)
+(function(){
+  const all=document.getElementById("type_tous");
+  const ones=[].slice.call(typeList.querySelectorAll('input[name="type"]')).filter(function(i){return i.value!=="tous";});
+  if(!all) return;
+  all.addEventListener("change",function(){ ones.forEach(function(i){ i.checked=all.checked; }); });
+  ones.forEach(function(i){ i.addEventListener("change",function(){ all.checked=ones.every(function(x){return x.checked;}); }); });
+})();
+const countList=document.getElementById("countList");
+for(const c of COUNTS){
+  const id="count_"+c;
+  const d=document.createElement("div"); d.className="chk";
+  d.innerHTML=`<input type="radio" name="count" id="${id}" value="${c}" ${c===20?"checked":""}><label for="${id}">${c}</label>`;
+  countList.appendChild(d);
+}
+document.getElementById("subtitle").textContent =
+  `${ENTREE.length} mots · ${VOLS.length} vocabulaires (${VOLS[0]} → ${VOLS[VOLS.length-1]}) · ${CATS.length-1} classes`;
+
+document.getElementById("allVoc").onclick=()=>document.querySelectorAll("#vocList input").forEach(i=>i.checked=true);
+document.getElementById("noneVoc").onclick=()=>document.querySelectorAll("#vocList input").forEach(i=>i.checked=false);
+
+/* ---- sélection courante ---- */
+function readConfig(){
+  const vols=[...document.querySelectorAll("#vocList input:checked")].map(i=>+i.value);
+  const typeKeys=[...document.querySelectorAll('#typeList input[name="type"]:checked')].map(i=>i.value).filter(v=>v!=="tous");
+  const count=+(document.querySelector('input[name="count"]:checked')||{}).value||20;
+  return {vols,typeKeys,count};
+}
+function filterPool(cfg){
+  const cats=cfg.typeKeys.map(catByKey);
+  return ENTREE.filter(e=>{
+    const vs=Array.isArray(e.vocabulaire)?e.vocabulaire:[e.vocabulaire];
+    return vs.some(v=>cfg.vols.includes(v)) && cats.some(c=>c.match(e));
+  });
+}
+function makeDeck(cfg){
+  const pool=filterPool(cfg);
+  // déduplique (lemme + traduction) pour éviter les répétitions exactes
+  const seen=new Set(), uniq=[];
+  for(const e of shuffle(pool.slice())){ const k=(e.lemme||e.forme)+"|"+e.traduction_fr; if(!seen.has(k)){seen.add(k);uniq.push(e);} }
+  return uniq.slice(0, cfg.count);
+}
+function makeOptions(entry){
+  const correct=(entry.traduction_fr||"").trim();
+  // distracteurs en priorité même type, puis élargis à tout le lexique
+  let dist = shuffle(distinctTrads(ENTREE.filter(e=>e.type===entry.type && e.traduction_fr!==correct)));
+  if(dist.length<3){
+    const extra=shuffle(distinctTrads(ENTREE.filter(e=>e.traduction_fr!==correct && !dist.includes(e.traduction_fr))));
+    dist=dist.concat(extra);
+  }
+  const opts=shuffle([correct, ...dist.slice(0,3)]);
+  return {opts, correct};
+}
+
+/* ---- machine à états du quiz ---- */
+const screens={config:document.getElementById("screen-config"),quiz:document.getElementById("screen-quiz"),score:document.getElementById("screen-score")};
+function show(name){ for(const k in screens) screens[k].classList.toggle("hidden", k!==name); window.scrollTo(0,0); }
+let timers=[];
+function later(fn,ms){ const t=setTimeout(fn,ms); timers.push(t); return t; }
+function clearTimers(){ timers.forEach(clearTimeout); timers=[]; }
+
+let deck=[], idx=0, score=0, locked=false;
+
+function startQuiz(){
+  const cfg=readConfig(), warn=document.getElementById("configWarn");
+  if(cfg.vols.length===0){ warn.textContent="⚠️ Choisis au moins un vocabulaire."; return; }
+  if(cfg.typeKeys.length===0){ warn.textContent="⚠️ Choisis au moins un type de questions."; return; }
+  warn.textContent="";
+  deck=makeDeck(cfg);
+  if(deck.length===0){ warn.textContent="⚠️ Aucun mot pour cette sélection — change de vocabulaire ou de type."; return; }
+  idx=0; score=0;
+  show("quiz");
+  askQuestion();
+}
+function askQuestion(){
+  clearTimers(); locked=false;
+  const e=deck[idx];
+  document.getElementById("qCount").textContent=`Question ${idx+1} / ${deck.length}`;
+  document.getElementById("qType").textContent=(e.type||"");
+  document.getElementById("progBar").style.width=(100*idx/deck.length)+"%";
+  document.getElementById("qPos").textContent=e.type||"";
+  document.getElementById("qLatin").textContent=e.forme||e.lemme||"";
+  document.getElementById("feedback").textContent=""; document.getElementById("feedback").className="feedback";
+  const optsBox=document.getElementById("opts"); optsBox.classList.add("hidden"); optsBox.innerHTML="";
+  document.getElementById("think").classList.remove("hidden");
+
+  const {opts,correct}=makeOptions(e);
+  later(()=>{ // révélation après 3 s
+    document.getElementById("think").classList.add("hidden");
+    optsBox.classList.remove("hidden");
+    for(const txt of opts){
+      const b=document.createElement("button"); b.type="button"; b.className="opt"; b.textContent=txt;
+      b.onclick=()=>choose(b,txt,correct);
+      optsBox.appendChild(b);
+    }
+  }, 3000);
+}
+function choose(btn,txt,correct){
+  if(locked) return; locked=true;
+  const optsBox=document.getElementById("opts");
+  const btns=[...optsBox.querySelectorAll(".opt")];
+  btns.forEach(b=>b.disabled=true);
+  const fb=document.getElementById("feedback");
+  if(txt===correct){
+    btn.classList.add("ok"); fb.textContent="✅ Bien !"; fb.className="feedback good";
+    score++;
+    later(next, 3000); // 3 s d'affichage avant la question suivante
+  }else{
+    btn.classList.add("ko");
+    const good=btns.find(b=>b.textContent===correct); if(good) good.classList.add("ok");
+    fb.textContent="❌ Réponse correcte : "+correct; fb.className="feedback bad";
+    later(next, 3000); // 3 s d'affichage avant la question suivante
+  }
+}
+function next(){ idx++; if(idx>=deck.length) finish(); else askQuestion(); }
+function finish(){
+  clearTimers();
+  document.getElementById("progBar").style.width="100%";
+  document.getElementById("scoreBig").textContent=`${score} / ${deck.length}`;
+  const p=Math.round(100*score/deck.length);
+  const msg=document.getElementById("scoreMsg");
+  msg.textContent = p>=90 ? "🏆 Excellent ! Tu maîtrises." : p>=70 ? "👍 Bien joué ! Encore un effort." :
+                      p>=50 ? "🙂 Pas mal — continue à t'entraîner." : "💪 Continue, tu vas progresser !";
+  show("score");
+}
+
+document.getElementById("startBtn").onclick=startQuiz;
+document.getElementById("againBtn").onclick=()=>{ clearTimers(); show("config"); };
+document.addEventListener("keydown",e=>{
+  if(screens.quiz.classList.contains("hidden")) return;
+  if(locked||!["1","2","3","4"].includes(e.key)) return;
+  const b=document.getElementById("opts").querySelectorAll(".opt")[+e.key-1];
+  if(b && !b.disabled) b.click();
+});
+</script>
+</body>
+</html>
