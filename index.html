@@ -74,10 +74,12 @@
        background:#fff;cursor:pointer;transition:.12s;color:var(--ink)}
   .opt:hover:not(:disabled){border-color:var(--accent2)}
   .opt:disabled{cursor:default}
+  .opts.locked .opt{pointer-events:none} /* pendant la révélation : le tap traverse et passe à la suite */
   .opt.ok{background:var(--okbg);border-color:var(--ok);color:#14532d}
   .opt.ko{background:var(--kobg);border-color:var(--ko);color:#7f1d1d}
   .feedback{text-align:center;font-weight:800;height:24px;margin-top:10px}
   .feedback.good{color:var(--ok)} .feedback.bad{color:var(--ko)}
+  .hint{color:var(--muted);font-size:13px;font-weight:700;text-align:center;min-height:16px;margin-top:10px}
   /* score */
   .score{text-align:center}
   .score .big{font-size:64px;font-weight:900;margin:6px 0}
@@ -142,6 +144,7 @@
       <div class="think" id="think"><span>Réfléchis…</span><span class="dots"><i></i><i></i><i></i></span></div>
       <div class="opts hidden" id="opts"></div>
       <div class="feedback" id="feedback"></div>
+      <div class="hint" id="tapHint"></div>
     </div>
   </section>
 
@@ -308,11 +311,14 @@ function makeOptions(entry){
 /* ---- machine à états du quiz ---- */
 const screens={config:document.getElementById("screen-config"),quiz:document.getElementById("screen-quiz"),score:document.getElementById("screen-score")};
 function show(name){ for(const k in screens) screens[k].classList.toggle("hidden", k!==name); window.scrollTo(0,0); }
-let timers=[];
-function later(fn,ms){ const t=setTimeout(fn,ms); timers.push(t); return t; }
-function clearTimers(){ timers.forEach(clearTimeout); timers=[]; }
+/* minuteur unique, annulable et « flushable » (le tap peut sauter l'attente) */
+let curTimer=null, pendingFn=null;
+function unschedule(){ if(curTimer){ clearTimeout(curTimer); curTimer=null; } pendingFn=null; }
+function schedule(fn,ms){ unschedule(); pendingFn=fn; curTimer=setTimeout(function(){ curTimer=null; pendingFn=null; fn(); }, ms); }
+function flush(){ const f=pendingFn; unschedule(); if(f) f(); }
 
-let deck=[], idx=0, score=0, locked=false;
+let deck=[], idx=0, score=0, locked=false, phase="idle"; // idle | think | answer | reveal
+function setHint(t){ const el=document.getElementById("tapHint"); if(el) el.textContent=t||""; }
 
 function startQuiz(){
   const cfg=readConfig(), warn=document.getElementById("configWarn");
@@ -326,7 +332,7 @@ function startQuiz(){
   askQuestion();
 }
 function askQuestion(){
-  clearTimers(); locked=false;
+  unschedule(); locked=false; phase="think";
   const e=deck[idx];
   document.getElementById("qCount").textContent=`Question ${idx+1} / ${deck.length}`;
   document.getElementById("qType").textContent=(e.type||"");
@@ -334,42 +340,48 @@ function askQuestion(){
   document.getElementById("qPos").textContent=e.type||"";
   document.getElementById("qLatin").textContent=e.forme||e.lemme||"";
   document.getElementById("feedback").textContent=""; document.getElementById("feedback").className="feedback";
-  const optsBox=document.getElementById("opts"); optsBox.classList.add("hidden"); optsBox.innerHTML="";
+  const optsBox=document.getElementById("opts"); optsBox.classList.add("hidden"); optsBox.classList.remove("locked"); optsBox.innerHTML="";
   document.getElementById("think").classList.remove("hidden");
+  setHint("👆 Touche l'écran pour afficher les réponses");
 
   const {opts,correct}=makeOptions(e);
-  later(()=>{ // révélation après 3 s
+  const reveal=function(){
+    if(phase!=="think") return;
+    phase="answer";
     document.getElementById("think").classList.add("hidden");
     optsBox.classList.remove("hidden");
     for(const txt of opts){
       const b=document.createElement("button"); b.type="button"; b.className="opt"; b.textContent=txt;
-      b.onclick=()=>choose(b,txt,correct);
+      b.onclick=function(ev){ ev.stopPropagation(); choose(b,txt,correct); };
       optsBox.appendChild(b);
     }
-  }, 3000);
+    setHint("");
+  };
+  schedule(reveal, 3000); // révélation après 3 s — SAUTABLE par un tap
 }
 function choose(btn,txt,correct){
-  if(locked) return; locked=true;
+  if(locked || phase!=="answer") return; locked=true; phase="reveal";
   const ok=(txt===correct);
   recordAnswer(deck[idx], ok); // alimente l'entraînement adaptatif
   const optsBox=document.getElementById("opts");
   const btns=[...optsBox.querySelectorAll(".opt")];
   btns.forEach(b=>b.disabled=true);
+  optsBox.classList.add("locked"); // le tap traverse les réponses => passe à la suite
   const fb=document.getElementById("feedback");
   if(ok){
     btn.classList.add("ok"); fb.textContent="✅ Bien !"; fb.className="feedback good";
     score++;
-    later(next, 3000); // 3 s d'affichage avant la question suivante
   }else{
     btn.classList.add("ko");
     const good=btns.find(b=>b.textContent===correct); if(good) good.classList.add("ok");
     fb.textContent="❌ Réponse correcte : "+correct; fb.className="feedback bad";
-    later(next, 3000); // 3 s d'affichage avant la question suivante
   }
+  setHint("👆 Touche l'écran pour continuer");
+  schedule(next, 3000); // 3 s d'affichage — SAUTABLE par un tap
 }
 function next(){ idx++; if(idx>=deck.length) finish(); else askQuestion(); }
 function finish(){
-  clearTimers();
+  unschedule(); phase="idle"; setHint("");
   document.getElementById("progBar").style.width="100%";
   document.getElementById("scoreBig").textContent=`${score} / ${deck.length}`;
   const p=Math.round(100*score/deck.length);
@@ -379,8 +391,14 @@ function finish(){
   show("score");
 }
 
-document.getElementById("startBtn").onclick=startQuiz;
-document.getElementById("againBtn").onclick=()=>{ clearTimers(); updateProgStatus(); show("config"); };
+document.getElementById("startBtn").onclick=function(ev){ ev.stopPropagation(); startQuiz(); };
+document.getElementById("againBtn").onclick=function(ev){ ev.stopPropagation(); unschedule(); phase="idle"; updateProgStatus(); show("config"); };
+
+/* Tap = sauter l'attente : « think » → afficher les réponses ; « reveal » → question suivante */
+document.addEventListener("click", function(){
+  if(screens.quiz.classList.contains("hidden")) return;
+  if(phase==="think" || phase==="reveal") flush();
+});
 function updateProgStatus(){ const el=document.getElementById("progStatus"); if(!el) return; const t=trackedCount();
   el.textContent = t===0 ? "Aucun historique : les questions sont tirées au hasard. Les mots ratés seront privilégiés ensuite."
     : `${t} mot(s) suivis · ${weakCount()} fragile(s) — les ratés reviennent plus souvent.`; }
