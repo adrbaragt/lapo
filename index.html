@@ -167,6 +167,7 @@ try{ var _t=(JSON.parse(localStorage.getItem("vocab9e.settings.v1")||"{}")||{}).
           </div>
           <button class="link-btn" id="resetProg" type="button">Réinitialiser la progression</button>
         </div>
+        <div class="tiny" style="margin-left:0;margin-top:8px">Chaque erreur double la fréquence d'un mot, chaque réussite la divise par deux — jusqu'à 10× moins souvent pour un mot bien acquis.</div>
         <div class="tiny" id="progStatus" style="margin-top:8px"></div>
         <button class="btn2 hidden" id="reviseWeak" type="button">🎯 Réviser mes mots fragiles</button>
       </fieldset>
@@ -373,12 +374,17 @@ function loadStats(){ try{ return JSON.parse(localStorage.getItem(STORE_KEY)||"{
 let STATS = loadStats();
 function saveStats(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(STATS)); }catch(e){} }
 function wordId(e){ return anneeOf(e)+"|"+(e.lemme||e.forme||"")+"|"+(e.traduction_fr||""); }
-function weightOf(e){ const s=STATS[wordId(e)]; if(!s||typeof s.w!=="number") return 1; return Math.min(Math.max(s.w,1),32); }
+/* Poids d'un mot : ×2 à chaque erreur (jusqu'à 32, soit bien plus souvent),
+   ÷2 à chaque réussite (jusqu'à 0.1, soit jusqu'à 10× MOINS souvent qu'un mot
+   jamais rencontré). Un mot bien acquis se fait donc rare sans disparaître. */
+const W_MIN = 0.1, W_MAX = 32;
+function weightOf(e){ const s=STATS[wordId(e)]; if(!s||typeof s.w!=="number") return 1; return Math.min(Math.max(s.w,W_MIN),W_MAX); }
 function recordAnswer(e, ok){ const id=wordId(e); const s=STATS[id]||(STATS[id]={w:1,c:0,e:0});
-  if(ok){ s.w=Math.max(1,(s.w||1)/2); s.c=(s.c||0)+1; } else { s.w=Math.min(32,(s.w||1)*2); s.e=(s.e||0)+1; }
+  if(ok){ s.w=Math.max(W_MIN,(s.w||1)/2); s.c=(s.c||0)+1; } else { s.w=Math.min(W_MAX,(s.w||1)*2); s.e=(s.e||0)+1; }
   s.t=Date.now(); saveStats(); }
 function trackedCount(){ return Object.keys(STATS).length; }
 function weakCount(){ let n=0; for(const id in STATS){ if((STATS[id].w||1)>=4) n++; } return n; }
+function masteredCount(){ let n=0; for(const id in STATS){ if((STATS[id].w||1)<=0.25) n++; } return n; }
 function weakEntries(){ return scopeEntries().filter(function(e){ return weightOf(e)>=4; }); }
 function updateWeakBtn(){ const b=document.getElementById("reviseWeak"); if(!b) return;
   const n=weakEntries().length;
@@ -608,8 +614,8 @@ document.addEventListener("click", function(){
   if(phase==="think" || phase==="reveal") flush();
 });
 function updateProgStatus(){ const el=document.getElementById("progStatus"); if(!el) return; const t=trackedCount();
-  el.textContent = t===0 ? "Aucun historique : les questions sont tirées au hasard. Les mots ratés seront privilégiés ensuite."
-    : `${t} mot(s) suivis · ${weakCount()} fragile(s) — les ratés reviennent plus souvent.`; }
+  el.textContent = t===0 ? "Aucun historique : les questions sont tirées au hasard. Les mots ratés seront privilégiés, les mots réussis écartés."
+    : `${t} mot(s) suivis · ${weakCount()} fragile(s) (proposés plus souvent) · ${masteredCount()} bien acquis (proposés moins souvent).`; }
 document.getElementById("resetProg").onclick=()=>{ if(confirm("Effacer toute la progression ? Les mots ne seront plus privilégiés.")) resetProgress(); };
 updateProgStatus();
 initConfig();
