@@ -1,0 +1,198 @@
+% !TEX program = pdflatex
+% Test n°3 — Inéquations et équations de degré 1 — 2e fournée (5 séries A–E)
+% Compiler avec : tectonic -X compile Test3_Inequations_5_series2.tex
+\documentclass[10pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage{amsmath}
+\usepackage[margin=2cm]{geometry}
+\usepackage{fancyhdr}
+
+\newcommand{\tp}{$'$} % apostrophe (') pour les milliers : 1'980
+\newcommand{\dts}{\dots}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\small\thepage\ sur 10}
+
+% ---------------------------------------------------------------------------
+\newcommand{\seriesheader}[1]{%
+  {\small\itshape DATE : 16 SEPTEMBRE 2026}\\[3pt]
+  {\large\bfseries MATHÉMATIQUES --- 1C}\\[3pt]
+  {\bfseries Test n°3 --- Inéquations et équations de degré 1 --- Série #1}\\[7pt]
+  \setlength{\tabcolsep}{12pt}
+  \begin{tabular}{|l|c|c|c|c|c|}
+    \hline
+    Question & 1 & 2 & 3 & 4 & Total \\ \hline
+    Points   & 9 & 4 & 4 & 3 & 20 \\ \hline
+    Points obtenus & & & & & \\ \hline
+  \end{tabular}\\[8pt]
+  {\small
+  \textbf{CONSIGNES :}\par
+  \hspace*{1.2em}---  Répondre sur une feuille annexe sur laquelle vous inscrirez votre nom et prénom.\par
+  \hspace*{1.2em}---  Une présentation et une rédaction soignées sont exigées.\par
+  \hspace*{1.2em}---  Seules les réponses justifiées par calculs ou raisonnements seront prises en compte.\par
+  \hspace*{1.2em}---  La note ne comptera pas.\par
+  \hspace*{1.2em}---  Calculatrice autorisée.\par
+  }\vspace{5pt}
+  Nom et Prénom : \underline{\hspace{7.2cm}}\qquad Prénom voisin : \underline{\hspace{3.2cm}}\par
+  \vspace{7pt}
+  \noindent\textbf{1. (9 points)}\quad Déterminez algébriquement l'ensemble des solutions des équations et inéquations suivantes :\par
+  \vspace{4pt}%
+}
+
+\newcommand{\qline}[2]{\noindent #1.\hspace{1.5em} #2 \par \vspace{9pt}}
+
+% ---------------------------------------------------------------------------
+\begin{document}
+
+% ============================ SÉRIE A ====================================
+\seriesheader{A}
+\qline{1}{$3(2x + 4) = 5(x - 1)$}
+\qline{2}{$\dfrac{x}{4} - \dfrac{1}{3} = \dfrac{x - 3}{6}$}
+\qline{3}{$8 - 5x \;>\; 2 - 3x$}
+\qline{4}{$2x - 3(x - 5) \;\le\; 4 + x$}
+\vspace{2pt}
+\noindent\textbf{2. (4 points)}\quad Un réservoir de 300~L est rempli par deux robinets : le premier laisse couler 40~L/h et le second 55~L/h. Les deux robinets sont ouverts ensemble pendant 2~h, puis le premier est fermé et le second continue seul jusqu'à ce que le réservoir soit plein. Déterminez la durée totale (en heures) pendant laquelle le second robinet a coulé.\par
+\vspace{11pt}
+\noindent\textbf{3. (4 points)}\quad Dans les formules suivantes, exprimez la variable indiquée en fonction des autres.\par
+\vspace{4pt}
+\noindent a)\hspace{1.5em} $P = 2(a + b)$ \hfill $a$ = \dts \par \vspace{6pt}
+\noindent b)\hspace{1.5em} $T = 2\pi r$ \hfill $r$ = \dts \par \vspace{6pt}
+\noindent c)\hspace{1.5em} $S = \dfrac{1}{2}\, b\, h$ \hfill $b$ = \dts \par \vspace{11pt}
+\noindent\textbf{4. (3 points)}\quad Au cinéma, 75~personnes se présentent à la billetterie. Le billet adulte coûte 32~CHF et le billet étudiant 20~CHF. La recette totale s'élève à 1\tp980~CHF. Déterminez le nombre d'adultes et le nombre d'étudiants.
+\clearpage
+
+% ============================ SÉRIE B ====================================
+\seriesheader{B}
+\qline{1}{$\dfrac{x - 4}{2} + 1 = \dfrac{x + 3}{3}$}
+\qline{2}{$4x + 2(3 - x) = 2x + 7$}
+\qline{3}{$1 + 6x \;\ge\; 3 - 2x$}
+\qline{4}{$5 - x \;<\; 2(1 + x)$}
+\vspace{2pt}
+\noindent\textbf{2. (4 points)}\quad Dans une ferme, on élève des lapins et des poules. En comptant les animaux, on recense 30~têtes et 84~pattes au total. Déterminez le nombre de lapins et le nombre de poules.\par
+\vspace{11pt}
+\noindent\textbf{3. (4 points)}\quad Dans les formules suivantes, exprimez la variable indiquée en fonction des autres.\par
+\vspace{4pt}
+\noindent a)\hspace{1.5em} $A = a \cdot b$ \hfill $b$ = \dts \par \vspace{6pt}
+\noindent b)\hspace{1.5em} $y = 3x - 2$ \hfill $x$ = \dts \par \vspace{6pt}
+\noindent c)\hspace{1.5em} $U = 8 - 3t$ \hfill $t$ = \dts \par \vspace{11pt}
+\noindent\textbf{4. (3 points)}\quad Un taxi facture 5~CHF de prix de base, puis 1,50~CHF par kilomètre parcouru. Un passager paie 38~CHF pour un trajet effectué sans arrêt. Déterminez la longueur du trajet (en km).
+\clearpage
+
+% ============================ SÉRIE C ====================================
+\seriesheader{C}
+\qline{1}{$6 - 2(x - 1) = 3(1 - x)$}
+\qline{2}{$\dfrac{2x}{3} - \dfrac{1}{6} = \dfrac{x}{2}$}
+\qline{3}{$3x - 7 \;\le\; 2x - 4$}
+\qline{4}{$\dfrac{x + 2}{4} - \dfrac{x - 1}{6} = \dfrac{1}{3}$}
+\vspace{2pt}
+\noindent\textbf{2. (4 points)}\quad Une agence de location propose deux formules pour louer une voiture : la formule~1 coûte 300~CHF (forfait, kilométrage illimité) ; la formule~2 coûte 10~CHF par jour plus 0,50~CHF par kilomètre parcouru. Pour quelles distances (en km) la formule~2 devient-elle plus coûteuse que la formule~1 ? Combien paierait-on pour un trajet de 600~km avec chacune des deux formules ?\par
+\vspace{11pt}
+\noindent\textbf{3. (4 points)}\quad Dans les formules suivantes, exprimez la variable indiquée en fonction des autres.\par
+\vspace{4pt}
+\noindent a)\hspace{1.5em} $v = \dfrac{x_1 - x_2}{t}$ \hfill $x_1$ = \dts \par \vspace{6pt}
+\noindent b)\hspace{1.5em} $M = a - 2b$ \hfill $b$ = \dts \par \vspace{6pt}
+\noindent c)\hspace{1.5em} $Q = 4S - 3$ \hfill $S$ = \dts \par \vspace{11pt}
+\noindent\textbf{4. (3 points)}\quad Un père a trois fois l'âge de son fils. Dans 12~ans, le père aura le double de l'âge de son fils. Déterminez l'âge actuel de chacun.
+\clearpage
+
+% ============================ SÉRIE D ====================================
+\seriesheader{D}
+\qline{1}{$4(x + 1) - (2x - 5) = 2 - x$}
+\qline{2}{$5 - \dfrac{x - 1}{2} = \dfrac{x}{4}$}
+\qline{3}{$7x + 3 \;<\; 5x - 1$}
+\qline{4}{$3(2x - 1) + 2(5 + x) = 4 - 2x$}
+\vspace{2pt}
+\noindent\textbf{2. (4 points)}\quad Un hôtel dispose de 24~chambres : des chambres simples facturées 120~CHF la nuit et des chambres doubles facturées 180~CHF la nuit. Une nuit complète, toutes les chambres étant occupées, rapporte 3\tp480~CHF. Déterminez le nombre de chambres simples et le nombre de chambres doubles.\par
+\vspace{11pt}
+\noindent\textbf{3. (4 points)}\quad Dans les formules suivantes, exprimez la variable indiquée en fonction des autres.\par
+\vspace{4pt}
+\noindent a)\hspace{1.5em} $V = l' \cdot h$ \hfill $h$ = \dts \par \vspace{6pt}
+\noindent b)\hspace{1.5em} $P = 4a$ \hfill $a$ = \dts \par \vspace{6pt}
+\noindent c)\hspace{1.5em} $n = 2p + 5$ \hfill $p$ = \dts \par \vspace{11pt}
+\noindent\textbf{4. (3 points)}\quad Le plus grand de deux nombres dépasse le plus petit de 12, et trois fois le plus petit dépasse deux fois le plus grand de 7. Déterminez les deux nombres.
+\clearpage
+
+% ============================ SÉRIE E ====================================
+\seriesheader{E}
+\qline{1}{$\dfrac{2x - 1}{5} - 1 = \dfrac{x}{3}$}
+\qline{2}{$\dfrac{x - 2}{3} + \dfrac{x + 1}{4} = 1$}
+\qline{3}{$4 - x \;\ge\; 2(1 + x) - 3$}
+\qline{4}{$10 - 2(3x - 1) \;<\; 5 - x$}
+\vspace{2pt}
+\noindent\textbf{2. (4 points)}\quad Une société de reprographie facture les 100~premières pages imprimées gratuitement, puis 0,80~CHF par page supplémentaire. Le budget alloué à l'impression est de 320~CHF. Déterminez le nombre maximal de pages que la société peut faire imprimer.\par
+\vspace{11pt}
+\noindent\textbf{3. (4 points)}\quad Dans les formules suivantes, exprimez la variable indiquée en fonction des autres.\par
+\vspace{4pt}
+\noindent a)\hspace{1.5em} $x = a + 5b$ \hfill $b$ = \dts \par \vspace{6pt}
+\noindent b)\hspace{1.5em} $H = \dfrac{A + B}{2}$ \hfill $A$ = \dts \par \vspace{6pt}
+\noindent c)\hspace{1.5em} $L = 360 - 2x$ \hfill $x$ = \dts \par \vspace{11pt}
+\noindent\textbf{4. (3 points)}\quad Une voiture parcourt une certaine distance à vitesse constante en 3~h à 90~km/h. En combien de temps (en heures) parcourrait-elle la même distance à 105~km/h ?
+\clearpage
+
+% ============================ CORRECTION =================================
+\newcommand{\corrheader}[1]{%
+  {\small\itshape DATE : 16 SEPTEMBRE 2026}\\[3pt]
+  {\large\bfseries CORRECTION --- MATHÉMATIQUES 1C}\\[3pt]
+  {\bfseries Test n°3 --- Inéquations et équations de degré 1 --- Série #1}\\[10pt]\par%
+}
+\newcommand{\ansline}[1]{\noindent #1 \par \vspace{6pt}}
+
+% --- Série A ---
+\corrheader{A}
+\ansline{\textbf{1. 1)}\quad $3(2x+4) = 5(x-1) \Rightarrow 6x+12 = 5x-5 \Rightarrow x = -17$. \;$S = \{-17\}$}
+\ansline{\textbf{1. 2)}\quad $\dfrac{x}{4} - \dfrac{1}{3} = \dfrac{x-3}{6} \;\xrightarrow{\;\times 6\;}\; 3x - 4 = x - 3 \Rightarrow 2x = 1 \Rightarrow x = \dfrac{1}{2}$. \;$S = \left\{\dfrac{1}{2}\right\}$}
+\ansline{\textbf{1. 3)}\quad $8 - 5x > 2 - 3x \Rightarrow 6 > 2x \Rightarrow x < 3$. \;$S = \,]-\infty\,;\,3[$}
+\ansline{\textbf{1. 4)}\quad $2x - 3(x-5) \le 4 + x \Rightarrow -x + 15 \le x + 4 \Rightarrow 11 \le 2x \Rightarrow x \ge \dfrac{11}{2}$. \;$S = \left[\dfrac{11}{2}\,;\,+\infty\right[$}
+\ansline{\textbf{2.}\quad Soit $x$ la durée totale (en h) du second robinet : $\;40 \cdot 2 + 55x = 300 \Rightarrow 55x = 220 \Rightarrow x = 4$. Le second robinet a coulé pendant 4~h au total.}
+\ansline{\textbf{3. a)}\quad $a = \dfrac{P}{2} - b$\qquad\textbf{b)}\quad $r = \dfrac{T}{2\pi}$\qquad\textbf{c)}\quad $b = \dfrac{2S}{h}$}
+\ansline{\textbf{4.}\quad Soit $x$ le nombre d'adultes : $\;32x + 20(75 - x) = 1\tp980 \Rightarrow 12x = 480 \Rightarrow x = 40$. Il y a 40~adultes et 35~étudiants.}
+\clearpage
+
+% --- Série B ---
+\corrheader{B}
+\ansline{\textbf{1. 1)}\quad $\dfrac{x-4}{2} + 1 = \dfrac{x+3}{3} \;\xrightarrow{\;\times 6\;}\; 3(x-4) + 6 = 2(x+3) \Rightarrow 3x - 6 = 2x + 6 \Rightarrow x = 12$. \;$S = \{12\}$}
+\ansline{\textbf{1. 2)}\quad $4x + 2(3-x) = 2x + 7 \Rightarrow 2x + 6 = 2x + 7 \Rightarrow 6 = 7$, impossible. \;$S = \varnothing$}
+\ansline{\textbf{1. 3)}\quad $1 + 6x \ge 3 - 2x \Rightarrow 8x \ge 2 \Rightarrow x \ge \dfrac{1}{4}$. \;$S = \left[\dfrac{1}{4}\,;\,+\infty\right[$}
+\ansline{\textbf{1. 4)}\quad $5 - x < 2(1 + x) \Rightarrow 5 - x < 2 + 2x \Rightarrow 3 < 3x \Rightarrow x > 1$. \;$S = \,]1\,;\,+\infty\,[$}
+\ansline{\textbf{2.}\quad Soit $x$ le nombre de lapins : $\;4x + 2(30 - x) = 84 \Rightarrow 2x = 24 \Rightarrow x = 12$. Il y a 12~lapins et 18~poules.}
+\ansline{\textbf{3. a)}\quad $b = \dfrac{A}{a}$\qquad\textbf{b)}\quad $x = \dfrac{y + 2}{3}$\qquad\textbf{c)}\quad $t = \dfrac{8 - U}{3}$}
+\ansline{\textbf{4.}\quad $1{,}50\,x + 5 = 38 \Rightarrow 1{,}50\,x = 33 \Rightarrow x = 22$. Le trajet mesure 22~km.}
+\clearpage
+
+% --- Série C ---
+\corrheader{C}
+\ansline{\textbf{1. 1)}\quad $6 - 2(x-1) = 3(1-x) \Rightarrow 8 - 2x = 3 - 3x \Rightarrow x = -5$. \;$S = \{-5\}$}
+\ansline{\textbf{1. 2)}\quad $\dfrac{2x}{3} - \dfrac{1}{6} = \dfrac{x}{2} \;\xrightarrow{\;\times 6\;}\; 4x - 1 = 3x \Rightarrow x = 1$. \;$S = \{1\}$}
+\ansline{\textbf{1. 3)}\quad $3x - 7 \le 2x - 4 \Rightarrow x \le 3$. \;$S = \,]-\infty\,;\,3\,]$}
+\ansline{\textbf{1. 4)}\quad $\dfrac{x+2}{4} - \dfrac{x-1}{6} = \dfrac{1}{3} \;\xrightarrow{\;\times 12\;}\; 3(x+2) - 2(x-1) = 4 \Rightarrow x + 8 = 4 \Rightarrow x = -4$. \;$S = \{-4\}$}
+\ansline{\textbf{2.}\quad Formule 2 plus coûteuse : $\;10 + 0{,}50\,x > 300 \Rightarrow 0{,}50\,x > 290 \Rightarrow x > 580$. Pour 600~km : formule~1 $= 300$~CHF ; formule~2 $= 10 + 0{,}50 \times 600 = 310$~CHF.}
+\ansline{\textbf{3. a)}\quad $x_1 = x_2 + v t$\qquad\textbf{b)}\quad $b = \dfrac{a - M}{2}$\qquad\textbf{c)}\quad $S = \dfrac{Q + 3}{4}$}
+\ansline{\textbf{4.}\quad Soit $x$ l'âge du fils : $\;3x + 12 = 2(x + 12) \Rightarrow 3x + 12 = 2x + 24 \Rightarrow x = 12$. Le fils a 12~ans et le père 36~ans.}
+\clearpage
+
+% --- Série D ---
+\corrheader{D}
+\ansline{\textbf{1. 1)}\quad $4(x+1) - (2x-5) = 2 - x \Rightarrow 2x + 9 = 2 - x \Rightarrow 3x = -7 \Rightarrow x = -\dfrac{7}{3}$. \;$S = \left\{-\dfrac{7}{3}\right\}$}
+\ansline{\textbf{1. 2)}\quad $5 - \dfrac{x-1}{2} = \dfrac{x}{4} \;\xrightarrow{\;\times 4\;}\; 20 - 2(x-1) = x \Rightarrow 22 - 2x = x \Rightarrow 3x = 22 \Rightarrow x = \dfrac{22}{3}$. \;$S = \left\{\dfrac{22}{3}\right\}$}
+\ansline{\textbf{1. 3)}\quad $7x + 3 < 5x - 1 \Rightarrow 2x < -4 \Rightarrow x < -2$. \;$S = \,]-\infty\,;\,-2\,[$}
+\ansline{\textbf{1. 4)}\quad $3(2x-1) + 2(5+x) = 4 - 2x \Rightarrow 8x + 7 = 4 - 2x \Rightarrow 10x = -3 \Rightarrow x = -\dfrac{3}{10}$. \;$S = \left\{-\dfrac{3}{10}\right\}$}
+\ansline{\textbf{2.}\quad Soit $x$ le nombre de chambres doubles : $\;180x + 120(24 - x) = 3\tp480 \Rightarrow 60x = 600 \Rightarrow x = 10$. Il y a 10~chambres doubles et 14~chambres simples.}
+\ansline{\textbf{3. a)}\quad $h = \dfrac{V}{l'}$\qquad\textbf{b)}\quad $a = \dfrac{P}{4}$\qquad\textbf{c)}\quad $p = \dfrac{n - 5}{2}$}
+\ansline{\textbf{4.}\quad Soit $x$ le plus petit nombre : le plus grand est $x + 12$. Trois fois le plus petit dépasse deux fois le plus grand de 7 : $\;3x - 2(x+12) = 7 \Rightarrow x = 31$ ; d'où $x + 12 = 43$ ; vérification : $3 \cdot 31 - 2 \cdot 43 = 7$. Les deux nombres sont 31 et 43.}
+\clearpage
+
+% --- Série E ---
+\corrheader{E}
+\ansline{\textbf{1. 1)}\quad $\dfrac{2x-1}{5} - 1 = \dfrac{x}{3} \;\xrightarrow{\;\times 15\;}\; 3(2x-1) - 15 = 5x \Rightarrow x = 18$. \;$S = \{18\}$}
+\ansline{\textbf{1. 2)}\quad $\dfrac{x-2}{3} + \dfrac{x+1}{4} = 1 \;\xrightarrow{\;\times 12\;}\; 4(x-2) + 3(x+1) = 12 \Rightarrow 7x - 5 = 12 \Rightarrow x = \dfrac{17}{7}$. \;$S = \left\{\dfrac{17}{7}\right\}$}
+\ansline{\textbf{1. 3)}\quad $4 - x \ge 2(1+x) - 3 \Rightarrow 5 \ge 3x \Rightarrow x \le \dfrac{5}{3}$. \;$S = \,]-\infty\,;\,\dfrac{5}{3}\,]$}
+\ansline{\textbf{1. 4)}\quad $10 - 2(3x-1) < 5 - x \Rightarrow 12 - 6x < 5 - x \Rightarrow 7 < 5x \Rightarrow x > \dfrac{7}{5}$. \;$S = \,\left]\dfrac{7}{5}\,;\,+\infty\,\right[$}
+\ansline{\textbf{2.}\quad $0{,}80\,(x - 100) \le 320 \Rightarrow 0{,}80\,x \le 400 \Rightarrow x \le 500$. La société peut faire imprimer au plus 500~pages.}
+\ansline{\textbf{3. a)}\quad $b = \dfrac{x - a}{5}$\qquad\textbf{b)}\quad $A = 2H - B$\qquad\textbf{c)}\quad $x = \dfrac{360 - L}{2}$}
+\ansline{\textbf{4.}\quad Soit $t$ le temps (en h) : $\;90 \cdot 3 = 105 \cdot t \Rightarrow t = \dfrac{270}{105} = \dfrac{6}{7}$~h, soit environ 51,4~min.}
+
+\end{document}

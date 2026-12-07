@@ -1,0 +1,2489 @@
+{
+  "meta": {
+    "source": "Vocabulaire latin — Forum 10e",
+    "description": "Dictionnaire latin-français extrait du vocabulaire Forum 10e (p. 28-49).",
+    "nb_entrees": 257,
+    "types": [
+      "nom",
+      "adjectif",
+      "verbe",
+      "adverbe",
+      "préposition",
+      "conjonction",
+      "interrogatif",
+      "nombre",
+      "locution"
+    ],
+    "note": "Les métadonnées (déclinaison, genre, conjugaison…) sont dérivées des désinences indiquées dans le manuel."
+  },
+  "entrees": [
+    {
+      "type": "nom",
+      "lemme": "(ops)",
+      "genitif": "opis",
+      "declinaison": 3,
+      "genre": "féminin",
+      "nombre": "singulier",
+      "traduction_fr": "l'aide, le secours",
+      "page_source": 28,
+      "forme": "(ops), opis, f."
+    },
+    {
+      "type": "verbe",
+      "lemme": "abeo",
+      "conjugaison": "4e conjugaison",
+      "formes_principales": "abeo, -is, -ire, -ii, -itum",
+      "traduction_fr": "s'en aller, partir",
+      "page_source": 38,
+      "forme": "abeo, -is, -ire, -ii, -itum"
+    },
+    {
+      "type": "conjonction",
+      "lemme": "ac / atque",
+      "sous_type": "coordonnante",
+      "traduction_fr": "et",
+      "page_source": 35,
+      "forme": "ac / atque"
+    },
+    {
+      "type": "adjectif",
+      "lemme": "acer",
+      "type_declinaison": "adjectif à 3 terminaisons (3e décl.)",
+      "nombre": "singulier",
+      "traduction_fr": "vif",
+      "page_source": 32,
+      "forme": "acer, acris, acre"
+    },
+    {
+      "type": "verbe",
+      "lemme": "addo",
+      "conjugaison": "3e conjugaison",
+      "formes_principales": "addo, -is, -ere, addidi, additum",
+      "traduction_fr": "ajouter",
+      "page_source": 42,
+      "forme": "addo, -is, -ere, addidi, additum"
+    },
+    {
+      "type": "verbe",
+      "lemme": "adeo",
+      "conjugaison": "4e conjugaison",
+      "formes_principales": "adeo, -is, -ire, -ii, -itum",
+      "traduction_fr": "aller vers, s'approcher de",
+      "page_source": 38,
+      "forme": "adeo, -is, -ire, -ii, -itum"
+    },
+    {
+      "type": "nom",
+      "lemme": "adolescens",
+      "genitif": "adolescentis",
+      "declinaison": 3,
+      "genre": "masculin",
+      "nombre": "singulier",
+      "traduction_fr": "le jeune homme (17 à 30 ans)",
+      "page_source": 32,
+      "forme": "adolescens, adolescentis, m."
+    },
+    {
+      "type": "verbe",
+      "lemme": "adspicio",
+      "conjugaison": "3e conjugaison",
+      "formes_principales": "adspicio, -is, -ere, -spxi, -spectum",
+      "traduction_fr": "voir, apercevoir, regarder",
+      "page_source": 36,
+      "forme": "adspicio, -is, -ere, -spxi, -spectum"
+    },
+    {
+      "type": "préposition",
+      "lemme": "adversus",
+      "régime": "accusatif",
+      "phrase": "adversus + acc.",
+      "traduction_fr": "contre",
+      "page_source": 29,
+      "forme": "adversus + acc."
+    },
+    {
+      "type": "nom",
+      "lemme": "aetas",
+      "genitif": "-atis",
+      "declinaison": 3,
+      "genre": "féminin",
+      "nombre": "singulier",
+      "traduction_fr": "la vie ; l'âge ; l'époque",
+      "page_source": 48,
+      "forme": "aetas, -atis, f."
+    },
+    {
+      "type": "verbe",
+      "lemme": "ago",
+      "conjugaison": "3e conjugaison",
+      "formes_principales": "ago, -is, -ere, egi, actum",
+      "traduction_fr": "faire, agir ; pousser (devant soi)",
+      "page_source": 34,
+      "forme": "ago, -is, -ere, egi, actum"
+    },
+    {
+      "type": "adjectif",
+      "lemme": "alienus",
+      "type_declinaison": "adjectif à 2 terminaisons (m./f. 1re, n. 2e)",
+      "nombre": "singulier",
+      "traduction_fr": "d'autrui ; étranger à",
+      "page_source": 48,
+      "forme": "alienus, -a, -um (+ abl.)"
+    },
+    {
+      "type": "adjectif",
+      "lemme": "alius",
+      "type_declinaison": "adjectif à 2 terminaisons (m./f. 1re, n. 2e)",
+      "nombre": "singulier",
+      "traduction_fr": "un autre ; autre",
+      "page_source": 48,
+      "forme": "alius, alia, aliud"
+    },
+    {
+      "type": "adjectif",
+      "lemme": "alter",
+      "type_declinaison": "adjectif à 3 terminaisons (2e/3e décl.)",
+      "nombre": "singulier",
+      "traduction_fr": "l'autre (de deux)",
+      "page_source": 48,
+      "forme": "alter, -era, -erum"
+    },
+    {
+      "type": "adjectif",
+      "lemme": "altus",
+      "type_declinaison": "adjectif à 2 terminaisons (m./f. 1re, n. 2e)",
+      "nombre": "singulier",
+      "traduction_fr": "haut ; profond",
+      "page_source": 34,
+      "forme": "altus, -a, -um"
+    },
+    {
+      "type": "verbe",
+      "lemme": "ambulo",
+      "conjugaison": "1re conjugaison",
+      "formes_principales": "ambulo, -as, -are, -avi, -atum",
+      "traduction_fr": "se promener, marcher",
+      "page_source": 38,
+      "forme": "ambulo, -as, -are, -avi, -atum"
+    },
+    {
+      "type": "nom",
+      "lemme": "amicitia",
+      "genitif": "-ae",
+      "declinaison": 1,
+      "genre": "féminin",
+      "nombre": "singulier",
+      "traduction_fr": "l'amitié",
+      "page_source": 44,
+      "forme": "amicitia, -ae, f."
+    },
+    {
+      "type": "verbe",
+      "lemme": "amitto",
+      "conjugaison": "3e conjugaison",
+      "formes_principales": "amitto, -is, -ere, amisi, amissum",
+      "traduction_fr": "perdre",
+      "page_source": 42,
+      "forme": "amitto, -is, -ere, amisi, amissum"
+    },
+    {
+      "type": "nom",
+      "lemme": "amor",
+      "genitif": "-oris",
+      "declinaison": 3,
+      "genre": "masculin",
+      "nombre": "singulier",
+      "traduction_fr": "l'amour",
+      "page_source": 30,
+      "forme": "amor, -oris, m."
+    },
+    {
+      "type": "adverbe",
+      "lemme": "ante",
+      "traduction_fr": "avant, auparavant",
+      "page_source": 42,
+      "forme": "ante"
+    },
+    {
+      "type": "préposition",
+      "lemme": "apud",
+      "régime": "accusatif",
+      "phrase": "apud + acc.",
+      "traduction_fr": "près de, chez",
+      "page_source": 35,
+      "forme": "apud + acc."
+    },
+    {
+      "type": "nom",
+      "lemme": "arbor",
+      "genitif": "-oris",
+      "declinaison": 3,
+      "genre": "féminin",
+      "nombre": "singulier",
+      "traduction_fr": "l'arbre",
+      "page_source": 34,
+      "forme": "arbor, -oris, f."
+    },
+    {
+      "type": "nom",
+      "lemme": "ars",
+      "genitif": "artis",
+      "declinaison": 3,
+      "genre": "féminin",
+      "nombre": "singulier",
+      "traduction_fr": "l'art ; le moyen",
+      "page_source": 28,
+      "forme": "ars, artis, f."
+    },
+    {
+      "type": "conjonction",
+      "lemme": "at",
+      "sous_type": "coordonnante",
+      "traduction_fr": "mais (au contraire)",
+      "page_source": 43,
+      "forme": "at"
+    },
+    {
+      "type": "nom",
+      "lemme": "Athenae",
+      "genitif": "-arum",
+      "declinaison": 1,
+      "genre": "féminin",
+      "nombre": "pluriel",
+      "traduction_fr": "Athènes",
+      "page_source": 38,
+      "forme": "Athenae, -arum, f. pl."
+    },
+    {
+      "type": "nom",
+      "lemme": "audacia",
+      "genitif": "-ae",
+      "declinaison": 1,
+      "genre": "féminin",
+      "nombre": "singulier",
+      "traduction_fr": "l'audace",
+      "page_source": 32,
+      "forme": "audacia, -ae, f."
+    },
+    {
+      "type": "adjectif",
+      "lemme": "audax",
+      "type_declinaison": "adjectif à 3 terminaisons (3e décl.)",
+      "nombre": "singulier",
+      "traduction_fr": "audacieux",
+      "page_source": 37,
+      "forme": "audax, audacis, 3 g."
+    },
+    {
+      "type": "verbe",
+      "lemme": "audeo",
+      "conjugaison": "3e conjugaison",
+      "formes_principales": "audeo, -es, -ere",
+      "traduction_fr": "oser",
+      "page_source": 38,
+      "forme": "audeo, -es, -ere"
+    },
+    {
+      "type": "verbe",
+      "lemme": "audio",
+      "conjugaison": "4e conjugaison",
+      "formes_principales": "audio, -is, -ire, -ivi, -itum",
+      "traduction_fr": "entendre dire que (+ prop. inf.)",
+      "page_source": 44,
+      "forme": "audio, -is, -ire, -ivi, -itum"
+    },
+    {
+      "type": "nom",
+      "lemme": "aurum",
+      "genitif": "-i",
+      "declinaison": 2,
+      "genre": "neutre",
+      "nombre": "singulier",
+      "traduction_fr": "l'or",
+      "page_source": 28,
+      "forme": "aurum, -i, n."
+    },
+    {
+      "type": "nom",
+      "lemme": "auspicium",
+      "genitif": "-i",
+      "declinaison": 2,
+      "genre": "neutre",
+      "nombre": "singulier",
+      "traduction_fr": "le présage, l'auspice",
+      "page_source": 48,
+      "forme": "auspicium, -i, n."
+    },
+    {
+      "type": "nom",
+      "lemme": "avis",
+      "genitif": "-is",
+      "declinaison": 3,
+      "genre": "féminin",
+      "nombre": "singulier",
+      "traduction_fr": "l'oiseau",
+      "page_source": 38,
+      "forme": "avis, -is, f."
+    },
+    {
+      "type": "nom",
+      "lemme": "beneficium",
+      "genitif": "-i",
+      "declinaison": 2,
+      "genre": "neutre",
+      "nombre": "singulier",
+      "traduction_fr": "le bienfait ; le service (rendu)",
+      "page_source": 46,
+      "forme": "beneficium, -i, n."
+    },
+    {
+      "type": "adjectif",
+      "lemme": "brevis",
+      "type_declinaison": "adjectif à 3 terminaisons (3e décl.)",
+      "nombre": "singulier",
+      "traduction_fr": "court, bref",
+      "page_source": 34,
+      "forme": "brevis, -is, -e"
+    },
+    {
+      "type": "verbe",
+      "lemme": "cado",
+      "conjugaison": "3e conjugaison",
+      "formes_principales": "cado, -is, -ere, cecidi, casum",
+      "traduction_fr": "tomber",
+      "page_source": 38,
+      "forme": "cado, -is, -ere, cecidi, casum"
+    },
+    {
+      "type": "nom",
+      "lemme": "caelum",
+      "genitif": "-i",
+      "declinaison": 2,
+      "genre": "neutre",
+      "nombre": "singulier",
+      "traduction_fr": "le ciel ; le climat",
+      "page_source": 38,
+      "forme": "caelum, -i, n."
+    },
+    {
+      "type": "nom",
+      "lemme": "caput",
+      "genitif": "-itis",
+      "declinaison": 3,
+      "genre": "neutre",
+      "nombre": "singulier",
+      "traduction_fr": "la tête ; la capitale",
+      "page_source": 30,
+      "forme": "caput, -itis, n."
+    },
+    {
+      "type": "adjectif",
+      "lemme": "Carthaginiensis",
+      "type_declinaison": "adjectif à 3 terminaisons (3e décl.)",
+      "nombre": "singulier",
+      "traduction_fr": "carthaginois",
+      "page_source": 32,
+      "forme": "Carthaginiensis, -is, -e"
+    },
+    {
+      "type": "nom",
+      "lemme": "Carthago",
+      "genitif": "-ginis",
+      "declinaison": 3,
+      "genre": "féminin",
+      "nombre": "singulier",
+      "traduction_fr": "Carthage",
+      "page_source": 32,
+      "forme": "Carthago, -ginis, f."
+    },
+    {
+      "type": "nom",
+      "lemme": "casus",
+      "genitif": "-us",
+      "declinaison": 4,
+      "genre": "masculin",
+      "nombre": "singulier",
+      "traduction_fr": "le hasard, le malheur, l'accident",
+      "page_source": 36,
+      "forme": "casus, -us, m."
+    },
+    {
+      "type": "verbe",
+      "lemme": "cereo",
+      "conjugaison": "3e conjugaison",
+      "formes_principales": "cereo, -es, -ere, -ui, - (+ abl.)",
+      "traduction_fr": "être privé de, manquer de",
+      "page_source": 34,
+      "forme": "cereo, -es, -ere, -ui, - (+ abl.)"
+    },
+    {
+      "type": "nom",
+      "lemme": "clades",
+      "genitif": "-is",
+      "declinaison": 3,
+      "genre": "féminin",
+      "nombre": "singulier",
+      "traduction_fr": "le désastre",
+      "page_source": 46,
+      "forme": "clades, -is, f."
+    },
+    {
+      "type": "nom",
+      "lemme": "clamor",
+      "genitif": "clamoris",
+      "declinaison": 3,
+      "genre": "masculin",
+      "nombre": "singulier",
+      "traduction_fr": "la clameur, les cris",
+      "page_source": 38,
+      "forme": "clamor, clamoris, m."
+    },
+    {
+      "type": "nom",
+      "lemme": "classis",
+      "genitif": "-is",
+      "declinaison": 3,
+      "genre": "féminin",
+      "nombre": "singulier",
+      "traduction_fr": "la flotte",
+      "page_source": 48,
+      "forme": "classis, -is, f."
+    },
+    {
+      "type": "verbe",
+      "lemme": "cogo",
+      "conjugaison": "3e conjugaison",
+      "formes_principales": "cogo, -is, -ere, coegi, coactum",
+      "traduction_fr": "réunir ; forcer à (+ inf.)",
+      "page_source": 48,
+      "forme": "cogo, -is, -ere, coegi, coactum"
+    },
+    {
+      "type": "verbe",
+      "lemme": "committo",
+      "conjugaison": "3e conjugaison",
+      "formes_principales": "committo, -is, -ere, -misi, -missum",
+      "traduction_fr": "confier ; entreprendre, commencer",
+      "page_source": 28,
+      "forme": "committo, -is, -ere, -misi, -missum"
+    },
+    {
+      "type": "verbe",
+      "lemme": "condo",
+      "conjugaison": "3e conjugaison",
+      "formes_principales": "condo, -is, -ere, -didi, -ditum",
+      "traduction_fr": "fonder ; cacher",
+      "page_source": 28,
+      "forme": "condo, -is, -ere, -didi, -ditum"
+    },
+    {
+      "type": "verbe",
+      "lemme": "conficio",
+      "conjugaison": "3e conjugaison",
+      "formes_principales": "conficio, -is, -ere, -feci, -fectum",
+      "traduction_fr": "achever",
+      "page_source": 36,
+      "forme": "conficio, -is, -ere, -feci, -fectum"
+    },
+    {
+      "type": "verbe",
+      "lemme": "contemno",
+      "conjugaison": "3e conjugaison",
+      "formes_principales": "contemno, -is, -ere, contempsi, contemptum",
+      "traduction_fr": "mépriser",
+      "page_source": 46,
+      "forme": "contemno, -is, -ere, contempsi, contemptum"
+    },
+    {
+      "type": "nom",
+      "lemme": "convivium",
+      "genitif": "convivii",
+      "declinaison": 2,
+      "genre": "neutre",
+      "nombre": "singulier",
+      "traduction_fr": "le banquet",
+      "page_source": 32,
+      "forme": "convivium, convivii, n."
+    },
+    {
+      "type": "verbe",
+      "lemme": "credo",
+      "conjugaison": "3e conjugaison",
+      "formes_principales": "credo, -is, -ere, credidi, creditum",
+      "traduction_fr": "croire (qqch.) ; faire confiance à (+ dat.)",
+      "page_source": 42,
+      "forme": "credo, -is, -ere, credidi, creditum"
+    },
+    {
+      "type": "adjectif",
+      "lemme": "crudelis",
+      "type_declinaison": "adjectif à 3 terminaisons (3e décl.)",
+      "nombre": "singulier",
+      "traduction_fr": "cruel",
+      "page_source": 46,
+      "forme": "crudelis, -is, -e"
+    },
+    {
+      "type": "nom",
+      "lemme": "culpa",
+      "genitif": "-ae",
+      "declinaison": 1,
+      "genre": "féminin",
+      "nombre": "singulier",
+      "traduction_fr": "la faute",
+      "page_source": 48,
+      "forme": "culpa, -ae, f."
+    },
+    {
+      "type": "adverbe",
+      "lemme": "deinde",
+      "traduction_fr": "puis, ensuite",
+      "page_source": 31,
+      "forme": "deinde"
+    },
+    {
+      "type": "verbe",
+      "lemme": "deleo",
+      "conjugaison": "3e conjugaison",
+      "formes_principales": "deleo, -es, -ere, -evi, deletum",
+      "traduction_fr": "détruire",
+      "page_source": 42,
+      "forme": "deleo, -es, -ere, -evi, deletum"
+    },
+    {
+      "type": "adjectif",
+      "lemme": "dext(e)ra",
+      "type_declinaison": "adjectif à 2 terminaisons (m./f. 1re, n. 2e)",
+      "nombre": "singulier",
+      "traduction_fr": "la main droite",
+      "page_source": 45,
+      "forme": "dext(e)ra, -ae, f."
+    },
+    {
+      "type": "adjectif",
+      "lemme": "dexter",
+      "type_declinaison": "adjectif à 3 terminaisons (2e/3e décl.)",
+      "nombre": "singulier",
+      "traduction_fr": "placé à droite, droit",
+      "page_source": 45,
+      "forme": "dexter, -t(e)ra, -t(e)rum"
+    },
+    {
+      "type": "adjectif",
+      "lemme": "difficilis",
+      "type_declinaison": "adjectif à 3 terminaisons (3e décl.)",
+      "nombre": "singulier",
+      "traduction_fr": "difficile",
+      "page_source": 32,
+      "forme": "difficilis, -is, -e"
+    },
+    {
+      "type": "adjectif",
+      "lemme": "dignus",
+      "type_declinaison": "adjectif à 2 terminaisons (m./f. 1re, n. 2e)",
+      "nombre": "singulier",
+      "traduction_fr": "digne (de)",
+      "page_source": 45,
+      "forme": "dignus, -a, -um (+ abl.)"
+    },
+    {
+      "type": "verbe",
+      "lemme": "disco",
+      "conjugaison": "3e conjugaison",
+      "formes_principales": "disco, -is, -ere, didici, -",
+      "traduction_fr": "étudier, apprendre",
+      "page_source": 46,
+      "forme": "disco, -is, -ere, didici, -"
+    },
+    {
+      "type": "adjectif",
+      "lemme": "dives",
+      "type_declinaison": "adjectif à 3 terminaisons (3e décl.)",
+      "nombre": "singulier",
+      "traduction_fr": "riche",
+      "page_source": 32,
+      "forme": "dives, divitis, 3 g."
+    },
+    {
+      "type": "verbe",
+      "lemme": "divido",
+      "conjugaison": "3e conjugaison",
+      "formes_principales": "divido, -is, -ere, -visi, -visum",
+      "traduction_fr": "partager, répartir ; séparer de (ab + abl.)",
+      "page_source": 48,
+      "forme": "divido, -is, -ere, -visi, -visum"
+    },
+    {
+      "type": "nom",
+      "lemme": "divitiae",
+      "genitif": "-arum",
+      "declinaison": 1,
+      "genre": "féminin",
+      "nombre": "pluriel",
+      "traduction_fr": "les richesses",
+      "page_source": 42,
+      "forme": "divitiae, -arum, f. pl."
+    },
+    {
+      "type": "adjectif",
+      "lemme": "doctus",
+      "type_declinaison": "adjectif à 2 terminaisons (m./f. 1re, n. 2e)",
+      "nombre": "singulier",
+      "traduction_fr": "savant",
+      "page_source": 34,
+      "forme": "doctus, -a, -um"
+    },
+    {
+      "type": "nom",
+      "lemme": "domus",
+      "genitif": "-us",
+      "declinaison": 4,
+      "genre": "féminin",
+      "nombre": "singulier",
+      "traduction_fr": "la maison",
+      "page_source": 36,
+      "forme": "domus, -us, f."
+    },
+    {
+      "type": "adverbe",
+      "lemme": "enim",
+      "traduction_fr": "en effet",
+      "page_source": 31,
+      "forme": "enim"
+    },
+    {
+      "type": "verbe",
+      "lemme": "eo",
+      "conjugaison": "4e conjugaison",
+      "formes_principales": "eo, is, ire, i(v)i, itum",
+      "traduction_fr": "aller",
+      "page_source": 38,
+      "forme": "eo, is, ire, i(v)i, itum"
+    },
+    {
+      "type": "nom",
+      "lemme": "eques",
+      "genitif": "equitis",
+      "declinaison": 3,
+      "genre": "masculin",
+      "nombre": "singulier",
+      "traduction_fr": "le cavalier ; le chevalier",
+      "page_source": 34,
+      "forme": "eques, equitis, m."
+    },
+    {
+      "type": "nom",
+      "lemme": "exemplum",
+      "genitif": "-i",
+      "declinaison": 2,
+      "genre": "neutre",
+      "nombre": "singulier",
+      "traduction_fr": "l'exemple",
+      "page_source": 46,
+      "forme": "exemplum, -i, n."
+    },
+    {
+      "type": "verbe",
+      "lemme": "exeo",
+      "conjugaison": "4e conjugaison",
+      "formes_principales": "exeo, -is, -ire, -ii, -itum",
+      "traduction_fr": "sortir",
+      "page_source": 38,
+      "forme": "exeo, -is, -ire, -ii, -itum"
+    },
+    {
+      "type": "nom",
+      "lemme": "exercitus",
+      "genitif": "-us",
+      "declinaison": 4,
+      "genre": "masculin",
+      "nombre": "singulier",
+      "traduction_fr": "l'armée",
+      "page_source": 36,
+      "forme": "exercitus, -us, m."
+    },
+    {
+      "type": "verbe",
+      "lemme": "existimo",
+      "conjugaison": "1re conjugaison",
+      "formes_principales": "existimo, -as, -are, -avi, -atum",
+      "traduction_fr": "estimer que, juger que (+ prop. inf.)",
+      "page_source": 46,
+      "forme": "existimo, -as, -are, -avi, -atum"
+    },
+    {
+      "type": "verbe",
+      "lemme": "exspecto",
+      "conjugaison": "1re conjugaison",
+      "formes_principales": "exspecto, -as, -are, -avi, -atum",
+      "traduction_fr": "attendre",
+      "page_source": 46,
+      "forme": "exspecto, -as, -are, -avi, -atum"
+    },
+    {
+      "type": "adverbe",
+      "lemme": "facile",
+      "traduction_fr": "facilement",
+      "page_source": 45,
+      "forme": "facile"
+    },
+    {
+      "type": "adjectif",
+      "lemme": "facilis",
+      "type_declinaison": "adjectif à 3 terminaisons (3e décl.)",
+      "nombre": "singulier",
+      "traduction_fr": "facile",
+      "page_source": 32,
+      "forme": "facilis, -is, -e"
+    },
+    {
+      "type": "adjectif",
+      "lemme": "felix",
+      "type_declinaison": "adjectif à 3 terminaisons (3e décl.)",
+      "nombre": "singulier",
+      "traduction_fr": "heureux, chanceux",
+      "page_source": 37,
+      "forme": "felix, felicis, 3 g."
+    },
+    {
+      "type": "adjectif",
+      "lemme": "ferox",
+      "type_declinaison": "adjectif à 3 terminaisons (3e décl.)",
+      "nombre": "singulier",
+      "traduction_fr": "farouche, fougueux",
+      "page_source": 32,
+      "forme": "ferox, ferocis, 3 g."
+    },
+    {
+      "type": "nom",
+      "lemme": "filia",
+      "genitif": "-ae",
+      "declinaison": 1,
+      "genre": "féminin",
+      "nombre": "singulier",
+      "traduction_fr": "la fille",
+      "page_source": 46,
+      "forme": "filia, -ae, f."
+    },
+    {
+      "type": "nom",
+      "lemme": "fines",
+      "genitif": "-ium",
+      "declinaison": 3,
+      "genre": "masculin",
+      "nombre": "pluriel",
+      "traduction_fr": "les frontières, le territoire",
+      "page_source": 30,
+      "forme": "fines, -ium, m. pl."
+    },
+    {
+      "type": "verbe",
+      "lemme": "fingo",
+      "conjugaison": "3e conjugaison",
+      "formes_principales": "fingo, -is, -ere, finxi, fictum",
+      "traduction_fr": "façonner",
+      "page_source": 42,
+      "forme": "fingo, -is, -ere, finxi, fictum"
+    },
+    {
+      "type": "nom",
+      "lemme": "finis",
+      "genitif": "-is",
+      "declinaison": 3,
+      "genre": "masculin",
+      "nombre": "singulier",
+      "traduction_fr": "la fin, la limite",
+      "page_source": 30,
+      "forme": "finis, -is, m."
+    },
+    {
+      "type": "nom",
+      "lemme": "flumen",
+      "genitif": "fluminis",
+      "declinaison": 3,
+      "genre": "neutre",
+      "nombre": "singulier",
+      "traduction_fr": "le fleuve, le cours d'eau",
+      "page_source": 34,
+      "forme": "flumen, fluminis, n."
+    },
+    {
+      "type": "adverbe",
+      "lemme": "forte",
+      "traduction_fr": "par hasard",
+      "page_source": 49,
+      "forme": "forte"
+    },
+    {
+      "type": "adjectif",
+      "lemme": "fortis",
+      "type_declinaison": "adjectif à 3 terminaisons (3e décl.)",
+      "nombre": "singulier",
+      "traduction_fr": "courageux",
+      "page_source": 32,
+      "forme": "fortis, -is, -e"
+    },
+    {
+      "type": "verbe",
+      "lemme": "frango",
+      "conjugaison": "3e conjugaison",
+      "formes_principales": "frango, -is, -ere, fregi, fractum",
+      "traduction_fr": "briser",
+      "page_source": 42,
+      "forme": "frango, -is, -ere, fregi, fractum"
+    },
+    {
+      "type": "nom",
+      "lemme": "frater",
+      "genitif": "-tris",
+      "declinaison": 3,
+      "genre": "masculin",
+      "nombre": "singulier",
+      "traduction_fr": "le frère",
+      "page_source": 30,
+      "forme": "frater, -tris, m."
+    },
+    {
+      "type": "nom",
+      "lemme": "frumentum",
+      "genitif": "-i",
+      "declinaison": 2,
+      "genre": "neutre",
+      "nombre": "singulier",
+      "traduction_fr": "le blé",
+      "page_source": 28,
+      "forme": "frumentum, -i, n."
+    },
+    {
+      "type": "verbe",
+      "lemme": "fugio",
+      "conjugaison": "3e conjugaison",
+      "formes_principales": "fugio, -is, -ere, fugi, -",
+      "traduction_fr": "fuir",
+      "page_source": 34,
+      "forme": "fugio, -is, -ere, fugi, -"
+    },
+    {
+      "type": "nom",
+      "lemme": "Gallia",
+      "genitif": "-ae",
+      "declinaison": 1,
+      "genre": "féminin",
+      "nombre": "singulier",
+      "traduction_fr": "la Gaule",
+      "page_source": 48,
+      "forme": "Gallia, -ae, f."
+    },
+    {
+      "type": "verbe",
+      "lemme": "gaudeo",
+      "conjugaison": "3e conjugaison",
+      "formes_principales": "gaudeo, -es, -ere (+ abl.)",
+      "traduction_fr": "se réjouir (de)",
+      "page_source": 36,
+      "forme": "gaudeo, -es, -ere (+ abl.)"
+    },
+    {
+      "type": "nom",
+      "lemme": "gens",
+      "genitif": "-tis",
+      "declinaison": 3,
+      "genre": "féminin",
+      "nombre": "singulier",
+      "traduction_fr": "le peuple ; la famille",
+      "page_source": 48,
+      "forme": "gens, -tis, f."
+    },
+    {
+      "type": "nom",
+      "lemme": "Graecia",
+      "genitif": "-ae",
+      "declinaison": 1,
+      "genre": "féminin",
+      "nombre": "singulier",
+      "traduction_fr": "la Grèce",
+      "page_source": 38,
+      "forme": "Graecia, -ae, f."
+    },
+    {
+      "type": "adjectif",
+      "lemme": "Graecus",
+      "type_declinaison": "adjectif à 2 terminaisons (m./f. 1re, n. 2e)",
+      "nombre": "singulier",
+      "traduction_fr": "grec",
+      "page_source": 39,
+      "forme": "Graecus, -a, -um"
+    },
+    {
+      "type": "adjectif",
+      "lemme": "Graecus",
+      "type_declinaison": "adjectif à 2 terminaisons (m./f. 1re, n. 2e)",
+      "nombre": "singulier",
+      "traduction_fr": "le Grec",
+      "page_source": 39,
+      "forme": "Graecus, -i, m."
+    },
+    {
+      "type": "locution",
+      "lemme": "gratias agere (+ dat.)",
+      "note": "expression figée (verba facere = parler ; iter facere = faire route ; gratias agere = remercier ; memoria tenere = se souvenir de ; rationem habere = tenir compte ; poenas dare = être puni)",
+      "traduction_fr": "remercier",
+      "page_source": 34,
+      "forme": "gratias agere (+ dat.)"
+    },
+    {
+      "type": "adjectif",
+      "lemme": "gravis",
+      "type_declinaison": "adjectif à 3 terminaisons (3e décl.)",
+      "nombre": "singulier",
+      "traduction_fr": "lourd ; pénible ; grave",
+      "page_source": 34,
+      "forme": "gravis, -is, -e"
+    },
+    {
+      "type": "nom",
+      "lemme": "gravitas",
+      "genitif": "-atis",
+      "declinaison": 3,
+      "genre": "féminin",
+      "nombre": "singulier",
+      "traduction_fr": "le poids ; le sérieux ; la gravité",
+      "page_source": 32,
+      "forme": "gravitas, -atis, f."
+    },
+    {
+      "type": "adverbe",
+      "lemme": "haud",
+      "traduction_fr": "ne... pas (devant un adjectif ou un adverbe)",
+      "page_source": 37,
+      "forme": "haud"
+    },
+    {
+      "type": "adverbe",
+      "lemme": "haud procul (ab + abl.)",
+      "traduction_fr": "non loin (de)",
+      "page_source": 37,
+      "forme": "haud procul (ab + abl.)"
+    },
+    {
+      "type": "nom",
+      "lemme": "hiems",
+      "genitif": "hiemis",
+      "declinaison": 3,
+      "genre": "féminin",
+      "nombre": "singulier",
+      "traduction_fr": "l'hiver",
+      "page_source": 36,
+      "forme": "hiems, hiemis, f."
+    },
+    {
+      "type": "nom",
+      "lemme": "hortus",
+      "genitif": "-i",
+      "declinaison": 2,
+      "genre": "masculin",
+      "nombre": "singulier",
+      "traduction_fr": "le jardin",
+      "page_source": 36,
+      "forme": "hortus, -i, m."
+    },
+    {
+      "type": "nom",
+      "lemme": "hospes",
+      "genitif": "-tis",
+      "declinaison": 3,
+      "genre": "masculin",
+      "nombre": "singulier",
+      "traduction_fr": "l'hôte",
+      "page_source": 48,
+      "forme": "hospes, -tis, m."
+    },
+    {
+      "type": "nom",
+      "lemme": "humanitas",
+      "genitif": "-atis",
+      "declinaison": 3,
+      "genre": "féminin",
+      "nombre": "singulier",
+      "traduction_fr": "l'humanité",
+      "page_source": 38,
+      "forme": "humanitas, -atis, f."
+    },
+    {
+      "type": "adjectif",
+      "lemme": "humanus",
+      "type_declinaison": "adjectif à 2 terminaisons (m./f. 1re, n. 2e)",
+      "nombre": "singulier",
+      "traduction_fr": "humain ; civilisé",
+      "page_source": 34,
+      "forme": "humanus, -a, -um"
+    },
+    {
+      "type": "adjectif",
+      "lemme": "humilis",
+      "type_declinaison": "adjectif à 3 terminaisons (3e décl.)",
+      "nombre": "singulier",
+      "traduction_fr": "humble",
+      "page_source": 35,
+      "forme": "humilis, -is, -e"
+    },
+    {
+      "type": "nom",
+      "lemme": "humus",
+      "genitif": "-i",
+      "declinaison": 2,
+      "genre": "féminin",
+      "nombre": "singulier",
+      "traduction_fr": "le sol, la terre",
+      "page_source": 38,
+      "forme": "humus, -i, f. (loc. : humi)"
+    },
+    {
+      "type": "adverbe",
+      "lemme": "igitur",
+      "traduction_fr": "donc",
+      "page_source": 47,
+      "forme": "igitur"
+    },
+    {
+      "type": "nom",
+      "lemme": "ignis",
+      "genitif": "-is",
+      "declinaison": 3,
+      "genre": "masculin",
+      "nombre": "singulier",
+      "traduction_fr": "le feu",
+      "page_source": 44,
+      "forme": "ignis, -is, m."
+    },
+    {
+      "type": "nom",
+      "lemme": "imperator",
+      "genitif": "-oris",
+      "declinaison": 3,
+      "genre": "masculin",
+      "nombre": "singulier",
+      "traduction_fr": "le général",
+      "page_source": 30,
+      "forme": "imperator, -oris, m."
+    },
+    {
+      "type": "nom",
+      "lemme": "imperium",
+      "genitif": "imperii",
+      "declinaison": 2,
+      "genre": "neutre",
+      "nombre": "singulier",
+      "traduction_fr": "le commandement ; le pouvoir ; l'empire",
+      "page_source": 30,
+      "forme": "imperium, imperii, n."
+    },
+    {
+      "type": "nom",
+      "lemme": "impetus",
+      "genitif": "-us",
+      "declinaison": 4,
+      "genre": "masculin",
+      "nombre": "singulier",
+      "traduction_fr": "l'élan, l'assaut, l'attaque",
+      "page_source": 36,
+      "forme": "impetus, -us, m."
+    },
+    {
+      "type": "verbe",
+      "lemme": "incipio",
+      "conjugaison": "3e conjugaison",
+      "formes_principales": "incipio, -is, -ere, incepi, inceptum",
+      "traduction_fr": "commencer, entreprendre",
+      "page_source": 36,
+      "forme": "incipio, -is, -ere, incepi, inceptum"
+    },
+    {
+      "type": "verbe",
+      "lemme": "ineo",
+      "conjugaison": "4e conjugaison",
+      "formes_principales": "ineo, -is, -ire, -ii, -itum",
+      "traduction_fr": "entrer dans, commencer",
+      "page_source": 38,
+      "forme": "ineo, -is, -ire, -ii, -itum"
+    },
+    {
+      "type": "nom",
+      "lemme": "ingenium",
+      "genitif": "-i",
+      "declinaison": 2,
+      "genre": "neutre",
+      "nombre": "singulier",
+      "traduction_fr": "le talent ; l'intelligence ; le caractère",
+      "page_source": 46,
+      "forme": "ingenium, -i, n."
+    },
+    {
+      "type": "adjectif",
+      "lemme": "ingens",
+      "type_declinaison": "adjectif à 3 terminaisons (3e décl.)",
+      "nombre": "singulier",
+      "traduction_fr": "énorme, immense",
+      "page_source": 32,
+      "forme": "ingens, ingentis, 3 g."
+    },
+    {
+      "type": "nom",
+      "lemme": "inimicus",
+      "genitif": "-i",
+      "declinaison": 2,
+      "genre": "masculin",
+      "nombre": "singulier",
+      "traduction_fr": "l'ennemi",
+      "page_source": 38,
+      "forme": "inimicus, -i, m."
+    },
+    {
+      "type": "nom",
+      "lemme": "injuria",
+      "genitif": "-ae",
+      "declinaison": 1,
+      "genre": "féminin",
+      "nombre": "singulier",
+      "traduction_fr": "l'injustice ; le tort ; le dommage",
+      "page_source": 44,
+      "forme": "injuria, -ae, f."
+    },
+    {
+      "type": "adverbe",
+      "lemme": "injuria",
+      "note": "usage adverbial",
+      "traduction_fr": "injustement, à tort",
+      "page_source": 44,
+      "forme": "injuria (adverbe)"
+    },
+    {
+      "type": "nom",
+      "lemme": "inopia",
+      "genitif": "-ae",
+      "declinaison": 1,
+      "genre": "féminin",
+      "nombre": "singulier",
+      "traduction_fr": "la pauvreté, le dénuement",
+      "page_source": 46,
+      "forme": "inopia, -ae, f."
+    },
+    {
+      "type": "verbe",
+      "lemme": "intellego",
+      "conjugaison": "3e conjugaison",
+      "formes_principales": "intellego, -is, -ere, intellexi, intellectum",
+      "traduction_fr": "comprendre",
+      "page_source": 46,
+      "forme": "intellego, -is, -ere, intellexi, intellectum"
+    },
+    {
+      "type": "préposition",
+      "lemme": "inter",
+      "régime": "accusatif",
+      "phrase": "inter + acc.",
+      "traduction_fr": "entre, parmi",
+      "page_source": 43,
+      "forme": "inter + acc."
+    },
+    {
+      "type": "verbe",
+      "lemme": "intereo",
+      "conjugaison": "4e conjugaison",
+      "formes_principales": "intereo, -is, -ire, -ii, -itum",
+      "traduction_fr": "périr",
+      "page_source": 38,
+      "forme": "intereo, -is, -ire, -ii, -itum"
+    },
+    {
+      "type": "nom",
+      "lemme": "iter",
+      "genitif": "itineris",
+      "declinaison": 3,
+      "genre": "neutre",
+      "nombre": "singulier",
+      "traduction_fr": "le voyage ; le chemin",
+      "page_source": 32,
+      "forme": "iter, itineris, n."
+    },
+    {
+      "type": "locution",
+      "lemme": "iter facere (per + acc.)",
+      "note": "expression figée (verba facere = parler ; iter facere = faire route ; gratias agere = remercier ; memoria tenere = se souvenir de ; rationem habere = tenir compte ; poenas dare = être puni)",
+      "traduction_fr": "faire route, passer par",
+      "page_source": 32,
+      "forme": "iter facere (per + acc.)"
+    },
+    {
+      "type": "verbe",
+      "lemme": "jacio",
+      "conjugaison": "3e conjugaison",
+      "formes_principales": "jacio, -is, -ere, jeci, jactum",
+      "traduction_fr": "jeter, lancer",
+      "page_source": 36,
+      "forme": "jacio, -is, -ere, jeci, jactum"
+    },
+    {
+      "type": "verbe",
+      "lemme": "jubeo",
+      "conjugaison": "3e conjugaison",
+      "formes_principales": "jubeo, -es, -ere, jussi, jussum",
+      "traduction_fr": "ordonner que (+ prop. inf.)",
+      "page_source": 44,
+      "forme": "jubeo, -es, -ere, jussi, jussum"
+    },
+    {
+      "type": "adjectif",
+      "lemme": "jucundus",
+      "type_declinaison": "adjectif à 2 terminaisons (m./f. 1re, n. 2e)",
+      "nombre": "singulier",
+      "traduction_fr": "agréable",
+      "page_source": 37,
+      "forme": "jucundus, -a, -um"
+    },
+    {
+      "type": "nom",
+      "lemme": "juvenis",
+      "genitif": "-is",
+      "declinaison": 3,
+      "genre": "masculin",
+      "nombre": "singulier",
+      "traduction_fr": "le jeune homme, l'homme jeune (jusqu'à 45 ans)",
+      "page_source": 30,
+      "forme": "juvenis, -is, m."
+    },
+    {
+      "type": "nom",
+      "lemme": "labor",
+      "genitif": "-oris",
+      "declinaison": 3,
+      "genre": "masculin",
+      "nombre": "singulier",
+      "traduction_fr": "le travail ; l'épreuve ; la fatigue",
+      "page_source": 28,
+      "forme": "labor, -oris, m."
+    },
+    {
+      "type": "verbe",
+      "lemme": "laboro",
+      "conjugaison": "1re conjugaison",
+      "formes_principales": "laboro, -as, -are, -avi, -atum",
+      "traduction_fr": "travailler, peiner",
+      "page_source": 46,
+      "forme": "laboro, -as, -are, -avi, -atum"
+    },
+    {
+      "type": "nom",
+      "lemme": "legio",
+      "genitif": "-onis",
+      "declinaison": 3,
+      "genre": "féminin",
+      "nombre": "singulier",
+      "traduction_fr": "la légion",
+      "page_source": 30,
+      "forme": "legio, -onis, f."
+    },
+    {
+      "type": "adjectif",
+      "lemme": "levis",
+      "type_declinaison": "adjectif à 3 terminaisons (3e décl.)",
+      "nombre": "singulier",
+      "traduction_fr": "léger",
+      "page_source": 35,
+      "forme": "levis, -is, -e"
+    },
+    {
+      "type": "nom",
+      "lemme": "lex",
+      "genitif": "legis",
+      "declinaison": 3,
+      "genre": "féminin",
+      "nombre": "singulier",
+      "traduction_fr": "la loi",
+      "page_source": 39,
+      "forme": "lex, legis, f."
+    },
+    {
+      "type": "verbe",
+      "lemme": "ludo",
+      "conjugaison": "3e conjugaison",
+      "formes_principales": "ludo, -is, -ere, lusi, lusum",
+      "traduction_fr": "jouer",
+      "page_source": 42,
+      "forme": "ludo, -is, -ere, lusi, lusum"
+    },
+    {
+      "type": "nom",
+      "lemme": "ludus",
+      "genitif": "-i",
+      "declinaison": 2,
+      "genre": "masculin",
+      "nombre": "singulier",
+      "traduction_fr": "le jeu",
+      "page_source": 39,
+      "forme": "ludus, -i, m."
+    },
+    {
+      "type": "adverbe",
+      "lemme": "magis (... quam)",
+      "traduction_fr": "plus (... que)",
+      "page_source": 45,
+      "forme": "magis (... quam)"
+    },
+    {
+      "type": "verbe",
+      "lemme": "malo",
+      "conjugaison": "3e conjugaison (défectif)",
+      "formes_principales": "malo, mavis, malle, malui, -",
+      "traduction_fr": "préférer",
+      "page_source": 44,
+      "forme": "malo, mavis, malle, malui, -"
+    },
+    {
+      "type": "nom",
+      "lemme": "manus",
+      "genitif": "-us",
+      "declinaison": 4,
+      "genre": "féminin",
+      "nombre": "singulier",
+      "traduction_fr": "la main ; la troupe",
+      "page_source": 36,
+      "forme": "manus, -us, f."
+    },
+    {
+      "type": "nom",
+      "lemme": "mater",
+      "genitif": "-tris",
+      "declinaison": 3,
+      "genre": "féminin",
+      "nombre": "singulier",
+      "traduction_fr": "la mère",
+      "page_source": 30,
+      "forme": "mater, -tris, f."
+    },
+    {
+      "type": "locution",
+      "lemme": "memoria tenere + acc.",
+      "note": "expression figée (verba facere = parler ; iter facere = faire route ; gratias agere = remercier ; memoria tenere = se souvenir de ; rationem habere = tenir compte ; poenas dare = être puni)",
+      "traduction_fr": "garder en mémoire, se souvenir de",
+      "page_source": 28,
+      "forme": "memoria tenere + acc."
+    },
+    {
+      "type": "nom",
+      "lemme": "mens",
+      "genitif": "mentis",
+      "declinaison": 3,
+      "genre": "féminin",
+      "nombre": "singulier",
+      "traduction_fr": "l'esprit",
+      "page_source": 42,
+      "forme": "mens, mentis, f."
+    },
+    {
+      "type": "nom",
+      "lemme": "metus",
+      "genitif": "-us",
+      "declinaison": 4,
+      "genre": "masculin",
+      "nombre": "singulier",
+      "traduction_fr": "la crainte",
+      "page_source": 36,
+      "forme": "metus, -us, m."
+    },
+    {
+      "type": "nom",
+      "lemme": "milia",
+      "genitif": "-ium",
+      "declinaison": 3,
+      "genre": "neutre",
+      "nombre": "pluriel",
+      "traduction_fr": "des milliers (de)",
+      "page_source": 32,
+      "forme": "milia, -ium, n. pl. (+ gén.)"
+    },
+    {
+      "type": "adverbe",
+      "lemme": "modo",
+      "traduction_fr": "récemment",
+      "page_source": 42,
+      "forme": "modo"
+    },
+    {
+      "type": "nom",
+      "lemme": "mons",
+      "genitif": "montis",
+      "declinaison": 3,
+      "genre": "masculin",
+      "nombre": "singulier",
+      "traduction_fr": "la montagne",
+      "page_source": 44,
+      "forme": "mons, montis, m."
+    },
+    {
+      "type": "nom",
+      "lemme": "mors",
+      "genitif": "mortis",
+      "declinaison": 3,
+      "genre": "féminin",
+      "nombre": "singulier",
+      "traduction_fr": "la mort",
+      "page_source": 34,
+      "forme": "mors, mortis, f."
+    },
+    {
+      "type": "verbe",
+      "lemme": "moveo",
+      "conjugaison": "3e conjugaison",
+      "formes_principales": "moveo, -es, -ere, movi, motum",
+      "traduction_fr": "mouvoir ; émouvoir, provoquer",
+      "page_source": 42,
+      "forme": "moveo, -es, -ere, movi, motum"
+    },
+    {
+      "type": "nom",
+      "lemme": "mulier",
+      "genitif": "-eris",
+      "declinaison": 3,
+      "genre": "féminin",
+      "nombre": "singulier",
+      "traduction_fr": "la femme",
+      "page_source": 36,
+      "forme": "mulier, -eris, f."
+    },
+    {
+      "type": "verbe",
+      "lemme": "muto",
+      "conjugaison": "1re conjugaison",
+      "formes_principales": "muto, -as, -are, -avi, -atum",
+      "traduction_fr": "changer",
+      "page_source": 28,
+      "forme": "muto, -as, -are, -avi, -atum"
+    },
+    {
+      "type": "verbe",
+      "lemme": "narro",
+      "conjugaison": "1re conjugaison",
+      "formes_principales": "narro, -as, -are, -avi, -atum",
+      "traduction_fr": "raconter",
+      "page_source": 30,
+      "forme": "narro, -as, -are, -avi, -atum"
+    },
+    {
+      "type": "nom",
+      "lemme": "natura",
+      "genitif": "-ae",
+      "declinaison": 1,
+      "genre": "féminin",
+      "nombre": "singulier",
+      "traduction_fr": "la nature",
+      "page_source": 32,
+      "forme": "natura, -ae, f."
+    },
+    {
+      "type": "adjectif",
+      "lemme": "natus",
+      "type_declinaison": "adjectif à 2 terminaisons (m./f. 1re, n. 2e)",
+      "nombre": "singulier",
+      "traduction_fr": "né ; âgé de (+ acc.)",
+      "page_source": 37,
+      "forme": "natus, -a, -um"
+    },
+    {
+      "type": "nom",
+      "lemme": "navis",
+      "genitif": "-is",
+      "declinaison": 3,
+      "genre": "féminin",
+      "nombre": "singulier",
+      "traduction_fr": "le bateau",
+      "page_source": 30,
+      "forme": "navis, -is, f."
+    },
+    {
+      "type": "adverbe",
+      "lemme": "ne... quidem",
+      "traduction_fr": "ne... même pas, ne... pas non plus",
+      "page_source": 47,
+      "forme": "ne... quidem"
+    },
+    {
+      "type": "verbe",
+      "lemme": "nescio",
+      "conjugaison": "4e conjugaison",
+      "formes_principales": "nescio, -is, -ire, -sci(v)i, -scitum",
+      "traduction_fr": "ne pas savoir",
+      "page_source": 36,
+      "forme": "nescio, -is, -ire, -sci(v)i, -scitum"
+    },
+    {
+      "type": "adverbe",
+      "lemme": "nisi",
+      "traduction_fr": "si ce n'est, excepté, sauf",
+      "page_source": 42,
+      "forme": "nisi"
+    },
+    {
+      "type": "adjectif",
+      "lemme": "nobilis",
+      "type_declinaison": "adjectif à 3 terminaisons (3e décl.)",
+      "nombre": "singulier",
+      "traduction_fr": "bien connu ; noble",
+      "page_source": 35,
+      "forme": "nobilis, -is, -e"
+    },
+    {
+      "type": "verbe",
+      "lemme": "nolo",
+      "conjugaison": "3e conjugaison (défectif)",
+      "formes_principales": "nolo, non vis, nolle, nolui, -",
+      "traduction_fr": "ne pas vouloir, refuser",
+      "page_source": 44,
+      "forme": "nolo, non vis, nolle, nolui, -"
+    },
+    {
+      "type": "adjectif",
+      "lemme": "nonnulli",
+      "type_declinaison": "adjectif à 3 terminaisons (1re/2e décl.)",
+      "nombre": "singulier",
+      "traduction_fr": "quelques-uns, quelques",
+      "page_source": 49,
+      "forme": "nonnulli, -ae, -a"
+    },
+    {
+      "type": "verbe",
+      "lemme": "nosco",
+      "conjugaison": "3e conjugaison",
+      "formes_principales": "nosco, -is, -ere, novi, notum",
+      "traduction_fr": "prendre connaissance de",
+      "page_source": 48,
+      "forme": "nosco, -is, -ere, novi, notum"
+    },
+    {
+      "type": "verbe",
+      "lemme": "novi",
+      "conjugaison": "parfait de nosco (connaître)",
+      "formes_principales": "novi, novisti, novisse",
+      "traduction_fr": "connaître, savoir (avoir appris)",
+      "page_source": 48,
+      "forme": "novi, novisti, novisse"
+    },
+    {
+      "type": "nom",
+      "lemme": "nox",
+      "genitif": "noctis",
+      "declinaison": 3,
+      "genre": "féminin",
+      "nombre": "singulier",
+      "traduction_fr": "la nuit",
+      "page_source": 34,
+      "forme": "nox, noctis, f."
+    },
+    {
+      "type": "adjectif",
+      "lemme": "nullus",
+      "type_declinaison": "adjectif à 2 terminaisons (m./f. 1re, n. 2e)",
+      "nombre": "singulier",
+      "traduction_fr": "aucun... ne, ne... aucun",
+      "page_source": 49,
+      "forme": "nullus, -a, -um"
+    },
+    {
+      "type": "nom",
+      "lemme": "oculus",
+      "genitif": "-i",
+      "declinaison": 2,
+      "genre": "masculin",
+      "nombre": "singulier",
+      "traduction_fr": "l'œil",
+      "page_source": 44,
+      "forme": "oculus, -i, m."
+    },
+    {
+      "type": "adjectif",
+      "lemme": "omnis",
+      "type_declinaison": "adjectif à 3 terminaisons (3e décl.)",
+      "nombre": "singulier",
+      "traduction_fr": "tout, chaque",
+      "page_source": 32,
+      "forme": "omnis, -is, -e"
+    },
+    {
+      "type": "nom",
+      "lemme": "opes",
+      "genitif": "-um",
+      "declinaison": 3,
+      "genre": "féminin",
+      "nombre": "pluriel",
+      "traduction_fr": "les richesses, les ressources ; la puissance",
+      "page_source": 28,
+      "forme": "opes, -um, f. pl."
+    },
+    {
+      "type": "adjectif",
+      "lemme": "par",
+      "type_declinaison": "adjectif à 3 terminaisons (3e décl.)",
+      "nombre": "singulier",
+      "traduction_fr": "égal",
+      "page_source": 32,
+      "forme": "par, paris, 3 g."
+    },
+    {
+      "type": "verbe",
+      "lemme": "parco",
+      "conjugaison": "3e conjugaison",
+      "formes_principales": "parco, -is, -ere, peperci, parsum",
+      "traduction_fr": "épargner (+ dat.)",
+      "page_source": 44,
+      "forme": "parco, -is, -ere, peperci, parsum"
+    },
+    {
+      "type": "nom",
+      "lemme": "parens",
+      "genitif": "parentis",
+      "declinaison": 3,
+      "genre": "masculin",
+      "nombre": "singulier",
+      "traduction_fr": "le père ; la mère",
+      "page_source": 30,
+      "forme": "parens, parentis, m. / f."
+    },
+    {
+      "type": "nom",
+      "lemme": "parentes",
+      "genitif": "-um",
+      "declinaison": 3,
+      "genre": "masculin",
+      "nombre": "pluriel",
+      "traduction_fr": "les parents",
+      "page_source": 30,
+      "forme": "parentes, -um, m. pl."
+    },
+    {
+      "type": "nom",
+      "lemme": "pars",
+      "genitif": "partis",
+      "declinaison": 3,
+      "genre": "féminin",
+      "nombre": "singulier",
+      "traduction_fr": "la part, la partie",
+      "page_source": 34,
+      "forme": "pars, partis, f."
+    },
+    {
+      "type": "adjectif",
+      "lemme": "parvus",
+      "type_declinaison": "adjectif à 2 terminaisons (m./f. 1re, n. 2e)",
+      "nombre": "singulier",
+      "traduction_fr": "petit",
+      "page_source": 28,
+      "forme": "parvus, -a, -um"
+    },
+    {
+      "type": "nom",
+      "lemme": "pater",
+      "genitif": "-tris",
+      "declinaison": 3,
+      "genre": "masculin",
+      "nombre": "singulier",
+      "traduction_fr": "le père",
+      "page_source": 30,
+      "forme": "pater, -tris, m."
+    },
+    {
+      "type": "nom",
+      "lemme": "Patres",
+      "genitif": "-um",
+      "declinaison": 3,
+      "genre": "masculin",
+      "nombre": "pluriel",
+      "traduction_fr": "les sénateurs",
+      "page_source": 30,
+      "forme": "Patres, -um, m. pl."
+    },
+    {
+      "type": "adjectif",
+      "lemme": "pauper",
+      "type_declinaison": "adjectif à 3 terminaisons (3e décl.)",
+      "nombre": "singulier",
+      "traduction_fr": "pauvre",
+      "page_source": 32,
+      "forme": "pauper, pauperis, 3 g."
+    },
+    {
+      "type": "nom",
+      "lemme": "pax",
+      "genitif": "pacis",
+      "declinaison": 3,
+      "genre": "féminin",
+      "nombre": "singulier",
+      "traduction_fr": "la paix",
+      "page_source": 30,
+      "forme": "pax, pacis, f."
+    },
+    {
+      "type": "verbe",
+      "lemme": "pereo",
+      "conjugaison": "4e conjugaison",
+      "formes_principales": "pereo, -is, -ire, -ii, -itum",
+      "traduction_fr": "périr",
+      "page_source": 38,
+      "forme": "pereo, -is, -ire, -ii, -itum"
+    },
+    {
+      "type": "nom",
+      "lemme": "pes",
+      "genitif": "pedis",
+      "declinaison": 3,
+      "genre": "masculin",
+      "nombre": "singulier",
+      "traduction_fr": "le pied",
+      "page_source": 39,
+      "forme": "pes, pedis, m."
+    },
+    {
+      "type": "nom",
+      "lemme": "plebs",
+      "genitif": "-is",
+      "declinaison": 3,
+      "genre": "féminin",
+      "nombre": "singulier",
+      "traduction_fr": "la plèbe",
+      "page_source": 46,
+      "forme": "plebs, -is, f."
+    },
+    {
+      "type": "nom",
+      "lemme": "poena",
+      "genitif": "-ae",
+      "declinaison": 1,
+      "genre": "féminin",
+      "nombre": "singulier",
+      "traduction_fr": "la peine, le châtiment",
+      "page_source": 46,
+      "forme": "poena, -ae, f."
+    },
+    {
+      "type": "locution",
+      "lemme": "poenas dare",
+      "note": "expression figée (verba facere = parler ; iter facere = faire route ; gratias agere = remercier ; memoria tenere = se souvenir de ; rationem habere = tenir compte ; poenas dare = être puni)",
+      "traduction_fr": "être puni",
+      "page_source": 46,
+      "forme": "poenas dare"
+    },
+    {
+      "type": "nom",
+      "lemme": "Poenus",
+      "genitif": "-i",
+      "declinaison": 2,
+      "genre": "masculin",
+      "nombre": "singulier",
+      "traduction_fr": "le Carthaginois",
+      "page_source": 30,
+      "forme": "Poenus, -i, m."
+    },
+    {
+      "type": "nom",
+      "lemme": "portus",
+      "genitif": "-us",
+      "declinaison": 4,
+      "genre": "masculin",
+      "nombre": "singulier",
+      "traduction_fr": "le port",
+      "page_source": 48,
+      "forme": "portus, -us, m."
+    },
+    {
+      "type": "adverbe",
+      "lemme": "post",
+      "traduction_fr": "puis, après",
+      "page_source": 42,
+      "forme": "post"
+    },
+    {
+      "type": "nom",
+      "lemme": "praeda",
+      "genitif": "-ae",
+      "declinaison": 1,
+      "genre": "féminin",
+      "nombre": "singulier",
+      "traduction_fr": "le butin ; la proie",
+      "page_source": 28,
+      "forme": "praeda, -ae, f."
+    },
+    {
+      "type": "nom",
+      "lemme": "preces",
+      "genitif": "-um",
+      "declinaison": 3,
+      "genre": "féminin",
+      "nombre": "pluriel",
+      "traduction_fr": "les prières",
+      "page_source": 44,
+      "forme": "preces, -um, f. pl."
+    },
+    {
+      "type": "verbe",
+      "lemme": "premo",
+      "conjugaison": "3e conjugaison",
+      "formes_principales": "premo, -is, -ere, pressi, pressum",
+      "traduction_fr": "presser ; accabler",
+      "page_source": 28,
+      "forme": "premo, -is, -ere, pressi, pressum"
+    },
+    {
+      "type": "adverbe",
+      "lemme": "primum",
+      "traduction_fr": "en premier lieu, d'abord ; pour la première fois",
+      "page_source": 29,
+      "forme": "primum"
+    },
+    {
+      "type": "nom",
+      "lemme": "princeps",
+      "genitif": "principis",
+      "declinaison": 3,
+      "genre": "masculin",
+      "nombre": "singulier",
+      "traduction_fr": "le premier citoyen, le chef, le notable",
+      "page_source": 44,
+      "forme": "princeps, principis, m."
+    },
+    {
+      "type": "adverbe",
+      "lemme": "procul (ab + abl.)",
+      "traduction_fr": "loin (de)",
+      "page_source": 37,
+      "forme": "procul (ab + abl.)"
+    },
+    {
+      "type": "nom",
+      "lemme": "proelium",
+      "genitif": "proelii",
+      "declinaison": 2,
+      "genre": "neutre",
+      "nombre": "singulier",
+      "traduction_fr": "le combat",
+      "page_source": 34,
+      "forme": "proelium, proelii, n."
+    },
+    {
+      "type": "nom",
+      "lemme": "provincia",
+      "genitif": "-ae",
+      "declinaison": 1,
+      "genre": "féminin",
+      "nombre": "singulier",
+      "traduction_fr": "la province",
+      "page_source": 44,
+      "forme": "provincia, -ae, f."
+    },
+    {
+      "type": "adjectif",
+      "lemme": "prudens",
+      "type_declinaison": "adjectif à 3 terminaisons (3e décl.)",
+      "nombre": "singulier",
+      "traduction_fr": "sage",
+      "page_source": 32,
+      "forme": "prudens, prudentis, 3 g."
+    },
+    {
+      "type": "nom",
+      "lemme": "prudentia",
+      "genitif": "-ae",
+      "declinaison": 1,
+      "genre": "féminin",
+      "nombre": "singulier",
+      "traduction_fr": "la prévoyance, la sagesse",
+      "page_source": 34,
+      "forme": "prudentia, -ae, f."
+    },
+    {
+      "type": "interrogatif",
+      "lemme": "qua ?",
+      "note": null,
+      "traduction_fr": "par où ?",
+      "page_source": 39,
+      "forme": "qua ?"
+    },
+    {
+      "type": "verbe",
+      "lemme": "quaero",
+      "conjugaison": "3e conjugaison",
+      "formes_principales": "quaero, -is, -ere, quaesivi, quaesitum",
+      "traduction_fr": "chercher ; demander à qqn (ab ou ex + abl.)",
+      "page_source": 30,
+      "forme": "quaero, -is, -ere, quaesivi, quaesitum"
+    },
+    {
+      "type": "adverbe",
+      "lemme": "quidem",
+      "traduction_fr": "certes, assurément, du moins",
+      "page_source": 47,
+      "forme": "quidem"
+    },
+    {
+      "type": "verbe",
+      "lemme": "quiesco",
+      "conjugaison": "3e conjugaison",
+      "formes_principales": "quiesco, -is, -ere, quievi, quietum",
+      "traduction_fr": "se reposer",
+      "page_source": 32,
+      "forme": "quiesco, -is, -ere, quievi, quietum"
+    },
+    {
+      "type": "interrogatif",
+      "lemme": "quo ?",
+      "note": "avec changement de lieu",
+      "traduction_fr": "où ? (avec changement de lieu)",
+      "page_source": 39,
+      "forme": "quo ?"
+    },
+    {
+      "type": "conjonction",
+      "lemme": "quoniam",
+      "sous_type": "subordonnante",
+      "traduction_fr": "puisque",
+      "page_source": 45,
+      "forme": "quoniam"
+    },
+    {
+      "type": "verbe",
+      "lemme": "rapio",
+      "conjugaison": "3e conjugaison",
+      "formes_principales": "rapio, -is, -ere, rapui, raptum",
+      "traduction_fr": "emporter, enlever",
+      "page_source": 28,
+      "forme": "rapio, -is, -ere, rapui, raptum"
+    },
+    {
+      "type": "nom",
+      "lemme": "ratio",
+      "genitif": "-onis",
+      "declinaison": 3,
+      "genre": "féminin",
+      "nombre": "singulier",
+      "traduction_fr": "la manière ; la raison ; le compte",
+      "page_source": 34,
+      "forme": "ratio, -onis, f."
+    },
+    {
+      "type": "locution",
+      "lemme": "rationem habere",
+      "note": "expression figée (verba facere = parler ; iter facere = faire route ; gratias agere = remercier ; memoria tenere = se souvenir de ; rationem habere = tenir compte ; poenas dare = être puni)",
+      "traduction_fr": "tenir compte",
+      "page_source": 34,
+      "forme": "rationem habere"
+    },
+    {
+      "type": "verbe",
+      "lemme": "reddo",
+      "conjugaison": "3e conjugaison",
+      "formes_principales": "reddo, -is, -ere, reddidi, redditum",
+      "traduction_fr": "rendre",
+      "page_source": 42,
+      "forme": "reddo, -is, -ere, reddidi, redditum"
+    },
+    {
+      "type": "verbe",
+      "lemme": "redeo",
+      "conjugaison": "4e conjugaison",
+      "formes_principales": "redeo, -is, -ire, -ii, -itum",
+      "traduction_fr": "revenir",
+      "page_source": 38,
+      "forme": "redeo, -is, -ire, -ii, -itum"
+    },
+    {
+      "type": "nom",
+      "lemme": "regio",
+      "genitif": "-onis",
+      "declinaison": 3,
+      "genre": "féminin",
+      "nombre": "singulier",
+      "traduction_fr": "la région, la contrée",
+      "page_source": 34,
+      "forme": "regio, -onis, f."
+    },
+    {
+      "type": "verbe",
+      "lemme": "relinquo",
+      "conjugaison": "3e conjugaison",
+      "formes_principales": "relinquo, -is, -ere, reliqui, relictum",
+      "traduction_fr": "laisser, quitter",
+      "page_source": 28,
+      "forme": "relinquo, -is, -ere, reliqui, relictum"
+    },
+    {
+      "type": "verbe",
+      "lemme": "reprehendo",
+      "conjugaison": "3e conjugaison",
+      "formes_principales": "reprehendo, -is, -ere, -di, -sum",
+      "traduction_fr": "critiquer, blâmer",
+      "page_source": 36,
+      "forme": "reprehendo, -is, -ere, -di, -sum"
+    },
+    {
+      "type": "nom",
+      "lemme": "rex",
+      "genitif": "regis",
+      "declinaison": 3,
+      "genre": "masculin",
+      "nombre": "singulier",
+      "traduction_fr": "le roi",
+      "page_source": 28,
+      "forme": "rex, regis, m."
+    },
+    {
+      "type": "nom",
+      "lemme": "rus",
+      "genitif": "ruris",
+      "declinaison": 3,
+      "genre": "neutre",
+      "nombre": "singulier",
+      "traduction_fr": "la campagne",
+      "page_source": 39,
+      "forme": "rus, ruris, n. (loc. : ruri)"
+    },
+    {
+      "type": "adjectif",
+      "lemme": "sacer",
+      "type_declinaison": "adjectif à 2 terminaisons (m./f. 1re, n. 2e)",
+      "nombre": "singulier",
+      "traduction_fr": "sacré",
+      "page_source": 39,
+      "forme": "sacer, sacra, sacrum"
+    },
+    {
+      "type": "adjectif",
+      "lemme": "sapiens",
+      "type_declinaison": "adjectif à 3 terminaisons (3e décl.)",
+      "nombre": "singulier",
+      "traduction_fr": "sage",
+      "page_source": 49,
+      "forme": "sapiens, sapientis, 3 g."
+    },
+    {
+      "type": "verbe",
+      "lemme": "scio",
+      "conjugaison": "4e conjugaison",
+      "formes_principales": "scio, -is, -ire, scivi, scitum",
+      "traduction_fr": "savoir",
+      "page_source": 36,
+      "forme": "scio, -is, -ire, scivi, scitum"
+    },
+    {
+      "type": "nom",
+      "lemme": "senatus",
+      "genitif": "-us",
+      "declinaison": 4,
+      "genre": "masculin",
+      "nombre": "singulier",
+      "traduction_fr": "le Sénat",
+      "page_source": 36,
+      "forme": "senatus, -us, m."
+    },
+    {
+      "type": "nom",
+      "lemme": "senex",
+      "genitif": "senis",
+      "declinaison": 3,
+      "genre": "masculin",
+      "nombre": "singulier",
+      "traduction_fr": "le vieillard",
+      "page_source": 30,
+      "forme": "senex, senis, m."
+    },
+    {
+      "type": "verbe",
+      "lemme": "servo",
+      "conjugaison": "1re conjugaison",
+      "formes_principales": "servo, -as, -are, -avi, -atum",
+      "traduction_fr": "conserver ; sauver",
+      "page_source": 44,
+      "forme": "servo, -as, -are, -avi, -atum"
+    },
+    {
+      "type": "adverbe",
+      "lemme": "sic",
+      "traduction_fr": "ainsi",
+      "page_source": 39,
+      "forme": "sic"
+    },
+    {
+      "type": "nom",
+      "lemme": "signum",
+      "genitif": "-i",
+      "declinaison": 2,
+      "genre": "neutre",
+      "nombre": "singulier",
+      "traduction_fr": "le signal ; la statue ; l'enseigne (militaire)",
+      "page_source": 44,
+      "forme": "signum, -i, n."
+    },
+    {
+      "type": "adjectif",
+      "lemme": "similis",
+      "type_declinaison": "adjectif à 3 terminaisons (3e décl.)",
+      "nombre": "singulier",
+      "traduction_fr": "semblable à",
+      "page_source": 33,
+      "forme": "similis, -is, -e (+ dat.)"
+    },
+    {
+      "type": "adjectif",
+      "lemme": "socius",
+      "type_declinaison": "adjectif à 2 terminaisons (m./f. 1re, n. 2e)",
+      "nombre": "singulier",
+      "traduction_fr": "allié",
+      "page_source": 28,
+      "forme": "socius, -a, -um"
+    },
+    {
+      "type": "adjectif",
+      "lemme": "socius",
+      "type_declinaison": "adjectif à 2 terminaisons (m./f. 1re, n. 2e)",
+      "nombre": "singulier",
+      "traduction_fr": "l'allié",
+      "page_source": 28,
+      "forme": "socius, socii, m."
+    },
+    {
+      "type": "nom",
+      "lemme": "sol",
+      "genitif": "solis",
+      "declinaison": 3,
+      "genre": "masculin",
+      "nombre": "singulier",
+      "traduction_fr": "le soleil",
+      "page_source": 36,
+      "forme": "sol, solis, m."
+    },
+    {
+      "type": "adjectif",
+      "lemme": "solus",
+      "type_declinaison": "adjectif à 2 terminaisons (m./f. 1re, n. 2e)",
+      "nombre": "singulier",
+      "traduction_fr": "seul",
+      "page_source": 49,
+      "forme": "solus, -a, -um"
+    },
+    {
+      "type": "nom",
+      "lemme": "soror",
+      "genitif": "-oris",
+      "declinaison": 3,
+      "genre": "féminin",
+      "nombre": "singulier",
+      "traduction_fr": "la sœur",
+      "page_source": 30,
+      "forme": "soror, -oris, f."
+    },
+    {
+      "type": "nom",
+      "lemme": "spatium",
+      "genitif": "-ii",
+      "declinaison": 2,
+      "genre": "neutre",
+      "nombre": "singulier",
+      "traduction_fr": "l'espace",
+      "page_source": 48,
+      "forme": "spatium, -ii, n."
+    },
+    {
+      "type": "nom",
+      "lemme": "spectaculum",
+      "genitif": "-i",
+      "declinaison": 2,
+      "genre": "neutre",
+      "nombre": "singulier",
+      "traduction_fr": "le spectacle",
+      "page_source": 39,
+      "forme": "spectaculum, -i, n."
+    },
+    {
+      "type": "verbe",
+      "lemme": "spero",
+      "conjugaison": "1re conjugaison",
+      "formes_principales": "spero, -as, -are, -avi, -atum",
+      "traduction_fr": "espérer",
+      "page_source": 48,
+      "forme": "spero, -as, -are, -avi, -atum"
+    },
+    {
+      "type": "verbe",
+      "lemme": "statuo",
+      "conjugaison": "3e conjugaison",
+      "formes_principales": "statuo, -is, -ere, statui, statutum",
+      "traduction_fr": "placer ; décider",
+      "page_source": 42,
+      "forme": "statuo, -is, -ere, statui, statutum"
+    },
+    {
+      "type": "nom",
+      "lemme": "studium",
+      "genitif": "-i",
+      "declinaison": 2,
+      "genre": "neutre",
+      "nombre": "singulier",
+      "traduction_fr": "le goût ; la sympathie",
+      "page_source": 46,
+      "forme": "studium, -i, n."
+    },
+    {
+      "type": "préposition",
+      "lemme": "sub",
+      "régime": "accusatif",
+      "phrase": "sub + acc. / + abl.",
+      "traduction_fr": "sous",
+      "page_source": 29,
+      "forme": "sub + acc. / + abl."
+    },
+    {
+      "type": "adjectif",
+      "lemme": "superior",
+      "type_declinaison": "adjectif à 3 terminaisons (3e décl.)",
+      "nombre": "singulier",
+      "traduction_fr": "supérieur ; précédent",
+      "page_source": 35,
+      "forme": "superior, -ior, -ius"
+    },
+    {
+      "type": "adjectif",
+      "lemme": "suus",
+      "type_declinaison": "adjectif à 2 terminaisons (m./f. 1re, n. 2e)",
+      "nombre": "singulier",
+      "traduction_fr": "son ; le sien / leur ; le leur",
+      "page_source": 42,
+      "forme": "suus, -a, -um"
+    },
+    {
+      "type": "adjectif",
+      "lemme": "talis",
+      "type_declinaison": "adjectif à 3 terminaisons (3e décl.)",
+      "nombre": "singulier",
+      "traduction_fr": "tel",
+      "page_source": 33,
+      "forme": "talis, -is, -e"
+    },
+    {
+      "type": "adverbe",
+      "lemme": "tam",
+      "traduction_fr": "tellement, si ; aussi",
+      "page_source": 29,
+      "forme": "tam"
+    },
+    {
+      "type": "adverbe",
+      "lemme": "tam... quam",
+      "traduction_fr": "aussi... que",
+      "page_source": 35,
+      "forme": "tam... quam"
+    },
+    {
+      "type": "adverbe",
+      "lemme": "tamen",
+      "traduction_fr": "cependant, pourtant",
+      "page_source": 47,
+      "forme": "tamen"
+    },
+    {
+      "type": "nom",
+      "lemme": "telum",
+      "genitif": "-i",
+      "declinaison": 2,
+      "genre": "neutre",
+      "nombre": "singulier",
+      "traduction_fr": "l'arme (offensive), le trait",
+      "page_source": 34,
+      "forme": "telum, -i, n."
+    },
+    {
+      "type": "verbe",
+      "lemme": "teneo",
+      "conjugaison": "3e conjugaison",
+      "formes_principales": "teneo, -es, -ere, tenui, tentum",
+      "traduction_fr": "tenir, garder",
+      "page_source": 28,
+      "forme": "teneo, -es, -ere, tenui, tentum"
+    },
+    {
+      "type": "adjectif",
+      "lemme": "totus",
+      "type_declinaison": "adjectif à 2 terminaisons (m./f. 1re, n. 2e)",
+      "nombre": "singulier",
+      "traduction_fr": "tout, tout entier",
+      "page_source": 49,
+      "forme": "totus, -a, -um"
+    },
+    {
+      "type": "verbe",
+      "lemme": "traho",
+      "conjugaison": "3e conjugaison",
+      "formes_principales": "traho, -is, -ere, traxi, tractum",
+      "traduction_fr": "tirer, traîner",
+      "page_source": 44,
+      "forme": "traho, -is, -ere, traxi, tractum"
+    },
+    {
+      "type": "verbe",
+      "lemme": "transeo",
+      "conjugaison": "4e conjugaison",
+      "formes_principales": "transeo, -is, -ire, -ii, -itum",
+      "traduction_fr": "traverser",
+      "page_source": 38,
+      "forme": "transeo, -is, -ire, -ii, -itum"
+    },
+    {
+      "type": "nom",
+      "lemme": "tribunus",
+      "genitif": "-i",
+      "declinaison": 2,
+      "genre": "masculin",
+      "nombre": "singulier",
+      "traduction_fr": "le tribun",
+      "page_source": 46,
+      "forme": "tribunus, -i, m."
+    },
+    {
+      "type": "conjonction",
+      "lemme": "ubi / ut",
+      "sous_type": "subordonnante",
+      "traduction_fr": "quand, lorsque",
+      "page_source": 33,
+      "forme": "ubi / ut"
+    },
+    {
+      "type": "interrogatif",
+      "lemme": "ubi ?",
+      "note": "sans changement de lieu",
+      "traduction_fr": "où ? (sans changement de lieu)",
+      "page_source": 39,
+      "forme": "ubi ?"
+    },
+    {
+      "type": "conjonction",
+      "lemme": "ubi primum / ut primum",
+      "sous_type": "subordonnante",
+      "traduction_fr": "dès que",
+      "page_source": 33,
+      "forme": "ubi primum / ut primum"
+    },
+    {
+      "type": "interrogatif",
+      "lemme": "unde ?",
+      "note": null,
+      "traduction_fr": "d'où ?",
+      "page_source": 39,
+      "forme": "unde ?"
+    },
+    {
+      "type": "conjonction",
+      "lemme": "ut / sicut / velut",
+      "sous_type": "subordonnante",
+      "traduction_fr": "comme, de même que, ainsi que",
+      "page_source": 43,
+      "forme": "ut / sicut / velut"
+    },
+    {
+      "type": "nom",
+      "lemme": "utilitas",
+      "genitif": "-atis",
+      "declinaison": 3,
+      "genre": "féminin",
+      "nombre": "singulier",
+      "traduction_fr": "l'utilité, l'usage, l'intérêt",
+      "page_source": 44,
+      "forme": "utilitas, -atis, f."
+    },
+    {
+      "type": "adjectif",
+      "lemme": "validus",
+      "type_declinaison": "adjectif à 2 terminaisons (m./f. 1re, n. 2e)",
+      "nombre": "singulier",
+      "traduction_fr": "fort, robuste",
+      "page_source": 42,
+      "forme": "validus, -a, -um"
+    },
+    {
+      "type": "adjectif",
+      "lemme": "vetus",
+      "type_declinaison": "adjectif à 3 terminaisons (3e décl.)",
+      "nombre": "singulier",
+      "traduction_fr": "vieux",
+      "page_source": 33,
+      "forme": "vetus, veteris, 3 g."
+    },
+    {
+      "type": "nom",
+      "lemme": "victor",
+      "genitif": "-oris",
+      "declinaison": 3,
+      "genre": "masculin",
+      "nombre": "singulier",
+      "traduction_fr": "le vainqueur ; victorieux",
+      "page_source": 46,
+      "forme": "victor, -oris, m. ou adj."
+    },
+    {
+      "type": "nom",
+      "lemme": "vires",
+      "genitif": "-ium",
+      "declinaison": 3,
+      "genre": "féminin",
+      "nombre": "pluriel",
+      "traduction_fr": "les forces ; les troupes",
+      "page_source": 30,
+      "forme": "vires, -ium, f. pl."
+    },
+    {
+      "type": "nom",
+      "lemme": "vis",
+      "genitif": "-",
+      "declinaison": 3,
+      "genre": "féminin",
+      "nombre": "singulier",
+      "traduction_fr": "la force, la violence ; la quantité",
+      "page_source": 30,
+      "forme": "vis, -, f."
+    },
+    {
+      "type": "locution",
+      "lemme": "vitam agere",
+      "note": "expression figée (verba facere = parler ; iter facere = faire route ; gratias agere = remercier ; memoria tenere = se souvenir de ; rationem habere = tenir compte ; poenas dare = être puni)",
+      "traduction_fr": "passer sa vie, vivre",
+      "page_source": 34,
+      "forme": "vitam agere"
+    },
+    {
+      "type": "verbe",
+      "lemme": "volo",
+      "conjugaison": "3e conjugaison (défectif)",
+      "formes_principales": "volo, vis, velle, volui, -",
+      "traduction_fr": "vouloir",
+      "page_source": 44,
+      "forme": "volo, vis, velle, volui, -"
+    },
+    {
+      "type": "nom",
+      "lemme": "voluptas",
+      "genitif": "-atis",
+      "declinaison": 3,
+      "genre": "féminin",
+      "nombre": "singulier",
+      "traduction_fr": "le plaisir",
+      "page_source": 36,
+      "forme": "voluptas, -atis, f."
+    },
+    {
+      "type": "nom",
+      "lemme": "vultus",
+      "genitif": "-us",
+      "declinaison": 4,
+      "genre": "masculin",
+      "nombre": "singulier",
+      "traduction_fr": "le visage",
+      "page_source": 44,
+      "forme": "vultus, -us, m."
+    }
+  ]
+}
