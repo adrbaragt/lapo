@@ -8,7 +8,7 @@ autonomes (un seul fichier HTML, données embarquées, fonctionnent hors-ligne).
 | App | URL |
 |---|---|
 | Vocabulaire latin (Forum 9ᵉ/10ᵉ, QCM latin → français) | <https://adrbaragt.github.io/lapo/> |
-| Conjugaisons des verbes (AMARE, LEGERE, DELERE, AUDIRE, CAPERE — formes latines à équivalents multiples) | <https://adrbaragt.github.io/lapo/latin/repetitionsverbes/app/> |
+| Conjugaisons des verbes (AMARE, LEGERE, DELERE, AUDIRE, CAPERE — formes latines à équivalents multiples) | <https://adrbaragt.github.io/lapo/verbes/> |
 
 Les réglages et la progression de chaque app sont stockés dans le
 `localStorage` de l'élève (aucun serveur, aucune donnée envoyée).

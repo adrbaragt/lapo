@@ -24,6 +24,8 @@ répertoires voisins (source unique de vérité : rien n'est dupliqué ici).
 
 Usage : python3 build_verbe_app.py
 Sorties : conjugaisons_verbes.html + app/index.html (copie prête à publier)
+          + <repo>/verbes/index.html (lien court GitHub Pages :
+            https://adrbaragt.github.io/lapo/verbes/)
 """
 import contextlib
 import importlib.util
@@ -53,11 +55,12 @@ def _load(verb):
 def build_entries():
     """forme -> entrée app : variantes d'affichage + analyses + traductions."""
     gmap = {}
-    for v in VERBS:
-        m = MODS[v]
-        for form, opts in m._full_form_map().items():
-            for t, p, pron in opts:
-                gmap.setdefault(form, set()).add((v, t, p, pron))
+    with contextlib.redirect_stdout(io.StringIO()):   # silence l'auto-validation
+        for v in VERBS:
+            m = MODS[v]
+            for form, opts in m._full_form_map().items():
+                for t, p, pron in opts:
+                    gmap.setdefault(form, set()).add((v, t, p, pron))
     entrees = []
     for form in sorted(gmap):
         analyses = []
@@ -108,6 +111,11 @@ def build():
     app_dir = os.path.join(BASE_DIR, "app")
     os.makedirs(app_dir, exist_ok=True)
     with open(os.path.join(app_dir, "index.html"), "w", encoding="utf-8") as f:
+        f.write(html)
+    # lien court GitHub Pages : <repo>/verbes/index.html
+    raccourci = os.path.join(os.path.dirname(os.path.dirname(BASE_DIR)), "verbes")
+    os.makedirs(raccourci, exist_ok=True)
+    with open(os.path.join(raccourci, "index.html"), "w", encoding="utf-8") as f:
         f.write(html)
     print(f"✔ {OUT} généré ({len(html):,} octets) + app/index.html — "
           f"{len(entrees)} formes, {multi} formes à équivalents multiples"
