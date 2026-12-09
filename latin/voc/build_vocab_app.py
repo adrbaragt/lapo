@@ -242,7 +242,7 @@ const ENTREE = VOCAB.entrees || [];
 /* ---- réglages & records persistés (localStorage, 100 % local) ---- */
 const SET_KEY = "vocab9e.settings.v1", META_KEY = "vocab9e.meta.v1";
 function readJSON(k){ try{ return JSON.parse(localStorage.getItem(k)||"{}")||{}; }catch(e){ return {}; } }
-let SET  = Object.assign({sound:true, theme:"auto", classe:"9e"}, readJSON(SET_KEY));
+let SET  = Object.assign({sound:true, theme:"auto", classe:"10e"}, readJSON(SET_KEY));
 let META = Object.assign({bestStreak:0}, readJSON(META_KEY));
 function saveSet(){ try{ localStorage.setItem(SET_KEY, JSON.stringify(SET)); }catch(e){} }
 function saveMeta(){ try{ localStorage.setItem(META_KEY, JSON.stringify(META)); }catch(e){} }
@@ -673,7 +673,17 @@ def build(voc_dir):
     out = os.path.join(voc_dir, OUT)
     with open(out, "w", encoding="utf-8") as f:
         f.write(html)
-    print(f"✔ {OUT} généré ({len(html):,} octets, {len(entrees)} entrées, classes: {', '.join(classes) or '?'})")
+    # Copies de publication (GitHub Pages), maintenues synchronisées ici :
+    #   latin/voc/app/index.html   -> https://adrbaragt.github.io/lapo/latin/voc/app/
+    #   <repo>/index.html          -> le lien principal https://adrbaragt.github.io/lapo/
+    app_dir = os.path.join(voc_dir, "app")
+    os.makedirs(app_dir, exist_ok=True)
+    with open(os.path.join(app_dir, "index.html"), "w", encoding="utf-8") as f:
+        f.write(html)
+    with open(os.path.join(os.path.dirname(os.path.dirname(voc_dir)), "index.html"),
+              "w", encoding="utf-8") as f:
+        f.write(html)
+    print(f"✔ {OUT} généré ({len(html):,} octets, {len(entrees)} entrées, classes: {', '.join(classes) or '?'}) + app/index.html + index.html racine")
     return out
 
 
