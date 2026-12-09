@@ -759,9 +759,11 @@
       "forme": "deleo, -es, -ere, -evi, deletum"
     },
     {
-      "type": "adjectif",
+      "type": "nom",
       "lemme": "dext(e)ra",
-      "type_declinaison": "adjectif à 2 terminaisons (m./f. 1re, n. 2e)",
+      "genitif": "dexterae",
+      "declinaison": 1,
+      "genre": "féminin",
       "nombre": "singulier",
       "traduction_fr": "la main droite",
       "page_source": 45,
@@ -1199,9 +1201,11 @@
       "forme": "Graecus, -a, -um"
     },
     {
-      "type": "adjectif",
+      "type": "nom",
       "lemme": "Graecus",
-      "type_declinaison": "adjectif à 2 terminaisons (m./f. 1re, n. 2e)",
+      "genitif": "Graeci",
+      "declinaison": 2,
+      "genre": "masculin",
       "nombre": "singulier",
       "traduction_fr": "le Grec",
       "page_source": 39,
@@ -2677,9 +2681,11 @@
       "forme": "socius, -a, -um"
     },
     {
-      "type": "adjectif",
+      "type": "nom",
       "lemme": "socius",
-      "type_declinaison": "adjectif à 2 terminaisons (m./f. 1re, n. 2e)",
+      "genitif": "socii",
+      "declinaison": 2,
+      "genre": "masculin",
       "nombre": "singulier",
       "traduction_fr": "l'allié",
       "page_source": 28,
