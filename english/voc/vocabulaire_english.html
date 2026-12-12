@@ -288,6 +288,78 @@ function normEn(s){
     .replace(/\s+/g," ").trim();
 }
 
+/* ---- conjugaison affichée (réponses FR→EN) ---- */
+/* Comme l'app « Verbes irréguliers », une réponse verbale affiche toutes ses
+   formes : base, prétérit, participe, gérondif (« to laugh, laughed, laughed,
+   laughing »). Les phrases longues adoptent la forme compacte
+   « to feel funny/ill (felt, felt, feeling) » pour rester lisibles. */
+const IRREG = {
+  be:["was/were","been"], become:["became","become"], bend:["bent","bent"],
+  break:["broke","broken"], burst:["burst","burst"], catch:["caught","caught"],
+  do:["did","done"], drive:["drove","driven"], fall:["fell","fallen"],
+  feel:["felt","felt"], get:["got","got"],
+  give:["gave","given"], go:["went","gone"], have:["had","had"],
+  hear:["heard","heard"], hurt:["hurt","hurt"], keep:["kept","kept"],
+  know:["knew","known"], learn:["learnt/learned","learnt/learned"],
+  lie:["lay","lain"], lose:["lost","lost"], make:["made","made"],
+  pay:["paid","paid"], put:["put","put"], see:["saw","seen"],
+  shake:["shook","shaken"], sit:["sat","sat"], stand:["stood","stood"],
+  swell:["swelled","swollen"], take:["took","taken"],
+  think:["thought","thought"], understand:["understood","understood"],
+  wake:["woke","woken"],
+  /* 3e champ : gérondif quand la règle ordinaire échoue */
+  forget:["forgot","forgotten","forgetting"]
+};
+function vowelGroups(w){ const m=w.replace(/e$/,"").match(/[aeiou]+/g); return m?m.length:0; }
+/* monosyllabe qui double sa consonne finale : get→getting, stop→stopped */
+function doubles(w){
+  if(w.length<=2 || w.length>6) return false;
+  if(/qu[aeiou][^aeiouwxy]$/.test(w)) return vowelGroups(w)<=1;      // squat→squatting
+  return /[^aeiouy][aeiou][^aeiouwxy]$/.test(w) && vowelGroups(w)<=1;
+}
+function pastOf(w){
+  const r=IRREG[w]; if(r) return r[0];
+  if(/e$/.test(w)) return w+"d";
+  if(/[^aeiou]y$/.test(w)) return w.slice(0,-1)+"ied";
+  if(doubles(w)) return w+w.slice(-1)+"ed";
+  return w+"ed";
+}
+function ppOf(w){ const r=IRREG[w]; return r?r[1]:pastOf(w); }
+function ingOf(w){
+  const r=IRREG[w]; if(r && r[2]) return r[2];   // forget→forgetting
+  if(w==="be") return "being";
+  if(/ie$/.test(w)) return w.slice(0,-2)+"ying";      // die→dying, lie→lying
+  if(/ee$|ye$/.test(w)) return w+"ing";               // see→seeing
+  if(doubles(w)) return w+w.slice(-1)+"ing";
+  if(/e$/.test(w)) return w.slice(0,-1)+"ing";        // make→making
+  return w+"ing";
+}
+/* « to V (suite) » → « to V suite, past suite, pp suite, ing suite » ;
+   « to V1 star / V2 star suite » conjugue les deux verbes ; « be » : 3 formes. */
+function formsChunk(chunk){
+  const m=chunk.trim().match(/^to\s+([a-z]+)\*?(?:\s*\/\s*([a-z]+)\*)?(.*)$/i);
+  if(!m) return chunk;
+  const verbs=[m[1].toLowerCase()]; if(m[2]) verbs.push(m[2].toLowerCase());
+  if(verbs.some(function(v){ return /[^a-z]/.test(v); })) return chunk;
+  const rest=(m[3]||"").trim().replace(/\s+/g," ");
+  const r=(rest ? (/^[),;]/.test(rest) ? rest : " "+rest) : "");
+  return verbs.map(function(v){
+    const base="to "+v+r;
+    const fins=[pastOf(v),ppOf(v)];
+    if(v!=="be") fins.push(ingOf(v));
+    if(base.length>28 || rest.indexOf(",")>=0) return base+" ("+fins.join(", ")+")";
+    return [base].concat(fins.map(function(f){ return f+r; })).join(", ");
+  }).join(" / ");
+}
+function displayForms(s){
+  if(!s) return s;
+  return s.split(" / ").map(function(seg){
+    if(!/^\s*to\s+[a-z]/.test(seg)) return seg;
+    return seg.split(/\s*[/,;]\s*(?=\bto\s+[a-z])/)
+              .map(formsChunk).join(" / ");
+  }).join(" / ");
+}
+
 /* ---- pool courant (semaines + types cochés) ---- */
 function poolWeeks(){ return WEEKS.filter(function(w){ return SET.weeks.indexOf(w.semaine)>=0; }); }
 function checkedWeeks(){ return [...document.querySelectorAll("#weekList input:checked")].map(function(i){ return +i.value; }); }
@@ -624,15 +696,22 @@ function askQuestion(){
   setHint("👆 Touche l'écran pour afficher les réponses");
 
   const {opts,correct}=makeOptions(it, curPool);
+  /* FR→EN : les réponses verbales affichent toutes leurs formes
+     (base, prétérit, participe, gérondif), comme l'app verbes irréguliers. */
+  let disp=opts, dCorrect=correct;
+  if(it.dir==="fr"){
+    disp=opts.map(displayForms); dCorrect=displayForms(correct);
+    if(new Set(disp).size!==disp.length){ disp=opts; dCorrect=correct; } // sécurité collisions
+  }
   const reveal=function(){
     if(phase!=="think") return;
     phase="answer";
     stopCount();
     document.getElementById("think").classList.add("hidden");
     optsBox.classList.remove("hidden");
-    for(const txt of opts){
+    for(const txt of disp){
       const b=document.createElement("button"); b.type="button"; b.className="opt"; b.textContent=txt;
-      b.onclick=function(ev){ ev.stopPropagation(); choose(b,txt,correct); };
+      b.onclick=function(ev){ ev.stopPropagation(); choose(b,txt,dCorrect); };
       optsBox.appendChild(b);
     }
     setHint("");
