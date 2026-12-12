@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<!-- iOS : comportement « app » plein écran + pas de détection d'appels -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Anglais Nathan">
+<meta name="format-detection" content="telephone=no,address=no,email=no">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#eef2ff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1120" media="(prefers-color-scheme: dark)">
+<title>Anglais Nathan — Vocabulaire (semaines 10-14)</title>
+<script>
+/* Applique le thème AVANT le premier rendu (évite le flash clair/sombre) */
+try{ var _t=(JSON.parse(localStorage.getItem("engvoc.settings.v1")||"{}")||{}).theme||"auto";
+  if(_t!=="auto") document.documentElement.setAttribute("data-theme",_t); }catch(e){}
+</script>
+<style>
+  :root{
+    color-scheme:light dark;
+    --bg:#0f172a; --card:#ffffff; --field:#ffffff; --ink:#0f172a; --muted:#64748b;
+    --bg1:#eef2ff; --bg2:#f8fafc;
+    --accent:#4338ca; --accent2:#6366f1; --ok:#16a34a; --okbg:#dcfce7; --okink:#14532d;
+    --ko:#dc2626; --kobg:#fee2e2; --koink:#7f1d1d; --line:#e2e8f0; --pill:#eef2ff;
+  }
+  /* Mode sombre : suit le système, sauf choix explicite via Réglages */
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+    --card:#111a2e; --field:#182442; --ink:#e8edf9; --muted:#93a3bd;
+    --bg1:#0b1120; --bg2:#131c31; --line:#27324d; --pill:#243055;
+    --accent:#a5b4fc; --accent2:#818cf8; --ok:#4ade80; --okbg:#153a21; --okink:#bbf7d0;
+    --ko:#f87171; --kobg:#3d171a; --koink:#fecaca;
+  }}
+  :root[data-theme="dark"]{
+    --card:#111a2e; --field:#182442; --ink:#e8edf9; --muted:#93a3bd;
+    --bg1:#0b1120; --bg2:#131c31; --line:#27324d; --pill:#243055;
+    --accent:#a5b4fc; --accent2:#818cf8; --ok:#4ade80; --okbg:#153a21; --okink:#bbf7d0;
+    --ko:#f87171; --kobg:#3d171a; --koink:#fecaca;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:linear-gradient(160deg,var(--bg1) 0%,var(--bg2) 40%);
+    color:var(--ink); min-height:100vh; -webkit-tap-highlight-color:transparent;
+    /* iOS : pas de délai de tap 300ms, pas de zoom double-tap, pas de sur-défilement */
+    touch-action:manipulation; overscroll-behavior-y:none;
+    -webkit-user-select:none; user-select:none;
+  }
+  /* Les éléments interactifs n'héritent pas de la sélection texte */
+  button{ -webkit-tap-highlight-color:transparent; touch-action:manipulation; font-family:inherit; }
+  .wrap{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+  header{text-align:center;margin:8px 0 20px}
+  header .kicker{color:var(--accent);font-weight:700;letter-spacing:.08em;font-size:12px;text-transform:uppercase}
+  header h1{margin:4px 0 2px;font-size:26px}
+  header p{margin:0;color:var(--muted);font-size:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;
+        box-shadow:0 8px 30px rgba(15,23,42,.06);padding:20px;margin:16px 0}
+  fieldset{border:0;margin:0 0 18px;padding:0}
+  legend{font-weight:800;font-size:15px;margin:0 0 10px;padding:0;color:var(--ink)}
+  .grid{display:flex;flex-wrap:wrap;gap:8px}
+  .chk{position:relative}
+  .chk input{position:absolute;opacity:0;pointer-events:none}
+  .chk label{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border:1.5px solid var(--line);
+       border-radius:999px;background:var(--field);cursor:pointer;font-size:14px;font-weight:600;user-select:none;transition:.12s}
+  .chk input:checked + label{background:var(--pill);border-color:var(--accent2);color:var(--accent)}
+  .chk label:hover{border-color:var(--accent2)}
+  .tiny{font-size:12px;color:var(--muted);font-weight:600;margin-left:6px}
+  .rowlinks{display:flex;gap:10px;margin-top:8px}
+  .link-btn{background:none;border:0;color:var(--accent2);font-weight:700;cursor:pointer;font-size:13px;padding:0}
+  .btn-start{display:block;width:100%;margin-top:6px;padding:20px;font-size:22px;font-weight:800;color:#fff;
+     background:linear-gradient(135deg,#4338ca,#6366f1);border:0;border-radius:16px;cursor:pointer;
+     box-shadow:0 10px 24px rgba(67,56,202,.35)}
+  .btn-start:active{transform:translateY(1px)}
+  .warn{color:var(--ko);font-weight:700;font-size:14px;text-align:center;min-height:18px;margin-top:10px}
+  /* quiz */
+  .topbar{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-weight:700;font-size:14px;margin-bottom:6px}
+  .progress{height:8px;background:var(--line);border-radius:999px;overflow:hidden;margin:6px 0 18px}
+  .progress>i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0;transition:width .3s}
+  .word{font-size:clamp(26px,8vw,46px);font-weight:800;text-align:center;margin:26px 0 4px;line-height:1.2}
+  .word .pos{display:block;font-size:13px;color:var(--muted);font-weight:700;margin-bottom:6px;text-transform:uppercase;letter-spacing:.06em}
+  .note{text-align:center;color:var(--muted);font-size:13px;font-weight:600;min-height:16px;margin-top:8px;padding:0 8px}
+  .think{text-align:center;color:var(--muted);font-weight:700;height:56px;display:flex;align-items:center;justify-content:center;gap:8px}
+  .think .count{font-size:34px;font-weight:900;color:var(--accent);line-height:1}
+  /* Accessibilité + économie CPU : aucune animation si l'utilisateur le demande */
+  @media (prefers-reduced-motion: reduce){
+    .progress>i{transition:none}
+    .opt,.chk label{transition:none}
+  }
+  .opts{display:grid;gap:12px;margin-top:14px}
+  .opt{padding:16px;font-size:17px;font-weight:700;text-align:left;border:2px solid var(--line);border-radius:14px;
+       background:var(--field);cursor:pointer;transition:.12s;color:var(--ink)}
+  .opt:hover:not(:disabled){border-color:var(--accent2)}
+  .opt:disabled{cursor:default}
+  .opts.locked .opt{pointer-events:none} /* pendant la révélation : le tap traverse et passe à la suite */
+  .opt.ok{background:var(--okbg);border-color:var(--ok);color:var(--okink)}
+  .opt.ko{background:var(--kobg);border-color:var(--ko);color:var(--koink)}
+  /* série de bonnes réponses (streak) */
+  .streak{color:var(--accent);font-weight:800;white-space:nowrap}
+  /* écran résultat : mots à revoir */
+  .missesTitle{text-align:left;font-weight:800;font-size:14px;margin:2px 0 8px}
+  .misses{text-align:left;margin:0 0 6px;padding:0;list-style:none}
+  .misses li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 12px;
+             border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:var(--field)}
+  .misses .la{font-weight:800}
+  .misses .fr{color:var(--muted);font-weight:600;text-align:right}
+  .btn2{display:block;width:100%;margin-top:12px;padding:15px;font-size:17px;font-weight:800;color:var(--accent);
+     background:var(--pill);border:1.5px solid var(--accent2);border-radius:14px;cursor:pointer}
+  .btn2:active{transform:translateY(1px)}
+  .feedback{text-align:center;font-weight:800;height:24px;margin-top:10px}
+  .feedback.good{color:var(--ok)} .feedback.bad{color:var(--ko)}
+  .hint{color:var(--muted);font-size:13px;font-weight:700;text-align:center;min-height:16px;margin-top:10px}
+  /* score */
+  .score{text-align:center}
+  .score .big{font-size:64px;font-weight:900;margin:6px 0}
+  .score .msg{font-size:18px;color:var(--muted);font-weight:700;margin-bottom:18px}
+  .hidden{display:none!important}
+  footer{text-align:center;color:var(--muted);font-size:12px;margin-top:24px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Vocabulaire anglais · Nathan</div>
+    <h1>Semaines 10 à 14</h1>
+    <p id="subtitle">Entraîne-toi dans les deux sens</p>
+  </header>
+
+  <!-- ============ ÉCRAN 1 : CONFIGURATION ============ -->
+  <section id="screen-config">
+    <div class="card">
+      <fieldset>
+        <legend>🔁 Sens des questions</legend>
+        <div class="grid" id="dirList"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>📚 Semaines de vocabulaire</legend>
+        <div class="grid" id="weekList"></div>
+        <div class="rowlinks">
+          <button class="link-btn" id="allWeeks" type="button">Tout cocher</button>
+          <button class="link-btn" id="noneWeeks" type="button">Tout décocher</button>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>🏷️ Type de mots</legend>
+        <div class="grid" id="typeList"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>🔢 Nombre de questions</legend>
+        <div class="grid" id="countList"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>🎯 Entraînement adaptatif</legend>
+        <div class="grid" style="align-items:center">
+          <div class="chk">
+            <input type="checkbox" id="adaptive" checked>
+            <label for="adaptive">Priorité à mes erreurs</label>
+          </div>
+          <button class="link-btn" id="resetProg" type="button">Réinitialiser la progression</button>
+        </div>
+        <div class="tiny" style="margin-left:0;margin-top:8px">Chaque erreur double la fréquence d'un mot, chaque réussite la divise par deux — jusqu'à 10× moins souvent pour un mot bien acquis.</div>
+        <div class="tiny" id="progStatus" style="margin-top:8px"></div>
+        <button class="btn2 hidden" id="reviseWeak" type="button">🎯 Réviser mes mots fragiles</button>
+      </fieldset>
+
+      <fieldset>
+        <legend>⚙️ Réglages</legend>
+        <div class="grid" style="align-items:center">
+          <div class="chk"><input type="checkbox" id="sound" checked><label for="sound">🔊 Son</label></div>
+          <div class="chk"><input type="radio" name="theme" id="th_auto" value="auto" checked><label for="th_auto">🌗 Auto</label></div>
+          <div class="chk"><input type="radio" name="theme" id="th_light" value="light"><label for="th_light">☀️ Clair</label></div>
+          <div class="chk"><input type="radio" name="theme" id="th_dark" value="dark"><label for="th_dark">🌙 Sombre</label></div>
+        </div>
+      </fieldset>
+
+      <button class="btn-start" id="startBtn" type="button">Démarrer</button>
+      <div class="warn" id="configWarn"></div>
+    </div>
+  </section>
+
+  <!-- ============ ÉCRAN 2 : QUIZ ============ -->
+  <section id="screen-quiz" class="hidden">
+    <div class="card">
+      <div class="topbar"><span id="qCount">Question 1 / 20</span><span id="qStreak" class="streak"></span><span id="qDir"></span></div>
+      <div class="progress"><i id="progBar"></i></div>
+      <div class="word"><span class="pos" id="qPos"></span><span id="qWord">…</span></div>
+      <div class="note" id="qNote"></div>
+      <div class="think" id="think"><span class="count" id="countNum">3</span></div>
+      <div class="opts hidden" id="opts"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="hint" id="tapHint"></div>
+    </div>
+  </section>
+
+  <!-- ============ ÉCRAN 3 : SCORE ============ -->
+  <section id="screen-score" class="hidden">
+    <div class="card score">
+      <p class="kicker" style="color:var(--accent);font-weight:700;letter-spacing:.08em;font-size:12px;text-transform:uppercase">Résultat</p>
+      <div class="big" id="scoreBig">0 / 0</div>
+      <div class="msg" id="scoreMsg"></div>
+      <div class="hint" id="scoreStreak" style="margin-bottom:12px"></div>
+      <div class="missesTitle hidden" id="missesTitle">📝 Mots à revoir</div>
+      <ul class="misses hidden" id="missesList"></ul>
+      <button class="btn2 hidden" id="reviseBtn" type="button">🎯 Réviser ces mots</button>
+      <button class="btn-start" id="againBtn" type="button">🔁 Recommencer</button>
+    </div>
+  </section>
+
+  <footer>Application autonome — données Nathan semaines 10-14 embarquées (fonctionne hors-ligne).</footer>
+</div>
+
+<script>
+const VOCAB = {"meta":{"source":"Nathan Vocabulary semaines 10-14","nb_entrees":336},"entrees":[{"type":"nom","en":"a genius ; genius","fr":"un génie ; le génie","semaine":10},{"type":"nom","en":"a fool","fr":"un imbécile","semaine":10},{"type":"nom","en":"a lunatic","fr":"un fou, un aliéné","semaine":10},{"type":"nom","en":"knowledge","fr":"la connaissance","semaine":10},{"type":"nom","en":"learning","fr":"le savoir","semaine":10},{"type":"nom","en":"memory; a memory","fr":"la mémoire ; un souvenir","note":"≠ a souvenir = un souvenir (objet ramené de vacances par exemple)","semaine":10},{"type":"nom","en":"imagination","fr":"l'imagination","semaine":10},{"type":"nom","en":"a riddle","fr":"une énigme, une charade","semaine":10},{"type":"nom","en":"a puzzle","fr":"un problème incompréhensible","semaine":10},{"type":"nom","en":"a prospect","fr":"une perspective","semaine":10},{"type":"nom","en":"an assumption","fr":"une supposition","semaine":10},{"type":"nom","en":"a belief","fr":"une croyance","semaine":10},{"type":"nom","en":"a prejudice; prejudice","fr":"un préjugé ; les préjugés","semaine":10},{"type":"nom","en":"a bias","fr":"un parti pris","semaine":10},{"type":"adjectif","en":"intelligent, clever","fr":"intelligent","semaine":10},{"type":"adjectif","en":"bright, smart","fr":"brillant","semaine":10},{"type":"adjectif","en":"sharp, shrewd","fr":"intelligent, rusé, perspicace, malin","semaine":10},{"type":"adjectif","en":"good at","fr":"bon en/pour","semaine":10},{"type":"adjectif","en":"dull","fr":"lent, terne","semaine":10},{"type":"adjectif","en":"silly","fr":"niais","semaine":10},{"type":"adjectif","en":"absent-minded","fr":"distrait","semaine":10},{"type":"adjectif","en":"sensible","fr":"raisonnable, sensé","note":"≠ sensitive = sensible (émotif)","semaine":10},{"type":"adjectif","en":"educated","fr":"instruit, qui a fait des études","semaine":10},{"type":"adjectif","en":"unforeseen","fr":"imprévu","semaine":10},{"type":"adjectif","en":"doubtful","fr":"douteux, sceptique","semaine":10},{"type":"adjectif","en":"suspicious","fr":"suspect, soupçonneux","semaine":10},{"type":"adjectif","en":"unbelievable","fr":"incroyable","semaine":10},{"type":"adjectif","en":"credulous, naive","fr":"crédule, naïf","semaine":10},{"type":"adjectif","en":"meaningless","fr":"dénué de sens","semaine":10},{"type":"verbe","en":"to hear* of/about","fr":"entendre parler de","semaine":10},{"type":"verbe","en":"to pay* attention to","fr":"faire attention à","semaine":10},{"type":"verbe","en":"to notice","fr":"remarquer","semaine":10},{"type":"verbe","en":"to take* no notice of","fr":"ne pas prêter attention","semaine":10},{"type":"verbe","en":"to realize","fr":"se rendre compte","semaine":10},{"type":"verbe","en":"to become*/be* aware of","fr":"devenir/être conscient de","semaine":10},{"type":"verbe","en":"to study","fr":"étudier","semaine":10},{"type":"verbe","en":"to learn*, (how to do sthg.)","fr":"apprendre (à faire qqch)","semaine":10},{"type":"verbe","en":"to know*, (how to do sthg.)","fr":"savoir (savoir faire)","semaine":10},{"type":"verbe","en":"to think* of/about/that","fr":"penser à/que","semaine":10},{"type":"verbe","en":"to concentrate","fr":"se concentrer","semaine":10},{"type":"verbe","en":"to analyse","fr":"analyser","semaine":10},{"type":"verbe","en":"to guess","fr":"deviner","semaine":10},{"type":"verbe","en":"to invent, to make* up","fr":"inventer (une histoire)","semaine":10},{"type":"verbe","en":"to understand*; to make* out","fr":"comprendre ; distinguer","semaine":10},{"type":"verbe","en":"to see*/to get* the point","fr":"voir ce dont il s'agit","semaine":10},{"type":"verbe","en":"to miss the point","fr":"ne pas comprendre","semaine":10},{"type":"verbe","en":"to be* mistaken","fr":"se tromper","semaine":10},{"type":"verbe","en":"to believe","fr":"croire/penser que","semaine":10},{"type":"verbe","en":"to expect","fr":"s'attendre à","semaine":10},{"type":"verbe","en":"to wonder (if)","fr":"se demander (si)","semaine":10},{"type":"verbe","en":"to ask sb.'s opinion","fr":"demander l'avis de qqn","semaine":10},{"type":"verbe","en":"to doubt sthg./sb.","fr":"douter de qqch./qqn","semaine":10},{"type":"verbe","en":"to question","fr":"mettre en doute","semaine":10},{"type":"verbe","en":"to conclude","fr":"conclure","semaine":10},{"type":"verbe","en":"to change one's mind","fr":"changer d'avis","semaine":10},{"type":"verbe","en":"to remember sthg.","fr":"se souvenir de qqch","semaine":10},{"type":"verbe","en":"to remind sb. to do sthg.","fr":"rappeler à qqn de faire qqch","semaine":10},{"type":"verbe","en":"to forget*","fr":"oublier","semaine":10},{"type":"verbe","en":"to have* a dream","fr":"faire un rêve","semaine":10},{"type":"verbe","en":"to drive* sb. crazy","fr":"rendre qqn cinglé","semaine":10},{"type":"verbe","en":"to go* mad","fr":"devenir fou","semaine":10},{"type":"nom","en":"strength","fr":"la force","semaine":11},{"type":"nom","en":"stamina","fr":"la résistance","semaine":11},{"type":"nom","en":"fitness","fr":"la condition physique","semaine":11},{"type":"nom","en":"weakness","fr":"la faiblesse","semaine":11},{"type":"nom","en":"a handicap, a disability","fr":"un handicap","semaine":11},{"type":"nom","en":"the disabled","fr":"les handicapés","semaine":11},{"type":"nom","en":"a disabled person","fr":"une personne handicapée","semaine":11},{"type":"nom","en":"a gesture","fr":"un geste","semaine":11},{"type":"nom","en":"skill","fr":"l'adresse","semaine":11},{"type":"nom","en":"clumsiness","fr":"la maladresse","semaine":11},{"type":"nom","en":"a step","fr":"un pas","semaine":11},{"type":"nom","en":"tiredness","fr":"la fatigue","semaine":11},{"type":"nom","en":"a yawn","fr":"un bâillement","semaine":11},{"type":"nom","en":"rest","fr":"le repos","semaine":11},{"type":"nom","en":"sleep","fr":"le sommeil","semaine":11},{"type":"adjectif","en":"strong","fr":"fort","semaine":11},{"type":"adjectif","en":"tough","fr":"solide, résistant, dur","semaine":11},{"type":"adjectif","en":"energetic","fr":"énergique","semaine":11},{"type":"adjectif","en":"lively","fr":"plein de vie","semaine":11},{"type":"adjectif","en":"quick","fr":"vif, rapide","semaine":11},{"type":"adjectif","en":"fast","fr":"rapide","semaine":11},{"type":"adjectif","en":"supple, agile","fr":"souple","semaine":11},{"type":"adjectif","en":"right-handed","fr":"droitier","semaine":11},{"type":"adjectif","en":"skilful (Br), skillful (Am)","fr":"adroit","semaine":11},{"type":"adjectif","en":"weak","fr":"faible, affaibli","semaine":11},{"type":"adjectif","en":"slow","fr":"lent","semaine":11},{"type":"adjectif","en":"clumsy","fr":"maladroit","semaine":11},{"type":"adjectif","en":"stiff","fr":"raide, courbaturé","semaine":11},{"type":"adjectif","en":"short-sighted","fr":"myope","semaine":11},{"type":"adjectif","en":"fit, in good shape","fr":"en forme","semaine":11},{"type":"adjectif","en":"tired (out)","fr":"(très) fatigué","semaine":11},{"type":"adjectif","en":"exhausted","fr":"épuisé","semaine":11},{"type":"adjectif","en":"dozy, sleepy","fr":"somnolent","semaine":11},{"type":"verbe","en":"to keep* fit","fr":"se maintenir en forme","semaine":11},{"type":"verbe","en":"to jog","fr":"faire du jogging","semaine":11},{"type":"verbe","en":"to stand*","fr":"être debout","semaine":11},{"type":"verbe","en":"to be* motionless","fr":"être immobile","semaine":11},{"type":"verbe","en":"to sit* down","fr":"s'asseoir","semaine":11},{"type":"verbe","en":"to be* sitting","fr":"être assis","semaine":11},{"type":"verbe","en":"to squat","fr":"s'accroupir","semaine":11},{"type":"verbe","en":"to bend* one's knees","fr":"plier les genoux","semaine":11},{"type":"verbe","en":"to face sb.","fr":"faire face à qqn","semaine":11},{"type":"verbe","en":"to turn around","fr":"se retourner","semaine":11},{"type":"verbe","en":"to duck","fr":"baisser la tête","semaine":11},{"type":"verbe","en":"to crouch","fr":"se baisser, s'accroupir","semaine":11},{"type":"verbe","en":"to jump","fr":"sauter","semaine":11},{"type":"verbe","en":"to lie*/to be* lying","fr":"être allongé","semaine":11},{"type":"verbe","en":"to shake*, to tremble","fr":"trembler","semaine":11},{"type":"verbe","en":"to limp","fr":"boiter","semaine":11},{"type":"verbe","en":"to stagger","fr":"tituber","semaine":11},{"type":"verbe","en":"to stumble, to trip","fr":"trébucher","semaine":11},{"type":"verbe","en":"to slip","fr":"glisser","semaine":11},{"type":"verbe","en":"to lose* one's balance","fr":"perdre l'équilibre","semaine":11},{"type":"verbe","en":"to fall*","fr":"tomber","semaine":11},{"type":"verbe","en":"to collapse","fr":"s'effondrer","semaine":11},{"type":"verbe","en":"to get* up, to stand* up","fr":"se lever","semaine":11},{"type":"verbe","en":"to rest, to have* a rest","fr":"se reposer","semaine":11},{"type":"verbe","en":"to be*/feel* sleepy","fr":"avoir sommeil","semaine":11},{"type":"verbe","en":"to doze off","fr":"s'assoupir","semaine":11},{"type":"verbe","en":"to go* to sleep, to fall* asleep","fr":"s'endormir","semaine":11},{"type":"verbe","en":"to be* (fast) asleep","fr":"être profondément endormi","semaine":11},{"type":"verbe","en":"to wake* up","fr":"se réveiller","semaine":11},{"type":"verbe","en":"to be* (wide) awake","fr":"être (tout à fait) réveillé","semaine":11},{"type":"verbe","en":"to yawn","fr":"bâiller","semaine":11},{"type":"verbe","en":"to stretch","fr":"s'étirer","semaine":11},{"type":"verbe","en":"to have* a lie in","fr":"faire la grasse matinée","semaine":11},{"type":"verbe","en":"to go* to bed","fr":"se coucher","semaine":11},{"type":"verbe","en":"to get* out of bed","fr":"se lever","semaine":11},{"type":"nom","en":"well-being","fr":"le bien-être","semaine":12},{"type":"nom","en":"an illness","fr":"une maladie","semaine":12},{"type":"nom","en":"a disease","fr":"une maladie contagieuse","semaine":12},{"type":"nom","en":"a headache","fr":"un mal de tête","semaine":12},{"type":"nom","en":"a bad/decayed tooth","fr":"une dent cariée","semaine":12},{"type":"nom","en":"a scratch","fr":"une égratignure","semaine":12},{"type":"nom","en":"a bruise","fr":"un bleu","semaine":12},{"type":"nom","en":"a minor injury","fr":"une blessure légère","semaine":12},{"type":"nom","en":"a wound","fr":"une blessure","semaine":12},{"type":"nom","en":"pain; a pain","fr":"la douleur ; une douleur","semaine":12},{"type":"nom","en":"a fit","fr":"une crise","semaine":12},{"type":"nom","en":"a stroke","fr":"une attaque","semaine":12},{"type":"nom","en":"an epidemic","fr":"une épidémie","semaine":12},{"type":"nom","en":"the flu","fr":"la grippe","semaine":12},{"type":"nom","en":"AIDS","fr":"le sida","semaine":12},{"type":"nom","en":"a pharmacy","fr":"une pharmacie","semaine":12},{"type":"nom","en":"a doctor, a physician","fr":"un docteur, un médecin","semaine":12},{"type":"nom","en":"a GP","fr":"un généraliste","semaine":12},{"type":"nom","en":"a surgeon","fr":"un chirurgien","semaine":12},{"type":"nom","en":"a nurse","fr":"une infirmière","semaine":12},{"type":"nom","en":"an examination","fr":"un examen","semaine":12},{"type":"nom","en":"an X-ray","fr":"une radio","semaine":12},{"type":"nom","en":"a blood test","fr":"une analyse de sang","semaine":12},{"type":"nom","en":"a prescription","fr":"une ordonnance","semaine":12},{"type":"nom","en":"medicines","fr":"les médicaments","semaine":12},{"type":"nom","en":"a painkiller","fr":"un calmant","semaine":12},{"type":"nom","en":"a tablet","fr":"un cachet, un comprimé","semaine":12},{"type":"nom","en":"an injection","fr":"une piqûre","semaine":12},{"type":"nom","en":"a brace","fr":"un appareil dentaire","semaine":12},{"type":"nom","en":"a dressing","fr":"un pansement","semaine":12},{"type":"nom","en":"a crutch","fr":"une béquille","semaine":12},{"type":"nom","en":"plastic surgery","fr":"la chirurgie esthétique","semaine":12},{"type":"nom","en":"a prompt recovery","fr":"une guérison rapide","semaine":12},{"type":"nom","en":"a relapse","fr":"une rechute","semaine":12},{"type":"nom","en":"birth control","fr":"le contrôle des naissances","semaine":12},{"type":"nom","en":"a condom","fr":"un préservatif","semaine":12},{"type":"nom","en":"a pregnant woman","fr":"une femme enceinte","semaine":12},{"type":"nom","en":"a miscarriage","fr":"une fausse couche","semaine":12},{"type":"adjectif","en":"fit, in good shape","fr":"en forme","semaine":12},{"type":"adjectif","en":"in good/bad health","fr":"en bonne/mauvaise santé","semaine":12},{"type":"adjectif","en":"immune to","fr":"immunisé contre","semaine":12},{"type":"adjectif","en":"sick, ill (attr)","fr":"malade","semaine":12},{"type":"adjectif","en":"swollen","fr":"enflé","semaine":12},{"type":"adjectif","en":"feverish","fr":"fiévreux","semaine":12},{"type":"adjectif","en":"sore, painful","fr":"douloureux","semaine":12},{"type":"adjectif","en":"acute; sharp","fr":"aigu ; vif","semaine":12},{"type":"adjectif","en":"dull (pain)","fr":"sourd","semaine":12},{"type":"verbe","en":"to feel* funny/ill/poorly/unwell","fr":"ne pas se sentir bien","semaine":12},{"type":"verbe","en":"to feel* dizzy/giddy","fr":"avoir des vertiges","semaine":12},{"type":"verbe","en":"to itch","fr":"démanger","semaine":12},{"type":"verbe","en":"to hurt*","fr":"être douloureux","semaine":12},{"type":"verbe","en":"to be* sick","fr":"avoir mal au cœur, vomir","semaine":12},{"type":"verbe","en":"to have* a sore throat","fr":"avoir mal à la gorge","semaine":12},{"type":"verbe","en":"to catch* a cold","fr":"s'enrhumer","semaine":12},{"type":"verbe","en":"to sneeze","fr":"éternuer","semaine":12},{"type":"verbe","en":"to cough","fr":"tousser","semaine":12},{"type":"verbe","en":"to choke on sthg.","fr":"s'étrangler avec qqch.","semaine":12},{"type":"verbe","en":"to sprain one's ankle","fr":"se fouler la cheville","semaine":12},{"type":"verbe","en":"to break* a leg","fr":"se casser la jambe","semaine":12},{"type":"verbe","en":"to swell*","fr":"enfler","semaine":12},{"type":"verbe","en":"to get* well/better, to recover","fr":"se rétablir","semaine":12},{"type":"verbe","en":"to live; to die","fr":"vivre ; mourir","semaine":12},{"type":"verbe","en":"to examine","fr":"ausculter","semaine":12},{"type":"verbe","en":"to have* an X-ray","fr":"se faire faire une radio","semaine":12},{"type":"verbe","en":"to look after","fr":"soigner","semaine":12},{"type":"verbe","en":"to cure","fr":"guérir (un malade)","semaine":12},{"type":"verbe","en":"to heal","fr":"guérir, se cicatriser","semaine":12},{"type":"verbe","en":"to have* sex with sb.","fr":"avoir des rapports sexuels avec qqn.","semaine":12},{"type":"verbe","en":"to be* on the pill","fr":"prendre la pilule","semaine":12},{"type":"verbe","en":"to have* an abortion","fr":"se faire avorter","semaine":12},{"type":"verbe","en":"to give* birth to twins","fr":"accoucher de jumeaux","semaine":12},{"type":"nom","en":"likes","fr":"ce que l'on aime","semaine":13},{"type":"nom","en":"a lover","fr":"un amoureux, un amant","semaine":13},{"type":"nom","en":"an idol","fr":"une idole","semaine":13},{"type":"nom","en":"a favourite","fr":"un(e) préféré(e)","semaine":13},{"type":"nom","en":"fondness","fr":"l'affection","semaine":13},{"type":"nom","en":"passion","fr":"la passion","semaine":13},{"type":"nom","en":"(sex) appeal","fr":"l'attrait (sexuel)","semaine":13},{"type":"nom","en":"dislikes","fr":"ce que l'on n'aime pas","semaine":13},{"type":"nom","en":"hate","fr":"la haine (expression)","semaine":13},{"type":"nom","en":"hatred","fr":"la haine (sentiment)","semaine":13},{"type":"nom","en":"disgust","fr":"le dégoût","semaine":13},{"type":"nom","en":"a thrill","fr":"une sensation forte","semaine":13},{"type":"nom","en":"frenzy","fr":"la frénésie","semaine":13},{"type":"nom","en":"lack of interest","fr":"le manque d'intérêt","semaine":13},{"type":"nom","en":"boredom","fr":"l'ennui","semaine":13},{"type":"adjectif","en":"affectionate","fr":"affectueux","semaine":13},{"type":"adjectif","en":"devoted","fr":"dévoué","semaine":13},{"type":"adjectif","en":"keen","fr":"enthousiaste","semaine":13},{"type":"adjectif","en":"likeable, engaging","fr":"attachant","semaine":13},{"type":"adjectif","en":"pleasing","fr":"agréable","semaine":13},{"type":"adjectif","en":"tempting","fr":"tentant","semaine":13},{"type":"adjectif","en":"hateful","fr":"détestable","semaine":13},{"type":"adjectif","en":"disgusting, repulsive","fr":"répugnant","semaine":13},{"type":"adjectif","en":"interesting","fr":"intéressant","semaine":13},{"type":"adjectif","en":"absorbing, exciting","fr":"passionnant","semaine":13},{"type":"adjectif","en":"breathtaking","fr":"stupéfiant","semaine":13},{"type":"adjectif","en":"thrilling","fr":"palpitant, saisissant","semaine":13},{"type":"adjectif","en":"tedious, boring","fr":"ennuyeux","semaine":13},{"type":"adjectif","en":"dull","fr":"terne, monotone","semaine":13},{"type":"adverbe","en":"half-heartedly","fr":"sans enthousiasme","semaine":13},{"type":"verbe","en":"to like","fr":"bien aimer","semaine":13},{"type":"verbe","en":"to love (doing sthg.)","fr":"adorer (faire qqch)","semaine":13},{"type":"verbe","en":"to be* fond of sthg./sb.","fr":"bien aimer qqch/qqn","semaine":13},{"type":"verbe","en":"to fall* in love with","fr":"tomber amoureux de","semaine":13},{"type":"verbe","en":"to wish ; to want","fr":"souhaiter ; vouloir","semaine":13},{"type":"verbe","en":"to be* eager to do sthg.","fr":"être impatient de faire qqch","semaine":13},{"type":"verbe","en":"to enjoy doing sthg.","fr":"aimer faire qqch","semaine":13},{"type":"verbe","en":"to interest","fr":"intéresser","semaine":13},{"type":"verbe","en":"to fancy sthg.","fr":"avoir envie de qqch","semaine":13},{"type":"verbe","en":"to be* attracted to sb.","fr":"être attiré par qqn","semaine":13},{"type":"verbe","en":"to miss sb./sthg.","fr":"regretter l'absence de qqn","semaine":13},{"type":"verbe","en":"to be* interested in sthg.","fr":"s'intéresser à qqch","semaine":13},{"type":"verbe","en":"to be* keen on (doing sthg.)","fr":"être enthousiaste à l'idée de","semaine":13},{"type":"verbe","en":"to be* anxious to do sthg.","fr":"être très désireux de faire qqch","semaine":13},{"type":"verbe","en":"to be* thrilled at sthg.","fr":"être ravi par qqch","semaine":13},{"type":"verbe","en":"to be* uninterested","fr":"être indifférent","semaine":13},{"type":"verbe","en":"to like better/more","fr":"préférer","semaine":13},{"type":"verbe","en":"to appeal to sb.","fr":"plaire à/attirer qqn","semaine":13},{"type":"verbe","en":"to suit sb.","fr":"convenir à qqn","semaine":13},{"type":"verbe","en":"to feel* like (doing) sthg.","fr":"avoir envie de (faire) qqch","semaine":13},{"type":"verbe","en":"to want/to intend to do sthg.","fr":"vouloir faire qqch","semaine":13},{"type":"verbe","en":"to long for sthg.","fr":"rêver de qqch","semaine":13},{"type":"verbe","en":"to take* a dislike to sb.","fr":"prendre qqn en grippe","semaine":13},{"type":"verbe","en":"to be* reluctant (to do sthg)","fr":"ne pas avoir envie de (faire) qqch","semaine":13},{"type":"verbe","en":"to be* sick of","fr":"en avoir assez de","semaine":13},{"type":"verbe","en":"to hate","fr":"haïr","semaine":13},{"type":"verbe","en":"to detest","fr":"détester","semaine":13},{"type":"verbe","en":"I can't stand/bear + v-ing","fr":"je ne peux pas supporter de","semaine":13},{"type":"verbe","en":"to put* sb. off","fr":"déconcerter, troubler","semaine":13},{"type":"verbe","en":"not to care for sb./sthg.","fr":"ne pas s'intéresser à qqn/qqch","semaine":13},{"type":"verbe","en":"to get*/be* bored of sthg.","fr":"(commencer à) s'ennuyer de qqch","semaine":13},{"type":"verbe","en":"to have* had enough of sthg.","fr":"en avoir assez de qqch","semaine":13},{"type":"verbe","en":"to be* fed up with sthg.","fr":"en avoir assez de qqch","semaine":13},{"type":"verbe","en":"to be* tired of (doing) sthg.","fr":"en avoir ras le bol de (faire) qqch","semaine":13},{"type":"nom","en":"a feeling","fr":"un sentiment","semaine":14},{"type":"nom","en":"anger","fr":"la colère","semaine":14},{"type":"nom","en":"a smile","fr":"un sourire","semaine":14},{"type":"nom","en":"laughter","fr":"le rire","semaine":14},{"type":"nom","en":"a laugh","fr":"un rire","semaine":14},{"type":"nom","en":"a sigh","fr":"un soupir","semaine":14},{"type":"nom","en":"tears","fr":"les larmes","semaine":14},{"type":"nom","en":"a problem","fr":"un problème","semaine":14},{"type":"nom","en":"troubles","fr":"des ennuis","semaine":14},{"type":"nom","en":"a worry; worries","fr":"un souci ; des soucis","semaine":14},{"type":"nom","en":"worry, anxiety","fr":"l'inquiétude","semaine":14},{"type":"nom","en":"(a) disappointment","fr":"une/la déception","semaine":14},{"type":"nom","en":"fear","fr":"la peur","semaine":14},{"type":"nom","en":"fright","fr":"le trac, l'effroi","semaine":14},{"type":"nom","en":"sorrow","fr":"la douleur morale","semaine":14},{"type":"nom","en":"grief","fr":"le chagrin","semaine":14},{"type":"nom","en":"comfort","fr":"le réconfort","semaine":14},{"type":"nom","en":"(a) relief","fr":"un/le soulagement","semaine":14},{"type":"nom","en":"hope","fr":"l'espoir","semaine":14},{"type":"nom","en":"happiness","fr":"le bonheur","semaine":14},{"type":"nom","en":"shame","fr":"la honte","ajout":true,"semaine":14},{"type":"adjectif","en":"sensitive","fr":"sensible","semaine":14},{"type":"adjectif","en":"heartless","fr":"sans cœur, dur, insensible","semaine":14},{"type":"adjectif","en":"emotional, excitable","fr":"émotif, nerveux","semaine":14},{"type":"adjectif","en":"excited","fr":"agité, excité","semaine":14},{"type":"adjectif","en":"quiet, cool","fr":"calme (caractère)","semaine":14},{"type":"adjectif","en":"surprised (at)/(to do)","fr":"surpris (de + inf)","semaine":14},{"type":"adjectif","en":"astonished (at)/(to do)","fr":"étonné (de)","semaine":14},{"type":"adjectif","en":"amazed","fr":"stupéfait","semaine":14},{"type":"adjectif","en":"lonely","fr":"qui se sent seul","semaine":14},{"type":"adjectif","en":"sad","fr":"triste","semaine":14},{"type":"adjectif","en":"moody","fr":"morose","semaine":14},{"type":"adjectif","en":"worried, anxious (about)","fr":"inquiet (de)","semaine":14},{"type":"adjectif","en":"angry","fr":"en colère","semaine":14},{"type":"adjectif","en":"relieved","fr":"soulagé","semaine":14},{"type":"adjectif","en":"cheerful","fr":"gai ; réconfortant","semaine":14},{"type":"adjectif","en":"lively","fr":"vivant, plein d'entrain","semaine":14},{"type":"adjectif","en":"ashamed","fr":"honteux, confus","ajout":true,"semaine":14},{"type":"adjectif","en":"pleased with sthg/to do sthg.","fr":"content, satisfait de qqch/ faire qqch","semaine":14},{"type":"adjectif","en":"glad","fr":"content, heureux","semaine":14},{"type":"adjectif","en":"disappointed at sthg/with sb.","fr":"déçu par qqch/qqn","semaine":14},{"type":"adjectif","en":"depressed","fr":"déprimé","semaine":14},{"type":"adjectif","en":"desperate","fr":"désespéré","semaine":14},{"type":"adjectif","en":"unfortunate","fr":"malheureux","semaine":14},{"type":"adjectif","en":"scared (of)","fr":"effrayé (par)","semaine":14},{"type":"adjectif","en":"upset","fr":"bouleversé","semaine":14},{"type":"verbe","en":"to feel*","fr":"(se) sentir, éprouver","semaine":14},{"type":"verbe","en":"to experience","fr":"éprouver","semaine":14},{"type":"verbe","en":"to smile (at sb.)","fr":"sourire (à qqn)","semaine":14},{"type":"verbe","en":"to laugh","fr":"rire","semaine":14},{"type":"verbe","en":"to giggle","fr":"rire bêtement","semaine":14},{"type":"verbe","en":"to make* fun of/to laugh at sb.","fr":"se moquer de qqn","semaine":14},{"type":"verbe","en":"to cry","fr":"pleurer","semaine":14},{"type":"verbe","en":"to sob","fr":"sangloter","semaine":14},{"type":"verbe","en":"to burst* into tears","fr":"fondre en larmes","semaine":14},{"type":"verbe","en":"to be* moved to tears","fr":"être ému aux larmes","semaine":14},{"type":"verbe","en":"to break* down","fr":"s'effondrer","semaine":14},{"type":"verbe","en":"to feel* sorry for sb.","fr":"avoir de la peine pour qqn","semaine":14},{"type":"verbe","en":"to comfort sb.","fr":"réconforter qqn","semaine":14},{"type":"verbe","en":"to cheer up","fr":"retrouver son entrain","semaine":14},{"type":"verbe","en":"to cheer sb. up","fr":"remonter le moral de qqn","semaine":14},{"type":"verbe","en":"to enjoy oneself","fr":"s'amuser","semaine":14},{"type":"verbe","en":"to put* sb. off","fr":"déconcerter qqn","semaine":14},{"type":"verbe","en":"to worry","fr":"se faire du souci","semaine":14},{"type":"verbe","en":"to be* in trouble","fr":"avoir des ennuis","semaine":14},{"type":"verbe","en":"to complain","fr":"se plaindre","semaine":14},{"type":"verbe","en":"to hope (for sthg.)/(to do)","fr":"espérer","semaine":14},{"type":"verbe","en":"to be* afraid of","fr":"avoir peur de","semaine":14},{"type":"verbe","en":"to be* frightened by sthg.","fr":"être effrayé par qqch","semaine":14},{"type":"verbe","en":"to dread","fr":"redouter","semaine":14},{"type":"verbe","en":"to fear (+ v-ing)","fr":"craindre de (+ inf)","semaine":14},{"type":"verbe","en":"to be ashamed (of)","fr":"avoir honte (de)","ajout":true,"semaine":14}],"weeks":[{"semaine":10,"theme_fr":"L'activité mentale","theme_en":"Mental activity","count":61},{"semaine":11,"theme_fr":"La condition physique et l'activité","theme_en":"Physical condition and activity","count":68},{"semaine":12,"theme_fr":"La santé","theme_en":"Health","count":71},{"semaine":13,"theme_fr":"Aimer et ne pas aimer","theme_en":"Liking and not liking","count":64},{"semaine":14,"theme_fr":"Les sentiments","theme_en":"Feelings","count":72}]};
+const ENTREE = VOCAB.entrees || [];
+const WEEKS = VOCAB.weeks || [];
+
+/* ---- réglages & records persistés (localStorage, 100 % local) ---- */
+const SET_KEY = "engvoc.settings.v1", META_KEY = "engvoc.meta.v1";
+function readJSON(k){ try{ return JSON.parse(localStorage.getItem(k)||"{}")||{}; }catch(e){ return {}; } }
+let SET  = Object.assign({sound:true, theme:"auto", dir:"en", weeks:WEEKS.map(function(w){return w.semaine;})}, readJSON(SET_KEY));
+if(!Array.isArray(SET.weeks) || !SET.weeks.length) SET.weeks = WEEKS.map(function(w){return w.semaine;});
+let META = Object.assign({bestStreak:0}, readJSON(META_KEY));
+function saveSet(){ try{ localStorage.setItem(SET_KEY, JSON.stringify(SET)); }catch(e){} }
+function saveMeta(){ try{ localStorage.setItem(META_KEY, JSON.stringify(META)); }catch(e){} }
+function applyTheme(){
+  const t = (SET.theme==="light"||SET.theme==="dark") ? SET.theme : null;
+  if(t) document.documentElement.setAttribute("data-theme", t);
+  else  document.documentElement.removeAttribute("data-theme");
+}
+
+/* ---- classes de mots (dérivées des données) ---- */
+const SEUIL = 8;
+const PLURIEL = {nom:"noms", verbe:"verbes", adjectif:"adjectifs", adverbe:"adverbes"};
+const ORDRE = ["nom","verbe","adjectif","adverbe"];
+const COUNTS = [10,20,30];
+const DIRS = [
+  { key:"en",  label:"🇬🇧 → 🇫🇷  Anglais → Français" },
+  { key:"fr",  label:"🇫🇷 → 🇬🇧  Français → Anglais" },
+  { key:"mix", label:"🇬🇧 ⇄ 🇫🇷  Mélangé" }
+];
+const DIR_ICON = {en:"🇬🇧→🇫🇷", fr:"🇫🇷→🇬🇧", mix:"🇬🇧⇄🇫🇷"};
+
+function buildCats(){
+  const counts={};
+  for(const e of ENTREE) counts[e.type]=(counts[e.type]||0)+1;
+  const qualifie=Object.keys(counts).filter(t=>counts[t]>=SEUIL);
+  const propres=ORDRE.filter(t=>qualifie.includes(t))
+                     .concat(qualifie.filter(t=>!ORDRE.includes(t)));
+  const propresSet=new Set(propres);
+  const cats=propres.map(function(t){ return {
+    key:t, label:(PLURIEL[t]||t+"s"), count:counts[t],
+    match:function(tt){ return function(e){ return e.type===tt; }; }(t)
+  };});
+  const nAutres=Object.keys(counts).filter(t=>!propresSet.has(t))
+                               .reduce(function(s,t){ return s+counts[t]; },0);
+  if(nAutres>0) cats.push({ key:"autres", label:"Autres", count:nAutres,
+    match:function(e){ return !propresSet.has(e.type); } });
+  cats.push({ key:"tous", label:"Tous", count:ENTREE.length, match:function(){ return true; } });
+  return cats;
+}
+let CATS = buildCats();
+function catByKey(k){ return CATS.find(function(c){return c.key===k;}) || CATS[CATS.length-1]; }
+
+/* ---- utilitaires ---- */
+function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+/* Forme « canonique » d'une traduction française : sert à repérer les
+   traductions identiques ou équivalentes (qqch/qqn, parenthèses…) afin de
+   ne jamais proposer deux réponses également valables. */
+function normFr(s){
+  return (s||"").toLowerCase()
+    .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    .replace(/\(([^)]*)\)/g," ")
+    .replace(/\b(qqch|qqn|qqch\.|qqn\.)\b/g," ")
+    .replace(/[^a-z0-9]+/g," ")
+    .replace(/\s+/g," ").trim();
+}
+function normEn(s){
+  return (s||"").toLowerCase()
+    .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    .replace(/[^a-z0-9]+/g," ")
+    .replace(/\s+/g," ").trim();
+}
+
+/* ---- pool courant (semaines + types cochés) ---- */
+function poolWeeks(){ return WEEKS.filter(function(w){ return SET.weeks.indexOf(w.semaine)>=0; }); }
+function checkedWeeks(){ return [...document.querySelectorAll("#weekList input:checked")].map(function(i){ return +i.value; }); }
+function scopeEntries(weeks){
+  const wk = weeks || checkedWeeks();
+  return ENTREE.filter(function(e){ return wk.indexOf(e.semaine)>=0; });
+}
+
+/* ---- construction de l'écran config ---- */
+const dirList=document.getElementById("dirList");
+const weekList=document.getElementById("weekList");
+const typeList=document.getElementById("typeList");
+
+(function(){
+  for(const d of DIRS){
+    const id="dir_"+d.key, div=document.createElement("div"); div.className="chk";
+    div.innerHTML=`<input type="radio" name="dir" id="${id}" value="${d.key}" ${d.key===SET.dir?"checked":""}><label for="${id}">${d.label}</label>`;
+    dirList.appendChild(div);
+  }
+  dirList.addEventListener("change",function(){
+    const sel=dirList.querySelector('input[name="dir"]:checked');
+    if(sel){ SET.dir=sel.value; saveSet(); }
+  });
+})();
+
+function renderWeekList(){
+  weekList.innerHTML="";
+  for(const w of WEEKS){
+    const id="week_"+w.semaine, div=document.createElement("div"); div.className="chk";
+    const on=SET.weeks.indexOf(w.semaine)>=0 ? "checked" : "";
+    div.innerHTML=`<input type="checkbox" id="${id}" value="${w.semaine}" ${on}><label for="${id}">Sem. ${w.semaine} · ${w.theme_fr}<span class="tiny">${w.count}</span></label>`;
+    weekList.appendChild(div);
+  }
+  weekList.querySelectorAll("input").forEach(function(i){
+    i.addEventListener("change",function(){
+      SET.weeks=[...weekList.querySelectorAll("input:checked")].map(function(x){ return +x.value; });
+      if(!SET.weeks.length){ i.checked=true; SET.weeks=[+i.value]; } /* au moins une semaine */
+      saveSet(); updateSubtitle(); updateWeakBtn();
+    });
+  });
+}
+function renderTypeList(){
+  typeList.innerHTML="";
+  for(const c of CATS){
+    const id="type_"+c.key;
+    const d=document.createElement("div"); d.className="chk";
+    // sélection MULTIPLE : toutes les cases cochées par défaut (« tous » = tout)
+    d.innerHTML=`<input type="checkbox" name="type" id="${id}" value="${c.key}" checked><label for="${id}">${c.label}<span class="tiny">${c.count}</span></label>`;
+    typeList.appendChild(d);
+  }
+  // « Tous » pilote les autres cases (sélection multiple)
+  const all=document.getElementById("type_tous");
+  const ones=[].slice.call(typeList.querySelectorAll('input[name="type"]')).filter(function(i){return i.value!=="tous";});
+  if(all){
+    all.addEventListener("change",function(){ ones.forEach(function(i){ i.checked=all.checked; }); });
+    ones.forEach(function(i){ i.addEventListener("change",function(){ all.checked=ones.every(function(x){return x.checked;}); }); });
+  }
+}
+function updateSubtitle(){
+  const n=scopeEntries().length;
+  document.getElementById("subtitle").textContent =
+    `${n} mots · ${CATS.length-1} classes grammaticales · quiz dans les deux sens`;
+}
+
+const countList=document.getElementById("countList");
+for(const c of COUNTS){
+  const id="count_"+c;
+  const d=document.createElement("div"); d.className="chk";
+  d.innerHTML=`<input type="radio" name="count" id="${id}" value="${c}" ${c===20?"checked":""}><label for="${id}">${c}</label>`;
+  countList.appendChild(d);
+}
+document.getElementById("allWeeks").onclick=function(){
+  weekList.querySelectorAll("input").forEach(function(i){ i.checked=true; });
+  SET.weeks=WEEKS.map(function(w){return w.semaine;}); saveSet(); updateSubtitle(); updateWeakBtn();
+};
+document.getElementById("noneWeeks").onclick=function(){
+  weekList.querySelectorAll("input").forEach(function(i){ i.checked=false; });
+  /* on garde la première semaine pour éviter une sélection vide */
+  const first=weekList.querySelector("input"); if(first){ first.checked=true; }
+  SET.weeks=WEEKS.length?[WEEKS[0].semaine]:[]; saveSet(); updateSubtitle(); updateWeakBtn();
+};
+
+/* réglages : son + thème */
+const soundBox=document.getElementById("sound");
+soundBox.checked=!!SET.sound;
+soundBox.onchange=function(){ SET.sound=soundBox.checked; saveSet(); if(SET.sound) beep(true); };
+[].forEach.call(document.querySelectorAll('input[name="theme"]'), function(i){
+  if(i.value===SET.theme) i.checked=true;
+  i.onchange=function(){ SET.theme=i.value; saveSet(); applyTheme(); };
+});
+function initConfig(){ applyTheme(); renderWeekList(); renderTypeList(); updateSubtitle(); updateWeakBtn(); }
+
+/* ---- progression adaptative (localStorage, 100% local) ---- */
+/* La clé d'un mot = traduction + mot anglais (indépendante de la semaine et du
+   sens de la question) : un mot raté dans un sens ressort dans l'autre. */
+const STORE_KEY = "engvoc.progress.v1";
+function loadStats(){ try{ return JSON.parse(localStorage.getItem(STORE_KEY)||"{}")||{}; }catch(e){ return {}; } }
+let STATS = loadStats();
+function saveStats(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(STATS)); }catch(e){} }
+function wordId(e){ return (e.en||"")+"|"+(e.fr||""); }
+/* Poids d'un mot : ×2 à chaque erreur (jusqu'à 32), ÷2 à chaque réussite
+   (jusqu'à 0.1 = 10× moins souvent). Un mot bien acquis se fait rare sans
+   disparaître. */
+const W_MIN = 0.1, W_MAX = 32;
+function weightOf(e){ const s=STATS[wordId(e)]; if(!s||typeof s.w!=="number") return 1; return Math.min(Math.max(s.w,W_MIN),W_MAX); }
+function recordAnswer(item, ok){ for(const m of item.members){ const id=wordId(m);
+  const s=STATS[id]||(STATS[id]={w:1,c:0,e:0});
+  if(ok){ s.w=Math.max(W_MIN,(s.w||1)/2); s.c=(s.c||0)+1; } else { s.w=Math.min(W_MAX,(s.w||1)*2); s.e=(s.e||0)+1; }
+  s.t=Date.now(); } saveStats(); }
+function trackedCount(){ return Object.keys(STATS).length; }
+function weakCount(){ let n=0; for(const id in STATS){ if((STATS[id].w||1)>=4) n++; } return n; }
+function masteredCount(){ let n=0; for(const id in STATS){ if((STATS[id].w||1)<=0.25) n++; } return n; }
+function updateWeakBtn(){ const b=document.getElementById("reviseWeak"); if(!b) return;
+  const n=weakEntries(scopeEntries()).length;
+  b.classList.toggle("hidden", n===0);
+  if(n) b.textContent=`🎯 Réviser mes ${n} mot(s) fragile(s)`;
+}
+function resetProgress(){ STATS={}; saveStats(); updateProgStatus(); updateWeakBtn(); }
+
+/* ---- construction des questions ---- */
+/* Un « item » = une question prête :
+   {dir:"en"|"fr", prompt, correct, type, note, members:[entrées...]}
+   Sens FR→EN : les entrées de même traduction sont FUSIONNÉES en une seule
+   question (toutes les réponses anglaises acceptables sont affichées), ce qui
+   évite les distracteurs également valides (« se lever », etc.). */
+function enItems(pool){
+  const seen=new Set(), out=[];
+  for(const e of pool){
+    const k=e.en+"|"+e.fr; if(seen.has(k)) continue; seen.add(k);
+    out.push({dir:"en", prompt:e.en, correct:e.fr, type:e.type, note:e.note||"", members:[e]});
+  }
+  return out;
+}
+function frItems(pool){
+  const groups=new Map();
+  for(const e of pool){
+    const k=normFr(e.fr); if(!k || !e.en) continue;
+    if(!groups.has(k)) groups.set(k, {fr:e.fr, ens:[], type:e.type, members:[], note:e.note||""});
+    const g=groups.get(k);
+    if(g.ens.indexOf(e.en)<0) g.ens.push(e.en);
+    g.members.push(e);
+  }
+  const out=[];
+  for(const g of groups.values()){
+    out.push({dir:"fr", prompt:g.fr, correct:g.ens.join(" / "), type:g.type, note:g.note, members:g.members});
+  }
+  return out;
+}
+/* Entrées fragiles (poids élevé) transformées en items selon le sens choisi */
+function weakEntries(pool, dir){
+  dir = dir || (document.querySelector('input[name="dir"]:checked')||{}).value || SET.dir;
+  const weakPool=(pool||scopeEntries()).filter(function(e){ return weightOf(e)>=4; });
+  let items=[];
+  if(dir==="fr") items=frItems(weakPool);
+  else if(dir==="en") items=enItems(weakPool);
+  else items=enItems(weakPool).concat(frItems(weakPool));
+  return shuffle(items);
+}
+/* poids d'un item = poids du membre le plus fragile */
+function itemWeight(it){ let w=1; for(const m of it.members) w=Math.max(w, weightOf(m)); return w; }
+function itemKey(it){ return it.dir+"|"+normEn(it.prompt)+"|"+normFr(it.correct); }
+function dedupeItems(items){
+  const seen=new Set(), out=[];
+  for(const it of items){ const k=itemKey(it); if(!seen.has(k)){ seen.add(k); out.push(it); } }
+  return out;
+}
+function itemsForDir(pool, dir){
+  if(dir==="fr") return frItems(pool);
+  if(dir==="en") return enItems(pool);
+  return shuffle(enItems(pool).concat(frItems(pool)));
+}
+function makeDeck(cfg){
+  let items=dedupeItems(itemsForDir(cfg.pool, cfg.dir));
+  if(cfg.adaptive && trackedCount()>0) return weightedSample(items, cfg.count, itemWeight);
+  return shuffle(items).slice(0, cfg.count);
+}
+/* tirage SANS doublon, pondéré par itemWeight → les mots ratés sortent davantage */
+function weightedSample(items, k, wt){
+  const pool=items.slice(), out=[];
+  while(out.length<k && pool.length){
+    let total=0; for(const it of pool) total+=wt(it);
+    let pick=pool.length-1;
+    if(total>0){ let r=Math.random()*total; for(let i=0;i<pool.length;i++){ r-=wt(pool[i]); if(r<=0){ pick=i; break; } } }
+    else { pick=Math.floor(Math.random()*pool.length); }
+    out.push(pool[pick]); pool.splice(pick,1);
+  }
+  return out;
+}
+/* 4 propositions : correctes partout, distracteurs du même type d'abord ;
+   jamais de distracteur « également valable » (même traduction normalisée). */
+function makeOptions(item, pool){
+  const correct=item.correct;
+  let dist;
+  if(item.dir==="en"){
+    const okKey=normFr(correct);
+    const near=pool.filter(function(e){ return e.type===item.type && normFr(e.fr)!==okKey; });
+    dist=distinct(near.map(function(e){ return e.fr; }), okKey);
+    if(dist.length<3){
+      dist=dist.concat(distinct(ENTREE.map(function(e){ return e.fr; }), okKey)
+                  .filter(function(t){ return dist.indexOf(t)<0; }));
+    }
+  }else{
+    const groups=frItems(pool);
+    const okKey=normFr(item.prompt);
+    let other=groups.filter(function(g){ return normFr(g.prompt)!==okKey; });
+    dist=other.filter(function(g){ return g.type===item.type; }).map(function(g){ return g.correct; });
+    if(dist.length<3){
+      dist=dist.concat(other.filter(function(g){ return g.type!==item.type; }).map(function(g){ return g.correct; }));
+    }
+  }
+  const opts=shuffle([correct].concat(shuffle(dist).slice(0,3)));
+  return {opts:opts, correct:correct};
+}
+function distinct(list, okKey){
+  const seen=new Set(), out=[];
+  for(const t of list){
+    const s=(t||"").trim(); if(!s) continue;
+    const k=normFr(s);
+    if(!k || k===okKey || seen.has(k)) continue;
+    seen.add(k); out.push(s);
+  }
+  return out;
+}
+
+/* ---- sélection courante ---- */
+function readConfig(){
+  const typeKeys=[...document.querySelectorAll('#typeList input[name="type"]:checked')].map(function(i){ return i.value; }).filter(function(v){ return v!=="tous"; });
+  const count=+(document.querySelector('input[name="count"]:checked')||{}).value||20;
+  const dir=(document.querySelector('input[name="dir"]:checked')||{}).value||"en";
+  const adaptive=document.getElementById("adaptive").checked;
+  const cats=typeKeys.map(catByKey);
+  const pool=scopeEntries().filter(function(e){ return cats.some(function(c){ return c.match(e); }); });
+  return {pool:pool, typeKeys:typeKeys, count:count, dir:dir, adaptive:adaptive};
+}
+
+/* ---- machine à états du quiz ---- */
+const screens={config:document.getElementById("screen-config"),quiz:document.getElementById("screen-quiz"),score:document.getElementById("screen-score")};
+function show(name){ for(const k in screens) screens[k].classList.toggle("hidden", k!==name); window.scrollTo(0,0); }
+/* minuteur unique, annulable et « flushable » (le tap peut sauter l'attente) */
+let curTimer=null, pendingFn=null, countTimer=null;
+function stopCount(){ if(countTimer){ clearInterval(countTimer); countTimer=null; } }
+function unschedule(){ if(curTimer){ clearTimeout(curTimer); curTimer=null; } stopCount(); pendingFn=null; }
+function schedule(fn,ms){ unschedule(); pendingFn=fn; curTimer=setTimeout(function(){ curTimer=null; pendingFn=null; fn(); }, ms); }
+function flush(){ const f=pendingFn; unschedule(); if(f) f(); }
+/* compte à rebours visuel (3 s), stoppé dès que l'attente est interrompue */
+function startCount(el,n){
+  stopCount(); if(!el) return;
+  el.textContent=n;
+  countTimer=setInterval(function(){ n--; if(n<=0){ stopCount(); } else { el.textContent=n; } }, 1000);
+}
+
+let deck=[], idx=0, score=0, locked=false, phase="idle"; // idle | think | answer | reveal
+let misses=[], streak=0, sessionBest=0, curPool=[];
+function setHint(t){ const el=document.getElementById("tapHint"); if(el) el.textContent=t||""; }
+
+/* ---- petit son généré à la volée (aucun fichier, fonctionne hors-ligne) ---- */
+let AC=null;
+function beep(ok){
+  if(!SET.sound) return;
+  try{
+    AC = AC || new (window.AudioContext||window.webkitAudioContext)();
+    if(AC.state==="suspended") AC.resume();
+    const t=AC.currentTime, o=AC.createOscillator(), g=AC.createGain();
+    o.connect(g); g.connect(AC.destination); o.type="sine";
+    if(ok){ o.frequency.setValueAtTime(620,t); o.frequency.exponentialRampToValueAtTime(950,t+0.12); }
+    else  { o.frequency.setValueAtTime(300,t);  o.frequency.exponentialRampToValueAtTime(150,t+0.20); }
+    g.gain.setValueAtTime(0.0001,t);
+    g.gain.exponentialRampToValueAtTime(0.16,t+0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+0.30);
+    o.start(t); o.stop(t+0.32);
+  }catch(e){}
+}
+function updateStreak(){ const el=document.getElementById("qStreak"); if(el) el.textContent = streak>=2 ? "🔥 "+streak : ""; }
+
+/* ---- démarrage d'une session (depuis la config ou depuis une liste de mots) ---- */
+function beginDeck(list, warn){
+  if(!list || list.length===0){
+    if(warn) warn.textContent="⚠️ Aucun mot : change de semaines, de type ou de sens.";
+    else { const w=document.getElementById("configWarn"); if(w) w.textContent="⚠️ Aucun mot pour cette sélection."; }
+    return false;
+  }
+  deck=list; idx=0; score=0; misses=[]; streak=0; sessionBest=0;
+  curPool=scopeEntries();
+  updateStreak();
+  const cw=document.getElementById("configWarn"); if(cw) cw.textContent="";
+  show("quiz"); askQuestion(); return true;
+}
+function startQuiz(){
+  const cfg=readConfig(), warn=document.getElementById("configWarn");
+  if(cfg.typeKeys.length===0){ warn.textContent="⚠️ Choisis au moins un type de mots."; return; }
+  warn.textContent="";
+  const deckItems=makeDeck(cfg);
+  if(!deckItems.length){ warn.textContent="⚠️ Aucun mot : change de semaines, de type ou de sens."; return; }
+  SET.dir=cfg.dir; saveSet();
+  beginDeck(deckItems, warn);
+}
+/* Réviser uniquement les mots ratés de la session qui vient de finir */
+document.getElementById("reviseBtn").onclick=function(ev){
+  ev.stopPropagation();
+  if(misses.length) beginDeck(dedupeItems(misses));
+};
+/* Réviser les mots fragiles mémorisés (poids élevé, toutes sessions confondues) */
+document.getElementById("reviseWeak").onclick=function(ev){
+  ev.stopPropagation();
+  const warn=document.getElementById("configWarn");
+  const w=dedupeItems(weakEntries(scopeEntries()));
+  if(!w.length){ warn.textContent="⚠️ Aucun mot fragile pour l'instant : entraîne-toi un peu !"; return; }
+  beginDeck(w, warn);
+};
+function askQuestion(){
+  unschedule(); locked=false; phase="think";
+  const it=deck[idx];
+  document.getElementById("qCount").textContent=`Question ${idx+1} / ${deck.length}`;
+  document.getElementById("qDir").textContent=DIR_ICON[it.dir]||"";
+  document.getElementById("progBar").style.width=(100*idx/deck.length)+"%";
+  document.getElementById("qPos").textContent=it.type||"";
+  document.getElementById("qWord").textContent=it.prompt;
+  document.getElementById("qNote").textContent=it.note||"";
+  document.getElementById("feedback").textContent=""; document.getElementById("feedback").className="feedback";
+  const optsBox=document.getElementById("opts"); optsBox.classList.add("hidden"); optsBox.classList.remove("locked"); optsBox.innerHTML="";
+  document.getElementById("think").classList.remove("hidden");
+  setHint("👆 Touche l'écran pour afficher les réponses");
+
+  const {opts,correct}=makeOptions(it, curPool);
+  const reveal=function(){
+    if(phase!=="think") return;
+    phase="answer";
+    stopCount();
+    document.getElementById("think").classList.add("hidden");
+    optsBox.classList.remove("hidden");
+    for(const txt of opts){
+      const b=document.createElement("button"); b.type="button"; b.className="opt"; b.textContent=txt;
+      b.onclick=function(ev){ ev.stopPropagation(); choose(b,txt,correct); };
+      optsBox.appendChild(b);
+    }
+    setHint("");
+  };
+  schedule(reveal, 3000); // révélation après 3 s — SAUTABLE par un tap
+  startCount(document.getElementById("countNum"), 3); /* APRÈS schedule : schedule() annule le compte à rebours précédent */
+}
+function choose(btn,txt,correct){
+  if(locked || phase!=="answer") return; locked=true; phase="reveal";
+  const ok=(txt===correct);
+  const item=deck[idx];
+  recordAnswer(item, ok); // alimente l'entraînement adaptatif
+  const optsBox=document.getElementById("opts");
+  const btns=[...optsBox.querySelectorAll(".opt")];
+  btns.forEach(function(b){ b.disabled=true; });
+  optsBox.classList.add("locked"); // le tap traverse les réponses => passe à la suite
+  const fb=document.getElementById("feedback");
+  if(ok){
+    btn.classList.add("ok"); fb.textContent="✅ Bien !"; fb.className="feedback good";
+    score++; streak++; if(streak>sessionBest) sessionBest=streak;
+    if(streak>META.bestStreak){ META.bestStreak=streak; saveMeta(); }
+  }else{
+    btn.classList.add("ko");
+    const good=btns.find(function(b){ return b.textContent===correct; }); if(good) good.classList.add("ok");
+    fb.textContent="❌ Réponse correcte : "+correct; fb.className="feedback bad";
+    streak=0;
+    const k=itemKey(item);
+    if(!misses.some(function(m){ return itemKey(m)===k; })) misses.push(item);
+  }
+  updateStreak();
+  beep(ok);
+  setHint("👆 Touche l'écran pour continuer");
+  schedule(next, 3000); // 3 s d'affichage — SAUTABLE par un tap
+}
+function next(){ idx++; if(idx>=deck.length) finish(); else askQuestion(); }
+function finish(){
+  unschedule(); phase="idle"; setHint("");
+  document.getElementById("progBar").style.width="100%";
+  document.getElementById("scoreBig").textContent=`${score} / ${deck.length}`;
+  const p=Math.round(100*score/deck.length);
+  const msg=document.getElementById("scoreMsg");
+  msg.textContent = p>=90 ? "🏆 Excellent ! Tu maîtrises." : p>=70 ? "👍 Bien joué ! Encore un effort." :
+                      p>=50 ? "🙂 Pas mal — continue à t'entraîner." : "💪 Continue, tu vas progresser !";
+  const st=document.getElementById("scoreStreak");
+  if(st) st.textContent = sessionBest>=2
+    ? `🔥 Meilleure série de la session : ${sessionBest}` + (META.bestStreak>sessionBest ? ` · record : ${META.bestStreak}` : "")
+    : "";
+  // les mots ratés de la session, à revoir en un clic
+  const ul=document.getElementById("missesList"),
+        mt=document.getElementById("missesTitle"),
+        rb=document.getElementById("reviseBtn");
+  ul.innerHTML="";
+  if(misses.length){
+    mt.classList.remove("hidden"); ul.classList.remove("hidden"); rb.classList.remove("hidden");
+    for(const m of misses.slice(0,20)){
+      const li=document.createElement("li");
+      const la=document.createElement("span"); la.className="la"; la.textContent=m.prompt;
+      const fr=document.createElement("span"); fr.className="fr"; fr.textContent=m.correct;
+      li.appendChild(la); li.appendChild(fr); ul.appendChild(li);
+    }
+    if(misses.length>20){
+      const li=document.createElement("li"), fr=document.createElement("span");
+      fr.className="fr"; fr.textContent=`… et ${misses.length-20} autre(s)`;
+      li.appendChild(fr); ul.appendChild(li);
+    }
+  }else{
+    mt.classList.add("hidden"); ul.classList.add("hidden"); rb.classList.add("hidden");
+  }
+  updateWeakBtn();
+  show("score");
+}
+
+document.getElementById("startBtn").onclick=function(ev){ ev.stopPropagation(); startQuiz(); };
+document.getElementById("againBtn").onclick=function(ev){ ev.stopPropagation(); unschedule(); phase="idle"; updateProgStatus(); updateWeakBtn(); show("config"); };
+
+/* Tap = sauter l'attente : « think » → afficher les réponses ; « reveal » → question suivante */
+document.addEventListener("click", function(){
+  if(screens.quiz.classList.contains("hidden")) return;
+  if(phase==="think" || phase==="reveal") flush();
+});
+function updateProgStatus(){ const el=document.getElementById("progStatus"); if(!el) return; const t=trackedCount();
+  el.textContent = t===0 ? "Aucun historique : les questions sont tirées au hasard. Les mots ratés seront privilégiés, les mots réussis écartés."
+    : `${t} mot(s) suivis · ${weakCount()} fragile(s) (proposés plus souvent) · ${masteredCount()} bien acquis (proposés moins souvent).`; }
+document.getElementById("resetProg").onclick=function(){ if(confirm("Effacer toute la progression ? Les mots ne seront plus privilégiés.")) resetProgress(); };
+updateProgStatus();
+initConfig();
+document.addEventListener("keydown",function(e){
+  if(screens.quiz.classList.contains("hidden")) return;
+  if(locked||!["1","2","3","4"].includes(e.key)) return;
+  const b=document.getElementById("opts").querySelectorAll(".opt")[+e.key-1];
+  if(b && !b.disabled) b.click();
+});
+</script>
+</body>
+</html>

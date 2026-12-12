@@ -1,0 +1,991 @@
+{
+ "meta": {
+  "source": "raw/Irregular Verbs.pdf",
+  "description": "Liste des 140 verbes irréguliers (infinitif, prétérit, participe passé, traduction). Aucune rature sur la fiche : les 140 lignes sont conservées.",
+  "nb_verb": 140,
+  "notes": "« be born » (n°84) s'emploie seul pour « naître » ; « may » (n°102) n'a pas de participe."
+ },
+ "verbes": [
+  {
+   "num": 1,
+   "infinitif": "to be",
+   "preterit": "was / were",
+   "participe": "been",
+   "traduction": "être"
+  },
+  {
+   "num": 2,
+   "infinitif": "to beat",
+   "preterit": "beat",
+   "participe": "beaten",
+   "traduction": "frapper, battre, vaincre"
+  },
+  {
+   "num": 3,
+   "infinitif": "to become",
+   "preterit": "became",
+   "participe": "become",
+   "traduction": "devenir"
+  },
+  {
+   "num": 4,
+   "infinitif": "to begin",
+   "preterit": "began",
+   "participe": "begun",
+   "traduction": "commencer"
+  },
+  {
+   "num": 5,
+   "infinitif": "to bite",
+   "preterit": "bit",
+   "participe": "bitten",
+   "traduction": "mordre"
+  },
+  {
+   "num": 6,
+   "infinitif": "to break",
+   "preterit": "broke",
+   "participe": "broken",
+   "traduction": "casser"
+  },
+  {
+   "num": 7,
+   "infinitif": "to bring",
+   "preterit": "brought",
+   "participe": "brought",
+   "traduction": "apporter"
+  },
+  {
+   "num": 8,
+   "infinitif": "to build",
+   "preterit": "built",
+   "participe": "built",
+   "traduction": "construire"
+  },
+  {
+   "num": 9,
+   "infinitif": "to burn",
+   "preterit": "burnt",
+   "participe": "burnt",
+   "traduction": "brûler"
+  },
+  {
+   "num": 10,
+   "infinitif": "to buy",
+   "preterit": "bought",
+   "participe": "bought",
+   "traduction": "acheter"
+  },
+  {
+   "num": 11,
+   "infinitif": "to be able to (can)",
+   "preterit": "was able to / could",
+   "participe": "been able to",
+   "traduction": "pouvoir, être capable de"
+  },
+  {
+   "num": 12,
+   "infinitif": "to catch",
+   "preterit": "caught",
+   "participe": "caught",
+   "traduction": "attraper, prendre un train"
+  },
+  {
+   "num": 13,
+   "infinitif": "to choose",
+   "preterit": "chose",
+   "participe": "chosen",
+   "traduction": "choisir"
+  },
+  {
+   "num": 14,
+   "infinitif": "to come",
+   "preterit": "came",
+   "participe": "come",
+   "traduction": "venir"
+  },
+  {
+   "num": 15,
+   "infinitif": "to cut",
+   "preterit": "cut",
+   "participe": "cut",
+   "traduction": "couper"
+  },
+  {
+   "num": 16,
+   "infinitif": "to do",
+   "preterit": "did",
+   "participe": "done",
+   "traduction": "faire"
+  },
+  {
+   "num": 17,
+   "infinitif": "to draw",
+   "preterit": "drew",
+   "participe": "drawn",
+   "traduction": "dessiner, tirer (rideau)"
+  },
+  {
+   "num": 18,
+   "infinitif": "to dream",
+   "preterit": "dreamt",
+   "participe": "dreamt",
+   "traduction": "rêver"
+  },
+  {
+   "num": 19,
+   "infinitif": "to drink",
+   "preterit": "drank",
+   "participe": "drunk",
+   "traduction": "boire"
+  },
+  {
+   "num": 20,
+   "infinitif": "to drive",
+   "preterit": "drove",
+   "participe": "driven",
+   "traduction": "conduire"
+  },
+  {
+   "num": 21,
+   "infinitif": "to eat",
+   "preterit": "ate",
+   "participe": "eaten",
+   "traduction": "manger"
+  },
+  {
+   "num": 22,
+   "infinitif": "to fall",
+   "preterit": "fell",
+   "participe": "fallen",
+   "traduction": "tomber"
+  },
+  {
+   "num": 23,
+   "infinitif": "to feel",
+   "preterit": "felt",
+   "participe": "felt",
+   "traduction": "(se) sentir, ressentir, toucher"
+  },
+  {
+   "num": 24,
+   "infinitif": "to find",
+   "preterit": "found",
+   "participe": "found",
+   "traduction": "trouver"
+  },
+  {
+   "num": 25,
+   "infinitif": "to fly",
+   "preterit": "flew",
+   "participe": "flown",
+   "traduction": "voler, piloter"
+  },
+  {
+   "num": 26,
+   "infinitif": "to forget",
+   "preterit": "forgot",
+   "participe": "forgotten",
+   "traduction": "oublier"
+  },
+  {
+   "num": 27,
+   "infinitif": "to get",
+   "preterit": "got",
+   "participe": "got",
+   "traduction": "recevoir, obtenir, devenir"
+  },
+  {
+   "num": 28,
+   "infinitif": "to give",
+   "preterit": "gave",
+   "participe": "given",
+   "traduction": "donner"
+  },
+  {
+   "num": 29,
+   "infinitif": "to go",
+   "preterit": "went",
+   "participe": "gone",
+   "traduction": "aller"
+  },
+  {
+   "num": 30,
+   "infinitif": "to grow",
+   "preterit": "grew",
+   "participe": "grown",
+   "traduction": "croître, cultiver, devenir"
+  },
+  {
+   "num": 31,
+   "infinitif": "to hang",
+   "preterit": "hung",
+   "participe": "hung",
+   "traduction": "pendre, suspendre"
+  },
+  {
+   "num": 32,
+   "infinitif": "to have",
+   "preterit": "had",
+   "participe": "had",
+   "traduction": "avoir, posséder"
+  },
+  {
+   "num": 33,
+   "infinitif": "to hear",
+   "preterit": "heard",
+   "participe": "heard",
+   "traduction": "entendre"
+  },
+  {
+   "num": 34,
+   "infinitif": "to hit",
+   "preterit": "hit",
+   "participe": "hit",
+   "traduction": "frapper"
+  },
+  {
+   "num": 35,
+   "infinitif": "to hold",
+   "preterit": "held",
+   "participe": "held",
+   "traduction": "tenir"
+  },
+  {
+   "num": 36,
+   "infinitif": "to hurt",
+   "preterit": "hurt",
+   "participe": "hurt",
+   "traduction": "blesser, faire mal (à)"
+  },
+  {
+   "num": 37,
+   "infinitif": "to keep",
+   "preterit": "kept",
+   "participe": "kept",
+   "traduction": "garder, conserver"
+  },
+  {
+   "num": 38,
+   "infinitif": "to know",
+   "preterit": "knew",
+   "participe": "known",
+   "traduction": "savoir"
+  },
+  {
+   "num": 39,
+   "infinitif": "to learn",
+   "preterit": "learnt / learned",
+   "participe": "learnt /learned",
+   "traduction": "apprendre qqch"
+  },
+  {
+   "num": 40,
+   "infinitif": "to leave",
+   "preterit": "left",
+   "participe": "left",
+   "traduction": "laisser, quitter, partir"
+  },
+  {
+   "num": 41,
+   "infinitif": "to let",
+   "preterit": "let",
+   "participe": "let",
+   "traduction": "laisser"
+  },
+  {
+   "num": 42,
+   "infinitif": "to lie",
+   "preterit": "lay",
+   "participe": "lain",
+   "traduction": "être couché, être situé, se situer"
+  },
+  {
+   "num": 43,
+   "infinitif": "to light",
+   "preterit": "lit",
+   "participe": "lit",
+   "traduction": "allumer, éclairer"
+  },
+  {
+   "num": 44,
+   "infinitif": "to lose",
+   "preterit": "lost",
+   "participe": "lost",
+   "traduction": "perdre"
+  },
+  {
+   "num": 45,
+   "infinitif": "to make",
+   "preterit": "made",
+   "participe": "made",
+   "traduction": "faire, fabriquer"
+  },
+  {
+   "num": 46,
+   "infinitif": "to mean",
+   "preterit": "meant",
+   "participe": "meant",
+   "traduction": "signifier, vouloir dire"
+  },
+  {
+   "num": 47,
+   "infinitif": "to meet",
+   "preterit": "met",
+   "participe": "met",
+   "traduction": "rencontrer"
+  },
+  {
+   "num": 48,
+   "infinitif": "(must) to have to",
+   "preterit": "had to",
+   "participe": "had to",
+   "traduction": "devoir"
+  },
+  {
+   "num": 49,
+   "infinitif": "to pay",
+   "preterit": "paid",
+   "participe": "paid",
+   "traduction": "payer"
+  },
+  {
+   "num": 50,
+   "infinitif": "to put",
+   "preterit": "put",
+   "participe": "put",
+   "traduction": "mettre"
+  },
+  {
+   "num": 51,
+   "infinitif": "to read",
+   "preterit": "read",
+   "participe": "read",
+   "traduction": "lire"
+  },
+  {
+   "num": 52,
+   "infinitif": "to ride",
+   "preterit": "rode",
+   "participe": "ridden",
+   "traduction": "aller (à cheval, à moto)"
+  },
+  {
+   "num": 53,
+   "infinitif": "to ring",
+   "preterit": "rang",
+   "participe": "rung",
+   "traduction": "sonner, téléphoner à"
+  },
+  {
+   "num": 54,
+   "infinitif": "to rise",
+   "preterit": "rose",
+   "participe": "risen",
+   "traduction": "s'élever, se lever"
+  },
+  {
+   "num": 55,
+   "infinitif": "to run",
+   "preterit": "ran",
+   "participe": "run",
+   "traduction": "courir"
+  },
+  {
+   "num": 56,
+   "infinitif": "to say",
+   "preterit": "said",
+   "participe": "said",
+   "traduction": "dire"
+  },
+  {
+   "num": 57,
+   "infinitif": "to see",
+   "preterit": "saw",
+   "participe": "seen",
+   "traduction": "voir"
+  },
+  {
+   "num": 58,
+   "infinitif": "to sell",
+   "preterit": "sold",
+   "participe": "sold",
+   "traduction": "vendre"
+  },
+  {
+   "num": 59,
+   "infinitif": "to send",
+   "preterit": "sent",
+   "participe": "sent",
+   "traduction": "envoyer"
+  },
+  {
+   "num": 60,
+   "infinitif": "to shoot",
+   "preterit": "shot",
+   "participe": "shot",
+   "traduction": "tirer (fusil), abattre"
+  },
+  {
+   "num": 61,
+   "infinitif": "to show",
+   "preterit": "showed",
+   "participe": "shown /showed",
+   "traduction": "montrer"
+  },
+  {
+   "num": 62,
+   "infinitif": "to sing",
+   "preterit": "sang",
+   "participe": "sung",
+   "traduction": "chanter"
+  },
+  {
+   "num": 63,
+   "infinitif": "to sink",
+   "preterit": "sank",
+   "participe": "sunk",
+   "traduction": "couler"
+  },
+  {
+   "num": 64,
+   "infinitif": "to sit",
+   "preterit": "sat",
+   "participe": "sat",
+   "traduction": "être assis"
+  },
+  {
+   "num": 65,
+   "infinitif": "to sleep",
+   "preterit": "slept",
+   "participe": "slept",
+   "traduction": "dormir"
+  },
+  {
+   "num": 66,
+   "infinitif": "to speak",
+   "preterit": "spoke",
+   "participe": "spoken",
+   "traduction": "parler"
+  },
+  {
+   "num": 67,
+   "infinitif": "to spell",
+   "preterit": "spelt / spelled",
+   "participe": "spelt / spelled",
+   "traduction": "épeler, orthographier"
+  },
+  {
+   "num": 68,
+   "infinitif": "to spend",
+   "preterit": "spent",
+   "participe": "spent",
+   "traduction": "dépenser"
+  },
+  {
+   "num": 69,
+   "infinitif": "to stand",
+   "preterit": "stood",
+   "participe": "stood",
+   "traduction": "être debout"
+  },
+  {
+   "num": 70,
+   "infinitif": "to steal",
+   "preterit": "stole",
+   "participe": "stolen",
+   "traduction": "voler"
+  },
+  {
+   "num": 71,
+   "infinitif": "to stick",
+   "preterit": "stuck",
+   "participe": "stuck",
+   "traduction": "coller, mettre, enfoncer"
+  },
+  {
+   "num": 72,
+   "infinitif": "to swim",
+   "preterit": "swam",
+   "participe": "swum",
+   "traduction": "nager"
+  },
+  {
+   "num": 73,
+   "infinitif": "to take",
+   "preterit": "took",
+   "participe": "taken",
+   "traduction": "prendre"
+  },
+  {
+   "num": 74,
+   "infinitif": "to teach",
+   "preterit": "taught",
+   "participe": "taught",
+   "traduction": "enseigner, apprendre (qqch à qqn)"
+  },
+  {
+   "num": 75,
+   "infinitif": "to tell",
+   "preterit": "told",
+   "participe": "told",
+   "traduction": "dire, raconter"
+  },
+  {
+   "num": 76,
+   "infinitif": "to think",
+   "preterit": "thought",
+   "participe": "thought",
+   "traduction": "penser"
+  },
+  {
+   "num": 77,
+   "infinitif": "to throw",
+   "preterit": "threw",
+   "participe": "thrown",
+   "traduction": "jeter"
+  },
+  {
+   "num": 78,
+   "infinitif": "to understand",
+   "preterit": "understood",
+   "participe": "understood",
+   "traduction": "comprendre"
+  },
+  {
+   "num": 79,
+   "infinitif": "to wake",
+   "preterit": "woke",
+   "participe": "woken",
+   "traduction": "(se) réveiller"
+  },
+  {
+   "num": 80,
+   "infinitif": "to wear",
+   "preterit": "wore",
+   "participe": "worn",
+   "traduction": "porter (vêtements)"
+  },
+  {
+   "num": 81,
+   "infinitif": "to win",
+   "preterit": "won",
+   "participe": "won",
+   "traduction": "gagner"
+  },
+  {
+   "num": 82,
+   "infinitif": "to write",
+   "preterit": "wrote",
+   "participe": "written",
+   "traduction": "écrire"
+  },
+  {
+   "num": 83,
+   "infinitif": "to bear",
+   "preterit": "bore",
+   "participe": "borne",
+   "traduction": "porter, supporter"
+  },
+  {
+   "num": 84,
+   "infinitif": "",
+   "preterit": "",
+   "participe": "be born",
+   "traduction": "naître",
+   "note": "s'emploie seulement aux temps composés (be born) ; participe de « to bear »"
+  },
+  {
+   "num": 85,
+   "infinitif": "to bend",
+   "preterit": "bent",
+   "participe": "bent",
+   "traduction": "plier, courber, se pencher"
+  },
+  {
+   "num": 86,
+   "infinitif": "to bleed",
+   "preterit": "bled",
+   "participe": "bled",
+   "traduction": "saigner"
+  },
+  {
+   "num": 87,
+   "infinitif": "to blow",
+   "preterit": "blew",
+   "participe": "blown",
+   "traduction": "souffler"
+  },
+  {
+   "num": 88,
+   "infinitif": "to burst",
+   "preterit": "burst",
+   "participe": "burst",
+   "traduction": "éclater, faire exploser"
+  },
+  {
+   "num": 89,
+   "infinitif": "to cost",
+   "preterit": "cost",
+   "participe": "cost",
+   "traduction": "coûter"
+  },
+  {
+   "num": 90,
+   "infinitif": "to deal",
+   "preterit": "dealt",
+   "participe": "dealt",
+   "traduction": "distribuer (cartes jeux), traiter"
+  },
+  {
+   "num": 91,
+   "infinitif": "to dig",
+   "preterit": "dug",
+   "participe": "dug",
+   "traduction": "creuser"
+  },
+  {
+   "num": 92,
+   "infinitif": "to feed",
+   "preterit": "fed",
+   "participe": "fed",
+   "traduction": "nourrir"
+  },
+  {
+   "num": 93,
+   "infinitif": "to fight",
+   "preterit": "fought",
+   "participe": "fought",
+   "traduction": "se battre"
+  },
+  {
+   "num": 94,
+   "infinitif": "to forbid",
+   "preterit": "forbade",
+   "participe": "forbidden",
+   "traduction": "interdire"
+  },
+  {
+   "num": 95,
+   "infinitif": "to forgive",
+   "preterit": "forgave",
+   "participe": "forgiven",
+   "traduction": "pardonner"
+  },
+  {
+   "num": 96,
+   "infinitif": "to freeze",
+   "preterit": "froze",
+   "participe": "frozen",
+   "traduction": "geler, congeler"
+  },
+  {
+   "num": 97,
+   "infinitif": "to hide",
+   "preterit": "hid",
+   "participe": "hidden",
+   "traduction": "(se) cacher"
+  },
+  {
+   "num": 98,
+   "infinitif": "to kneel",
+   "preterit": "knelt",
+   "participe": "knelt",
+   "traduction": "s’agenouiller"
+  },
+  {
+   "num": 99,
+   "infinitif": "to lead",
+   "preterit": "led",
+   "participe": "led",
+   "traduction": "mener, guider, diriger"
+  },
+  {
+   "num": 100,
+   "infinitif": "to lean",
+   "preterit": "leant / leaned",
+   "participe": "leant / leaned",
+   "traduction": "pencher, se pencher"
+  },
+  {
+   "num": 101,
+   "infinitif": "to lend",
+   "preterit": "lent",
+   "participe": "lent",
+   "traduction": "prêter"
+  },
+  {
+   "num": 102,
+   "infinitif": "may",
+   "preterit": "might",
+   "participe": "",
+   "traduction": "pouvoir (permission, éventualité)"
+  },
+  {
+   "num": 103,
+   "infinitif": "to overcome",
+   "preterit": "overcame",
+   "participe": "overcome",
+   "traduction": "surmonter"
+  },
+  {
+   "num": 104,
+   "infinitif": "to quit",
+   "preterit": "quitted / quit",
+   "participe": "quitted / quit",
+   "traduction": "abandonner, arrêter"
+  },
+  {
+   "num": 105,
+   "infinitif": "to set",
+   "preterit": "set",
+   "participe": "set",
+   "traduction": "mettre, poser, fixer, établir"
+  },
+  {
+   "num": 106,
+   "infinitif": "to shake",
+   "preterit": "shook",
+   "participe": "shaken",
+   "traduction": "secouer"
+  },
+  {
+   "num": 107,
+   "infinitif": "to shine",
+   "preterit": "shone",
+   "participe": "shone",
+   "traduction": "briller"
+  },
+  {
+   "num": 108,
+   "infinitif": "to shrink",
+   "preterit": "shrank",
+   "participe": "shrunk",
+   "traduction": "rétrécir"
+  },
+  {
+   "num": 109,
+   "infinitif": "to shut",
+   "preterit": "shut",
+   "participe": "shut",
+   "traduction": "fermer"
+  },
+  {
+   "num": 110,
+   "infinitif": "to slide",
+   "preterit": "slid",
+   "participe": "slid",
+   "traduction": "glisser"
+  },
+  {
+   "num": 111,
+   "infinitif": "to smell",
+   "preterit": "smelt",
+   "participe": "smelt",
+   "traduction": "sentir (odorat)"
+  },
+  {
+   "num": 112,
+   "infinitif": "to spoil",
+   "preterit": "spoilt /spoiled",
+   "participe": "spoilt / spoiled",
+   "traduction": "gâter, gâcher, abîmer"
+  },
+  {
+   "num": 113,
+   "infinitif": "to spread",
+   "preterit": "spread",
+   "participe": "spread",
+   "traduction": "répandre"
+  },
+  {
+   "num": 114,
+   "infinitif": "to sting",
+   "preterit": "stung",
+   "participe": "stung",
+   "traduction": "piquer (insecte)"
+  },
+  {
+   "num": 115,
+   "infinitif": "to stink",
+   "preterit": "stank / stunk",
+   "participe": "stunk",
+   "traduction": "puer"
+  },
+  {
+   "num": 116,
+   "infinitif": "to strike",
+   "preterit": "struck",
+   "participe": "struck",
+   "traduction": "frapper, battre, sonner l'heure"
+  },
+  {
+   "num": 117,
+   "infinitif": "to swear",
+   "preterit": "swore",
+   "participe": "sworn",
+   "traduction": "jurer"
+  },
+  {
+   "num": 118,
+   "infinitif": "to sweep",
+   "preterit": "swept",
+   "participe": "swept",
+   "traduction": "balayer"
+  },
+  {
+   "num": 119,
+   "infinitif": "to swing",
+   "preterit": "swung",
+   "participe": "swung",
+   "traduction": "se balancer"
+  },
+  {
+   "num": 120,
+   "infinitif": "to tear",
+   "preterit": "tore",
+   "participe": "torn",
+   "traduction": "déchirer"
+  },
+  {
+   "num": 121,
+   "infinitif": "to awake",
+   "preterit": "awoke",
+   "participe": "awoken",
+   "traduction": "éveiller, s’éveiller"
+  },
+  {
+   "num": 122,
+   "infinitif": "to bet",
+   "preterit": "bet",
+   "participe": "bet",
+   "traduction": "parier"
+  },
+  {
+   "num": 123,
+   "infinitif": "to breed",
+   "preterit": "bred",
+   "participe": "bred",
+   "traduction": "élever, se reproduire"
+  },
+  {
+   "num": 124,
+   "infinitif": "to creep",
+   "preterit": "crept",
+   "participe": "crept",
+   "traduction": "ramper, avancer à quatre pattes"
+  },
+  {
+   "num": 125,
+   "infinitif": "to flee",
+   "preterit": "fled",
+   "participe": "fled",
+   "traduction": "fuir, s’enfuir"
+  },
+  {
+   "num": 126,
+   "infinitif": "to lay",
+   "preterit": "laid",
+   "participe": "laid",
+   "traduction": "poser, pondre (oeuf)"
+  },
+  {
+   "num": 127,
+   "infinitif": "to mistake",
+   "preterit": "mistook",
+   "participe": "mistaken",
+   "traduction": "prendre (pour) par erreur"
+  },
+  {
+   "num": 128,
+   "infinitif": "to mow",
+   "preterit": "mowed",
+   "participe": "mown",
+   "traduction": "tondre, faucher"
+  },
+  {
+   "num": 129,
+   "infinitif": "to overtake",
+   "preterit": "overtook",
+   "participe": "overtaken",
+   "traduction": "dépasser"
+  },
+  {
+   "num": 130,
+   "infinitif": "to saw",
+   "preterit": "sawed",
+   "participe": "sawn / sawed",
+   "traduction": "scier"
+  },
+  {
+   "num": 131,
+   "infinitif": "to seek",
+   "preterit": "sought",
+   "participe": "sought",
+   "traduction": "chercher"
+  },
+  {
+   "num": 132,
+   "infinitif": "to sew",
+   "preterit": "sewed",
+   "participe": "sewed / sewn",
+   "traduction": "coudre"
+  },
+  {
+   "num": 133,
+   "infinitif": "to spit",
+   "preterit": "spat",
+   "participe": "spat",
+   "traduction": "cracher"
+  },
+  {
+   "num": 134,
+   "infinitif": "to split",
+   "preterit": "split",
+   "participe": "split",
+   "traduction": "fendre"
+  },
+  {
+   "num": 135,
+   "infinitif": "to spring",
+   "preterit": "sprang",
+   "participe": "sprung",
+   "traduction": "s’élancer"
+  },
+  {
+   "num": 136,
+   "infinitif": "to swell",
+   "preterit": "swelled",
+   "participe": "swollen",
+   "traduction": "enfler, gonfler"
+  },
+  {
+   "num": 137,
+   "infinitif": "to undertake",
+   "preterit": "undertook",
+   "participe": "undertaken",
+   "traduction": "entreprendre"
+  },
+  {
+   "num": 138,
+   "infinitif": "to upset",
+   "preterit": "upset",
+   "participe": "upset",
+   "traduction": "renverser, bouleverser"
+  },
+  {
+   "num": 139,
+   "infinitif": "to weep",
+   "preterit": "wept",
+   "participe": "wept",
+   "traduction": "pleurer"
+  },
+  {
+   "num": 140,
+   "infinitif": "to wind",
+   "preterit": "wound",
+   "participe": "wound",
+   "traduction": "enrouler"
+  }
+ ]
+}

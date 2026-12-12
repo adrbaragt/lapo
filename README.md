@@ -1,4 +1,4 @@
-# lapo — documents & applications pour le latin (9ᵉ/10ᵉ) et les maths
+# lapo — documents & applications pour le latin (9ᵉ/10ᵉ), l'anglais et les maths
 
 Fiches d'exercices PDF (générées par des scripts Python) et applications web
 autonomes (un seul fichier HTML, données embarquées, fonctionnent hors-ligne).
@@ -9,6 +9,8 @@ autonomes (un seul fichier HTML, données embarquées, fonctionnent hors-ligne).
 |---|---|
 | Vocabulaire latin (Forum 9ᵉ/10ᵉ, QCM latin → français) | <https://adrbaragt.github.io/lapo/> |
 | Conjugaisons des verbes (AMARE, LEGERE, DELERE, AUDIRE, CAPERE — formes latines à équivalents multiples) | <https://adrbaragt.github.io/lapo/verbes/> |
+| Vocabulaire anglais (Nathan, semaines 10-14, QCM au choix anglais → français, français → anglais ou mélangé) | <https://adrbaragt.github.io/lapo/english/voc/app/> |
+| Verbes irréguliers anglais (140 verbes, QCM français → anglais, les 3 formes dans les 4 propositions, compte à rebours avant les réponses) | <https://adrbaragt.github.io/lapo/english/voc/app/verbes/> |
 
 Les réglages et la progression de chaque app sont stockés dans le
 `localStorage` de l'élève (aucun serveur, aucune donnée envoyée).
@@ -16,12 +18,16 @@ Les réglages et la progression de chaque app sont stockés dans le
 ## Régénérer les applications
 
 ```bash
-python3 latin/voc/build_vocab_app.py                      # app vocabulaire
-python3 latin/repetitionsverbes/build_verbe_app.py        # app conjugaisons
+python3 latin/voc/build_vocab_app.py                      # app vocabulaire latin
+python3 latin/repetitionsverbes/build_verbe_app.py        # app conjugaisons latines
+python3 english/voc/build_vocab_app.py                    # app vocabulaire anglais (s. 10-14)
+python3 english/voc/build_verbs_app.py                    # app verbes irréguliers anglais
 ```
 
 `build_verbe_app.py` importe les données des scripts `gen_<verbe>.py`
 voisins (source unique de vérité avec les fiches PDF).
+Les apps anglais lisent les dictionnaires JSON de `english/voc/dictionary/`
+(transcrits des fiches Nathan `english/voc/raw/`, ratures incluses).
 
 ## Fiches PDF
 
@@ -30,4 +36,6 @@ voisins (source unique de vérité avec les fiches PDF).
 - `latin/repetitionsverbes/TOUS/` — fiches mélangeant les 5 verbes
 - `latin/repetitionsomnis/`, `latin/bachottage/` — fiches noms/adjectifs
 - `latin/voc/` — dictionnaires JSON extraits du manuel Forum
+- `english/voc/raw/` — fiches Nathan scannées (semaines 10-14) + liste verbes irréguliers
+- `english/voc/dictionary/` — dictionnaires JSON (typologie, anglais, traduction française)
 - `maths/` — tests de maths (scans, LaTeX, PDF nettoyés)
