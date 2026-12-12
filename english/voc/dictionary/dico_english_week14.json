@@ -11,9 +11,9 @@
       "concern (dans « worry, concern, anxiety »)",
       "callous (dans « heartless, callous »)",
       "mécontent (dans « upset → bouleversé, mécontent »)",
-      "for oneself / s'étonner (ajout barré dans « to feel sorry for sb. »)"
+      "for oneself / s'étonner (sous-ligne IMPRIMÉE barrée à l’encre, sous « to feel* sorry for sb. »)"
     ],
-    "notes": "« * » marque un verbe irrégulier ; sb. = somebody, sthg. = something."
+    "notes": "« * » marque un verbe irrégulier ; sb. = somebody, sthg. = something. Champ « ajout_partiel » : fragment manuscrit de l’élève intégré au texte imprimé (signalé, pas facturé comme entrée nouvelle)."
   },
   "entrees": [
     { "type": "nom", "en": "a feeling", "fr": "un sentiment" },
@@ -49,7 +49,7 @@
     { "type": "adjectif", "en": "lonely", "fr": "qui se sent seul" },
     { "type": "adjectif", "en": "sad", "fr": "triste" },
     { "type": "adjectif", "en": "moody", "fr": "morose" },
-    { "type": "adjectif", "en": "worried, anxious (about)", "fr": "inquiet (de)" },
+    { "type": "adjectif", "en": "worried, anxious (about)", "fr": "inquiet (de)", "ajout_partiel": "worried (ajout manuscrit au crayon dans la marge)" },
     { "type": "adjectif", "en": "angry", "fr": "en colère" },
     { "type": "adjectif", "en": "relieved", "fr": "soulagé" },
     { "type": "adjectif", "en": "cheerful", "fr": "gai ; réconfortant" },

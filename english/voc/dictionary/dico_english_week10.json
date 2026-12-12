@@ -15,7 +15,7 @@
       "to have a bent / a turn for / avoir des dispositions pour",
       "to fantasize / fantasmer"
     ],
-    "notes": "« * » marque un verbe irrégulier ; sb. = somebody, sthg. = something."
+    "notes": "« * » marque un verbe irrégulier ; sb. = somebody, sthg. = something. Champ « ajout_partiel » : fragment manuscrit de l’élève intégré au texte imprimé (signalé, pas facturé comme entrée nouvelle)."
   },
   "entrees": [
     { "type": "nom", "en": "a genius ; genius", "fr": "un génie ; le génie" },
@@ -35,7 +35,7 @@
 
     { "type": "adjectif", "en": "intelligent, clever", "fr": "intelligent" },
     { "type": "adjectif", "en": "bright, smart", "fr": "brillant" },
-    { "type": "adjectif", "en": "sharp, shrewd", "fr": "intelligent, rusé, perspicace, malin" },
+    { "type": "adjectif", "en": "sharp, shrewd", "fr": "intelligent, rusé, perspicace, malin", "ajout_partiel": "malin (ajout à l’encre bleue sur la fiche)" },
     { "type": "adjectif", "en": "good at", "fr": "bon en/pour" },
     { "type": "adjectif", "en": "dull", "fr": "lent, terne" },
     { "type": "adjectif", "en": "silly", "fr": "niais" },
@@ -69,7 +69,7 @@
     { "type": "verbe", "en": "to be* mistaken", "fr": "se tromper" },
     { "type": "verbe", "en": "to believe", "fr": "croire/penser que" },
     { "type": "verbe", "en": "to expect", "fr": "s'attendre à" },
-    { "type": "verbe", "en": "to wonder (if)", "fr": "se demander (si)" },
+    { "type": "verbe", "en": "to wonder (if)", "fr": "se demander (si)", "ajout_partiel": "(if) et (si) (ajouts à l’encre bleue sur la fiche)" },
     { "type": "verbe", "en": "to ask sb.'s opinion", "fr": "demander l'avis de qqn" },
     { "type": "verbe", "en": "to doubt sthg./sb.", "fr": "douter de qqch./qqn" },
     { "type": "verbe", "en": "to question", "fr": "mettre en doute" },

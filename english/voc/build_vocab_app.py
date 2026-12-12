@@ -502,26 +502,38 @@ function weightedSample(items, k, wt){
   return out;
 }
 /* 4 propositions : correctes partout, distracteurs du même type d'abord ;
-   jamais de distracteur « également valable » (même traduction normalisée). */
+   jamais de distracteur « également valable » : ni même traduction normalisée
+   (« se lever », etc.), ni autre traduction du MÊME mot vedette (dull, lively,
+   to put sb. off… existent dans deux semaines avec des sens différents). */
 function makeOptions(item, pool){
   const correct=item.correct;
   let dist;
   if(item.dir==="en"){
     const okKey=normFr(correct);
-    const near=pool.filter(function(e){ return e.type===item.type && normFr(e.fr)!==okKey; });
+    const enKey=normEn(item.prompt);
+    const near=pool.filter(function(e){ return e.type===item.type && normFr(e.fr)!==okKey && normEn(e.en)!==enKey; });
     dist=distinct(near.map(function(e){ return e.fr; }), okKey);
     if(dist.length<3){
-      dist=dist.concat(distinct(ENTREE.map(function(e){ return e.fr; }), okKey)
+      dist=dist.concat(distinct(ENTREE.filter(function(e){ return normEn(e.en)!==enKey; }).map(function(e){ return e.fr; }), okKey)
                   .filter(function(t){ return dist.indexOf(t)<0; }));
     }
   }else{
     const groups=frItems(pool);
     const okKey=normFr(item.prompt);
-    let other=groups.filter(function(g){ return normFr(g.prompt)!==okKey; });
+    const okEn=new Set(item.members.map(function(m){ return normEn(m.en); }));
+    let other=groups.filter(function(g){
+      if(normFr(g.prompt)===okKey) return false;
+      for(const m of g.members){ if(okEn.has(normEn(m.en))) return false; }
+      return true;
+    });
     dist=other.filter(function(g){ return g.type===item.type; }).map(function(g){ return g.correct; });
     if(dist.length<3){
       dist=dist.concat(other.filter(function(g){ return g.type!==item.type; }).map(function(g){ return g.correct; }));
     }
+    /* deux groupes différents peuvent avoir la MÊME réponse anglaise
+       (« dull » semaine 10 et 13) : jamais deux options identiques. */
+    const seenS=new Set([correct]);
+    dist=dist.filter(function(t){ if(seenS.has(t)) return false; seenS.add(t); return true; });
   }
   const opts=shuffle([correct].concat(shuffle(dist).slice(0,3)));
   return {opts:opts, correct:correct};

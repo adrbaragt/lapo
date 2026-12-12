@@ -9,9 +9,9 @@
     "types": ["nom", "adjectif", "verbe", "adverbe"],
     "exclus_barrés": [
       "excitement / l'enthousiasme",
-      "to go off sthg. / perdre le goût de qqch."
+      "to go* off sthg. / perdre le goût de qqch."
     ],
-    "notes": "« * » marque un verbe irrégulier ; sb. = somebody, sthg. = something. « half-heartedly » figure dans la section Adjectifs de la fiche ; classé ici comme adverbe."
+    "notes": "« * » marque un verbe irrégulier ; sb. = somebody, sthg. = something. « half-heartedly » figure dans la section Adjectifs de la fiche ; classé ici comme adverbe. « dislikes » : le livre imprime la coquille « ce que l’on aime pas » (sans ne) ; le JSON garde la forme correcte « ce que l’on n’aime pas ». « to get*/be* bored » : le « of sthg. » imprimé en continuation se rattache à « to have* had enough »."
   },
   "entrees": [
     { "type": "nom", "en": "likes", "fr": "ce que l'on aime" },
@@ -73,10 +73,10 @@
     { "type": "verbe", "en": "to be* sick of", "fr": "en avoir assez de" },
     { "type": "verbe", "en": "to hate", "fr": "haïr" },
     { "type": "verbe", "en": "to detest", "fr": "détester" },
-    { "type": "verbe", "en": "I can't stand/bear + v-ing", "fr": "je ne peux pas supporter de" },
+    { "type": "verbe", "en": "I can't* stand/bear + v-ing", "fr": "je ne peux pas supporter de" },
     { "type": "verbe", "en": "to put* sb. off", "fr": "déconcerter, troubler" },
     { "type": "verbe", "en": "not to care for sb./sthg.", "fr": "ne pas s'intéresser à qqn/qqch" },
-    { "type": "verbe", "en": "to get*/be* bored of sthg.", "fr": "(commencer à) s'ennuyer de qqch" },
+    { "type": "verbe", "en": "to get*/be* bored", "fr": "(commencer à) s'ennuyer de qqch" },
     { "type": "verbe", "en": "to have* had enough of sthg.", "fr": "en avoir assez de qqch" },
     { "type": "verbe", "en": "to be* fed up with sthg.", "fr": "en avoir assez de qqch" },
     { "type": "verbe", "en": "to be* tired of (doing) sthg.", "fr": "en avoir ras le bol de (faire) qqch" }
