@@ -143,8 +143,8 @@ try{ var _t=(JSON.parse(localStorage.getItem("vocab9e.settings.v1")||"{}")||{}).
         border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:var(--field)}
   .mrow .la{font-weight:800}
   .mrow .fr{color:var(--muted);font-weight:600;text-align:right}
-  .mgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px}
-  .mbtn{padding:18px 6px;font-size:16px;font-weight:800;border-radius:14px;border:2px solid transparent;cursor:pointer;color:#fff}
+  .mgrid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}
+  .mbtn{width:100%;padding:18px 6px;font-size:17px;font-weight:800;border-radius:14px;border:2px solid transparent;cursor:pointer;color:#fff}
   .mbtn.ok{background:var(--ok);border-color:var(--ok)}
   .mbtn.warn{background:#f59e0b;border-color:#d97706;color:#3b2500}
   .mbtn.ko{background:var(--ko);border-color:var(--ko)}
@@ -238,9 +238,9 @@ try{ var _t=(JSON.parse(localStorage.getItem("vocab9e.settings.v1")||"{}")||{}).
       <div class="memoCount hidden" id="memoCount"><span class="num" id="countNum">5</span><div class="mbar"><i id="countBar"></i></div></div>
       <div class="memoReveal hidden" id="memoReveal"></div>
       <div class="mgrid hidden" id="memoBtns">
-        <button class="mbtn ok" id="mbtnOk" type="button">👍 Acquis</button>
-        <button class="mbtn warn" id="mbtnWarn" type="button">👀 Revoir</button>
-        <button class="mbtn ko" id="mbtnKo" type="button">🙅 Non acquis</button>
+        <button class="mbtn ok" id="mbtnOk" type="button">Acquis</button>
+        <button class="mbtn warn" id="mbtnWarn" type="button">Revoir</button>
+        <button class="mbtn ko" id="mbtnKo" type="button">Non acquis</button>
       </div>
       <div class="opts hidden" id="opts"></div>
       <div class="feedback" id="feedback"></div>
@@ -586,7 +586,7 @@ function flush(){ const f=pendingFn; unschedule(); if(f) f(); }
 
 let deck=[], idx=0, score=0, locked=false, phase="idle"; // idle | think | count | answer | reveal
 let misses=[], streak=0, sessionBest=0;
-let memoMisses=[], nWarn=0, nKo=0, memoTimer=null;
+let memoMisses=[], nWarn=0, nKo=0, memoTimer=null, countStartedAt=0;
 function setHint(t){ const el=document.getElementById("tapHint"); if(el) el.textContent=t||""; }
 
 /* ---- petit son généré à la volée (aucun fichier, fonctionne hors-ligne) ---- */
@@ -693,6 +693,7 @@ function askCard(){
   document.getElementById("memoBtns").classList.add("hidden");
   document.getElementById("memoCount").classList.remove("hidden");
   setHint("👆 Touche pour révéler la réponse");
+  countStartedAt=Date.now();   // protège le début du décompte des taps « continuer »
   startCount(5);
 }
 function startCount(sec){
@@ -710,11 +711,13 @@ function revealCard(){
   if(phase!=="count") return;
   stopCount(); phase="answer";
   document.getElementById("memoCount").classList.add("hidden");
-  const box=document.getElementById("memoReveal"); box.innerHTML="";
   const c=deck[idx];
+  /* le mot avec sa flexion complète, en grand ; les traductions en dessous */
+  document.getElementById("qLatin").textContent=c.items.map(function(it){ return it.la; }).join("   ·   ");
+  const box=document.getElementById("memoReveal"); box.innerHTML="";
   for(const it of c.items){
     const row=document.createElement("div"); row.className="mrow";
-    const la=document.createElement("span"); la.className="la"; la.textContent=it.la+(it.ty?"  ·  "+it.ty:"");
+    const la=document.createElement("span"); la.className="la"; la.textContent=it.ty||"";
     const fr=document.createElement("span"); fr.className="fr"; fr.textContent=it.fr;
     row.appendChild(la); row.appendChild(fr); box.appendChild(row);
   }
@@ -826,12 +829,14 @@ function finish(){
 document.getElementById("startBtn").onclick=function(ev){ ev.stopPropagation(); startQuiz(); };
 document.getElementById("againBtn").onclick=function(ev){ ev.stopPropagation(); unschedule(); phase="idle"; updateProgStatus(); updateWeakBtn(); show("config"); };
 
-/* Tap = sauter l'attente : « think » → afficher les réponses ; « count » → révéler ;
+/* Tap = sauter l'attente : « think » → afficher les réponses ; « count » → révéler
+   (jamais pendant les 700 ms qui suivent le départ du décompte : le tap qui fait
+   passer à la carte suivante ne doit pas avaler le compte à rebours) ;
    « reveal » → question suivante */
 document.addEventListener("click", function(){
   if(screens.quiz.classList.contains("hidden")) return;
   if(phase==="think" || phase==="reveal") flush();
-  else if(phase==="count"){ stopCount(); revealCard(); }
+  else if(phase==="count"){ if(Date.now()-countStartedAt<700) return; stopCount(); revealCard(); }
 });
 function updateProgStatus(){ const el=document.getElementById("progStatus"); if(!el) return; const t=trackedCount();
   const md = isMemo() ? "Mode Mémoire — " : "Mode QCM — ";
