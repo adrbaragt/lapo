@@ -14,10 +14,17 @@ Principe (miroir de latin/voc/build_vocab_app.py pour le vocabulaire) :
     (bornes 0.1 -> 32 ; fragile >= 4, bien acquis <= 0.25) ;
   - réglages et progression persistés dans localStorage (aucun serveur).
 
-Écran d'accueil : verbe (5 + « tous », défaut tous) · temps
+Écran d'accueil : mode d'apprentissage (QCM = reconnaissance ; Mémoire = rappel
+actif, défaut) · verbe (5 + « tous », défaut tous) · temps
 (Réguliers = indicatif/subjonctif/impératif/infinitif, ou Tous, défaut
 Réguliers) · voix (actif/passif/tous, défaut tous) · nb questions
 (10/20/30, défaut 20) · entraînement adaptatif · réglages (son, thème).
+
+Mode Mémoire (progression adaptative séparée du QCM) : l'app affiche le verbe
+au minimum (« Amo »), décompte visible de 5 s sautable par un tap, puis la
+fiche complète — « amo, as, amare, amavi, amatum — aimer » — et l'élève se
+note : « acquis » (fréquence ÷4), « revoir » (inchangée) ou « non acquis » (×2).
+Les formes principales viennent des CONJUGATIONS des scripts gen_<verbe>.py.
 
 Les formes, analyses et traductions viennent des scripts gen_<verbe>.py des
 répertoires voisins (source unique de vérité : rien n'est dupliqué ici).
@@ -85,6 +92,29 @@ def build_entries():
 MODS = {v: _load(v) for v in VERBS}
 
 
+def build_memo(entrees):
+    """Cartes du mode Mémoire : lemme → 5 formes principales + sens français.
+    Tout est dérivé des scripts gen_<verbe>.py : les formes viennent des mêmes
+    CONJUGATIONS que les fiches PDF, le sens de la traduction de l'infinitif."""
+    cartes = []
+    for v in VERBS:
+        c = MODS[v].CONJUGATIONS
+        try:
+            pp = [c["Ind. Present"][1][0], c["Ind. Present"][2][0],
+                  c["Inf. Present"][0][0], c["Ind. Parfait"][1][0],
+                  c["Supin. Accusatif"][0][0]]
+        except KeyError as err:
+            print(f"  !! {v} : forme principale manquante ({err})", file=sys.stderr)
+            continue
+        inf = pp[2]
+        trad = next((a["t"] for e in entrees if e["f"] == inf for a in e["a"]
+                     if a["v"] == v and a["x"] == "act"
+                     and a["l"].startswith("Inf. Present")), None)
+        cartes.append({"v": v, "w": pp[0][:1].upper() + pp[0][1:], "inf": inf,
+                       "pp": ", ".join(pp), "trad": trad})
+    return cartes
+
+
 def build():
     entrees = build_entries()
 
@@ -99,7 +129,13 @@ def build():
                       file=sys.stderr); souci += 1
     multi = sum(1 for e in entrees if len({a['t'] for a in e['a']}) > 1)
 
-    data = {"verbes": VERBS, "entrees": entrees,
+    cartes = build_memo(entrees)
+    for c in cartes:
+        if not c["trad"]:
+            print(f"  !! sens français manquant pour {c['v']} (infinitif {c['inf']})",
+                  file=sys.stderr); souci += 1
+
+    data = {"verbes": VERBS, "cartes": cartes, "entrees": entrees,
             "meta": {"source": "gen_<verbe>.py (AMARE, LEGERE, DELERE, AUDIRE, CAPERE)",
                      "nb_formes": len(entrees), "nb_multi": multi}}
     html = TEMPLATE.replace("__DATA__",
@@ -117,8 +153,9 @@ def build():
     os.makedirs(raccourci, exist_ok=True)
     with open(os.path.join(raccourci, "index.html"), "w", encoding="utf-8") as f:
         f.write(html)
-    print(f"✔ {OUT} généré ({len(html):,} octets) + app/index.html — "
-          f"{len(entrees)} formes, {multi} formes à équivalents multiples"
+    print(f"✔ {OUT} généré ({len(html):,} octets) + app/index.html + verbes/index.html — "
+          f"{len(entrees)} formes, {multi} formes à équivalents multiples, "
+          f"{len(cartes)} cartes Mémoire"
           + (f" — {souci} SOUCI(S)" if souci else ""))
 
 
@@ -246,6 +283,23 @@ try{ var _t=(JSON.parse(localStorage.getItem("verbes.settings.v1")||"{}")||{}).t
   .ans{margin-top:6px;font-size:15px;font-weight:700;line-height:1.5;color:var(--ink)}
   .ans .anl{color:var(--muted);font-weight:600;font-size:12px}
   .hint{color:var(--muted);font-size:13px;font-weight:700;text-align:center;min-height:16px;margin-top:10px}
+  /* mode Mémoire : compte à rebours, révélation, auto-évaluation */
+  .memoCount{text-align:center;margin:14px 0 2px}
+  .memoCount .num{font-size:56px;font-weight:900;color:var(--accent);line-height:1;font-variant-numeric:tabular-nums}
+  .mbar{height:8px;background:var(--line);border-radius:999px;overflow:hidden;margin:12px auto 0;max-width:280px}
+  .mbar>i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));width:100%;transition:width 1s linear}
+  .memoReveal{text-align:left;margin-top:12px}
+  .mrow{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 12px;
+        border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:var(--field)}
+  .mrow .la{font-weight:800}
+  .mrow .fr{color:var(--muted);font-weight:600;text-align:right}
+  .mgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px}
+  .mbtn{padding:18px 6px;font-size:16px;font-weight:800;border-radius:14px;border:2px solid transparent;cursor:pointer;color:#fff}
+  .mbtn.ok{background:var(--ok);border-color:var(--ok)}
+  .mbtn.warn{background:#f59e0b;border-color:#d97706;color:#3b2500}
+  .mbtn.ko{background:var(--ko);border-color:var(--ko)}
+  .mbtn:active{transform:translateY(1px)}
+  @media (prefers-reduced-motion: reduce){ .mbar>i{transition:none} }
   /* score */
   .score{text-align:center}
   .score .big{font-size:64px;font-weight:900;margin:6px 0}
@@ -266,16 +320,22 @@ try{ var _t=(JSON.parse(localStorage.getItem("verbes.settings.v1")||"{}")||{}).t
   <section id="screen-config">
     <div class="card">
       <fieldset>
+        <legend>🧠 Mode d'apprentissage</legend>
+        <div class="grid" id="modeList"></div>
+        <div class="tiny" id="modeHint" style="margin-left:0;margin-top:8px"></div>
+      </fieldset>
+
+      <fieldset>
         <legend>📖 Verbe</legend>
         <div class="grid" id="verbList"></div>
       </fieldset>
 
-      <fieldset>
+      <fieldset id="fsTemps">
         <legend>⏳ Temps</legend>
         <div class="grid" id="tempsList"></div>
       </fieldset>
 
-      <fieldset>
+      <fieldset id="fsVoix">
         <legend>🗣️ Voix</legend>
         <div class="grid" id="voixList"></div>
       </fieldset>
@@ -294,7 +354,7 @@ try{ var _t=(JSON.parse(localStorage.getItem("verbes.settings.v1")||"{}")||{}).t
           </div>
           <button class="link-btn" id="resetProg" type="button">Réinitialiser la progression</button>
         </div>
-        <div class="tiny" style="margin-left:0;margin-top:8px">Chaque erreur double la fréquence d'une forme, chaque réussite la divise par deux — jusqu'à 10× moins souvent pour une forme bien acquise.</div>
+        <div class="tiny" id="adaptHint" style="margin-left:0;margin-top:8px">Chaque erreur double la fréquence d'une forme, chaque réussite la divise par deux — jusqu'à 10× moins souvent pour une forme bien acquise.</div>
         <div class="tiny" id="progStatus" style="margin-top:8px"></div>
         <button class="btn2 hidden" id="reviseWeak" type="button">🎯 Réviser mes formes fragiles</button>
       </fieldset>
@@ -321,6 +381,13 @@ try{ var _t=(JSON.parse(localStorage.getItem("verbes.settings.v1")||"{}")||{}).t
       <div class="progress"><i id="progBar"></i></div>
       <div class="latin"><span class="pos" id="qPos"></span><span id="qLatin">…</span></div>
       <div class="think" id="think"><span>Réfléchis…</span><span class="dots"><i></i><i></i><i></i></span></div>
+      <div class="memoCount hidden" id="memoCount"><span class="num" id="countNum">5</span><div class="mbar"><i id="countBar"></i></div></div>
+      <div class="memoReveal hidden" id="memoReveal"></div>
+      <div class="mgrid hidden" id="memoBtns">
+        <button class="mbtn ok" id="mbtnOk" type="button">👍 Acquis</button>
+        <button class="mbtn warn" id="mbtnWarn" type="button">👀 Revoir</button>
+        <button class="mbtn ko" id="mbtnKo" type="button">🙅 Non acquis</button>
+      </div>
       <div class="opts hidden" id="opts"></div>
       <button class="btn-start hidden" id="validBtn" type="button">Valider</button>
       <div class="feedback" id="feedback"></div>
@@ -353,8 +420,9 @@ const VERBES = DATA.verbes || [];
 /* ---- réglages & records persistés (localStorage, 100 % local) ---- */
 const SET_KEY = "verbes.settings.v1", META_KEY = "verbes.meta.v1";
 function readJSON(k){ try{ return JSON.parse(localStorage.getItem(k)||"{}")||{}; }catch(e){ return {}; } }
-let SET  = Object.assign({sound:true, theme:"auto", verbe:"tous", temps:"reg", voix:"tous"}, readJSON(SET_KEY));
+let SET  = Object.assign({sound:true, theme:"auto", verbe:"tous", temps:"reg", voix:"tous", mode:"memoire"}, readJSON(SET_KEY));
 let META = Object.assign({bestStreak:0}, readJSON(META_KEY));
+const CARTES = DATA.cartes || [];   /* mode Mémoire : lemme → formes principales + sens */
 function saveSet(){ try{ localStorage.setItem(SET_KEY, JSON.stringify(SET)); }catch(e){} }
 function saveMeta(){ try{ localStorage.setItem(META_KEY, JSON.stringify(META)); }catch(e){} }
 function applyTheme(){
@@ -385,9 +453,13 @@ function verbsOf(e){ const s=new Set(); for(const a of e.a) s.add(a.v); return [
 /* ---- progression adaptative (localStorage, 100% local) ---- */
 /* La clé d'une forme est sa forme canonique (variante « x / y » incluse). */
 const STORE_KEY = "verbes.progress.v1";
-function loadStats(){ try{ return JSON.parse(localStorage.getItem(STORE_KEY)||"{}")||{}; }catch(e){ return {}; } }
+/* Progression SÉPARÉE par mode : reconnaître une forme (QCM) et restituer les
+   formes principales de mémoire (Mémoire) sont deux compétences distinctes. */
+const MEMO_STORE_KEY = "verbes.progress.memo.v1";
+function storeKey(){ return SET.mode==="memoire" ? MEMO_STORE_KEY : STORE_KEY; }
+function loadStats(){ try{ return JSON.parse(localStorage.getItem(storeKey())||"{}")||{}; }catch(e){ return {}; } }
 let STATS = loadStats();
-function saveStats(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(STATS)); }catch(e){} }
+function saveStats(){ try{ localStorage.setItem(storeKey(), JSON.stringify(STATS)); }catch(e){} }
 function wordId(e){ return e.f; }
 /* Poids d'une forme : ×2 à chaque erreur (jusqu'à 32, soit bien plus souvent),
    ÷2 à chaque réussite (jusqu'à 0.1, soit jusqu'à 10× MOINS souvent qu'une
@@ -402,11 +474,20 @@ function weakCount(){ let n=0; for(const id in STATS){ if((STATS[id].w||1)>=4) n
 function masteredCount(){ let n=0; for(const id in STATS){ if((STATS[id].w||1)<=0.25) n++; } return n; }
 function weakEntries(){ return matchEntries().filter(function(e){ return weightOf(e)>=4; }); }
 function updateWeakBtn(){ const b=document.getElementById("reviseWeak"); if(!b) return;
+  if(isMemo()){
+    const n=weakCards().length;
+    b.classList.toggle("hidden", n===0);
+    if(n) b.textContent=`🎯 Réviser mes ${n} verbe(s) fragile(s)`;
+    return;
+  }
   const n=weakEntries().length;
   b.classList.toggle("hidden", n===0);
   if(n) b.textContent=`🎯 Réviser mes ${n} forme(s) fragile(s)`;
 }
-function resetProgress(){ STATS={}; saveStats(); updateProgStatus(); updateWeakBtn(); }
+function resetProgress(){ STATS={}; saveStats();
+  /* les deux modes ayant une progression séparée, on efface aussi celle de l'autre */
+  try{ localStorage.removeItem(SET.mode==="memoire"?STORE_KEY:MEMO_STORE_KEY); }catch(e){}
+  updateProgStatus(); updateWeakBtn(); }
 
 /* tirage SANS doublon, pondéré par weightOf → les formes ratées sortent davantage */
 function weightedSample(items, k, wt){
@@ -417,6 +498,32 @@ function weightedSample(items, k, wt){
     if(total>0){ let r=Math.random()*total; for(let i=0;i<pool.length;i++){ r-=wt(pool[i]); if(r<=0){ pick=i; break; } } }
     else { pick=Math.floor(Math.random()*pool.length); }
     out.push(pool[pick]); pool.splice(pick,1);
+  }
+  return out;
+}
+
+/* ---- mode Mémoire : une carte = un verbe (lemme minimal → fiche complète) ----
+   Les cartes viennent de build_memo() (formes principales des CONJUGATIONS). */
+function cardW(c){ const s=STATS["card|"+c.v]; if(!s||typeof s.w!=="number") return 1;
+  return Math.min(Math.max(s.w,W_MIN),W_MAX); }
+function cardPool(){ return SET.verbe==="tous" ? CARTES.slice() : CARTES.filter(function(c){ return c.v===SET.verbe; }); }
+function recordMemo(c,v){ const id="card|"+c.v; const s=STATS[id]||(STATS[id]={w:1,c:0,e:0});
+  if(v==="ok"){ s.w=Math.max(W_MIN,(s.w||1)/4); s.c=(s.c||0)+1; }
+  else if(v==="ko"){ s.w=Math.min(W_MAX,(s.w||1)*2); s.e=(s.e||0)+1; }
+  s.t=Date.now(); saveStats(); }
+function weakCards(){ return cardPool().filter(function(c){ return cardW(c)>=4; }); }
+/* Les 5 verbes sont peu nombreux → le deck peut répéter une carte pour
+   atteindre le nombre choisi, jamais deux fois de suite. */
+function makeCardDeck(cfg){
+  const pool=cardPool();
+  if(!pool.length) return [];
+  const adaptive = cfg.adaptive && trackedCount()>0;
+  const out=[];
+  while(out.length<cfg.count){
+    const batch = adaptive ? weightedSample(pool, pool.length, cardW) : shuffle(pool.slice());
+    if(!batch.length) break;
+    if(out.length && batch.length>1 && batch[0].v===out[out.length-1].v) batch.push(batch.shift());
+    for(const c of batch){ if(out.length<cfg.count) out.push(c); }
   }
   return out;
 }
@@ -445,6 +552,29 @@ radios(tempsList,"temps", T_OPTS, SET.temps,
        function(v){ SET.temps=v; saveSet(); updateSubtitle(); updateWeakBtn(); });
 radios(voixList,"voix", X_OPTS, SET.voix,
        function(v){ SET.voix=v; saveSet(); updateSubtitle(); updateWeakBtn(); });
+/* sélecteur de mode : QCM (reconnaissance) ou Mémoire (rappel actif).
+   Défaut : Mémoire — l'élève reformule les formes principales, puis s'auto-évalue. */
+const modeList=document.getElementById("modeList");
+if(SET.mode!=="qcm" && SET.mode!=="memoire") SET.mode="memoire";
+radios(modeList,"mode", [["qcm","❓ QCM"],["memoire","🧠 Mémoire"]], SET.mode,
+       function(v){ SET.mode=v; saveSet();
+         STATS=loadStats();                 // chaque mode a sa propre progression
+         updateProgStatus(); updateWeakBtn(); updateModeHints(); });
+function isMemo(){ return SET.mode==="memoire"; }
+function updateModeHints(){
+  const mh=document.getElementById("modeHint");
+  if(mh) mh.textContent = isMemo()
+    ? "L'app affiche le verbe au minimum (ex. « Amo »). Tu reformules les 5 formes principales et le sens dans ta tête, le décompte de 5 s passe, la fiche complète s'affiche — tu te notes."
+    : "L'app affiche une forme latine complète, tu reconnais tous ses équivalents français.";
+  const ah=document.getElementById("adaptHint");
+  if(ah) ah.textContent = isMemo()
+    ? "« Acquis » divise la fréquence d'un verbe par 4, « Non acquis » la double — « Revoir » ne change rien."
+    : "Chaque erreur double la fréquence d'une forme, chaque réussite la divise par deux — jusqu'à 10× moins souvent pour une forme bien acquise.";
+  /* les filtres « temps » et « voix » ne concernent que le QCM */
+  const ft=document.getElementById("fsTemps"), fv=document.getElementById("fsVoix");
+  if(ft) ft.classList.toggle("hidden", isMemo());
+  if(fv) fv.classList.toggle("hidden", isMemo());
+}
 for(const c of COUNTS){
   const id="count_"+c;
   const d=document.createElement("div"); d.className="chk";
@@ -468,7 +598,7 @@ soundBox.onchange=function(){ SET.sound=soundBox.checked; saveSet(); if(SET.soun
   if(i.value===SET.theme) i.checked=true;
   i.onchange=function(){ SET.theme=i.value; saveSet(); applyTheme(); };
 });
-function initConfig(){ applyTheme(); updateSubtitle(); updateWeakBtn(); }
+function initConfig(){ applyTheme(); updateSubtitle(); updateWeakBtn(); updateModeHints(); }
 
 /* ---- sélection courante ---- */
 function readConfig(){
@@ -524,8 +654,9 @@ function unschedule(){ if(curTimer){ clearTimeout(curTimer); curTimer=null; } pe
 function schedule(fn,ms){ unschedule(); pendingFn=fn; curTimer=setTimeout(function(){ curTimer=null; pendingFn=null; fn(); }, ms); }
 function flush(){ const f=pendingFn; unschedule(); if(f) f(); }
 
-let deck=[], idx=0, score=0, locked=false, phase="idle"; // idle | think | answer | reveal
+let deck=[], idx=0, score=0, locked=false, phase="idle"; // idle | think | count | answer | reveal
 let misses=[], streak=0, sessionBest=0;
+let memoMisses=[], nWarn=0, nKo=0, memoTimer=null;
 let curCorrect=new Set();
 function setHint(t){ const el=document.getElementById("tapHint"); if(el) el.textContent=t||""; }
 
@@ -555,26 +686,28 @@ function beginDeck(list, warn){
     else { const w=document.getElementById("configWarn"); if(w) w.textContent="⚠️ Aucune forme pour cette sélection."; }
     return false;
   }
-  deck=list; idx=0; score=0; misses=[]; streak=0; sessionBest=0;
+  deck=list; idx=0; score=0; misses=[]; memoMisses=[]; nWarn=0; nKo=0; streak=0; sessionBest=0;
   updateStreak();
   const cw=document.getElementById("configWarn"); if(cw) cw.textContent="";
-  show("quiz"); askQuestion(); return true;
+  show("quiz"); nextPrompt(); return true;
 }
+function nextPrompt(){ if(isMemo()) askCard(); else askQuestion(); }
 function startQuiz(){
   const cfg=readConfig(), warn=document.getElementById("configWarn");
   warn.textContent="";
-  beginDeck(makeDeck(cfg), warn);
+  beginDeck(isMemo()?makeCardDeck(cfg):makeDeck(cfg), warn);
 }
 /* Réviser uniquement les formes ratées de la session qui vient de finir */
 document.getElementById("reviseBtn").onclick=function(ev){
   ev.stopPropagation();
-  if(misses.length) beginDeck(dedupe(misses));
+  if(isMemo()){ if(memoMisses.length) beginDeck(memoMisses); }
+  else if(misses.length) beginDeck(dedupe(misses));
 };
 /* Réviser les formes fragiles mémorisées (poids élevé, toutes sessions confondues) */
 document.getElementById("reviseWeak").onclick=function(ev){
   ev.stopPropagation();
   const warn=document.getElementById("configWarn");
-  const w=dedupe(weakEntries());
+  const w=isMemo()?weakCards():dedupe(weakEntries());
   if(!w.length){ warn.textContent="⚠️ Aucune forme fragile pour l'instant : entraîne-toi un peu !"; return; }
   beginDeck(w, warn);
 };
@@ -589,6 +722,9 @@ function askQuestion(){
   const fb=document.getElementById("feedback"); fb.textContent=""; fb.className="feedback";
   const optsBox=document.getElementById("opts"); optsBox.classList.add("hidden"); optsBox.classList.remove("locked"); optsBox.innerHTML="";
   document.getElementById("validBtn").classList.add("hidden");
+  document.getElementById("memoCount").classList.add("hidden");
+  document.getElementById("memoReveal").classList.add("hidden");
+  document.getElementById("memoBtns").classList.add("hidden");
   document.getElementById("think").classList.remove("hidden");
   setHint("👆 Touche l'écran pour afficher les réponses");
 
@@ -655,9 +791,82 @@ function validate(){
   setHint("👆 Touche l'écran pour continuer");
   schedule(next, 3000); // 3 s d'affichage — SAUTABLE par un tap
 }
-function next(){ idx++; if(idx>=deck.length) finish(); else askQuestion(); }
+/* ---- machine du mode Mémoire ----
+   verbe minimal → décompte visible de 5 s (sautable par un tap) → révélation
+   des formes principales + du sens → 3 boutons de verdict (auto-évaluation). */
+function stopCount(){ if(memoTimer){ clearInterval(memoTimer); memoTimer=null; } }
+function askCard(){
+  unschedule(); stopCount(); locked=false; phase="count";
+  const c=deck[idx];
+  document.getElementById("qCount").textContent=`Carte ${idx+1} / ${deck.length}`;
+  document.getElementById("qType").textContent=c.v;
+  document.getElementById("progBar").style.width=(100*idx/deck.length)+"%";
+  document.getElementById("qPos").textContent="Rappel actif";
+  document.getElementById("qLatin").textContent=c.w;
+  const fb=document.getElementById("feedback"); fb.textContent=""; fb.className="feedback";
+  document.getElementById("think").classList.add("hidden");
+  const optsBox=document.getElementById("opts"); optsBox.classList.add("hidden"); optsBox.classList.remove("locked"); optsBox.innerHTML="";
+  document.getElementById("validBtn").classList.add("hidden");
+  document.getElementById("memoReveal").classList.add("hidden"); document.getElementById("memoReveal").innerHTML="";
+  document.getElementById("memoBtns").classList.add("hidden");
+  document.getElementById("memoCount").classList.remove("hidden");
+  setHint("👆 Touche pour révéler la réponse");
+  startCount(5);
+}
+function startCount(sec){
+  const num=document.getElementById("countNum"), bar=document.getElementById("countBar");
+  let left=sec;
+  const paint=function(){ num.textContent=left; bar.style.width=(100*left/sec)+"%"; };
+  paint();
+  memoTimer=setInterval(function(){
+    left--;
+    if(left<=0){ stopCount(); revealCard(); return; }
+    paint();
+  },1000);
+}
+function revealCard(){
+  if(phase!=="count") return;
+  stopCount(); phase="answer";
+  document.getElementById("memoCount").classList.add("hidden");
+  const box=document.getElementById("memoReveal"); box.innerHTML="";
+  const c=deck[idx];
+  const row=document.createElement("div"); row.className="mrow";
+  const la=document.createElement("span"); la.className="la"; la.textContent=c.pp;
+  const fr=document.createElement("span"); fr.className="fr"; fr.textContent=c.trad;
+  row.appendChild(la); row.appendChild(fr); box.appendChild(row);
+  document.getElementById("memoBtns").classList.remove("hidden");
+  setHint("");
+}
+function memoVerdict(v){
+  if(locked || phase!=="answer") return; locked=true; phase="reveal";
+  document.getElementById("memoBtns").classList.add("hidden");
+  const c=deck[idx];
+  recordMemo(c,v);   // alimente l'entraînement adaptatif du mode Mémoire
+  const fb=document.getElementById("feedback");
+  if(v==="ok"){
+    score++; streak++; if(streak>sessionBest) sessionBest=streak;
+    if(streak>META.bestStreak){ META.bestStreak=streak; saveMeta(); }
+    fb.textContent="✅ Bien !"; fb.className="feedback good";
+  }else if(v==="warn"){
+    nWarn++;
+    fb.textContent="👀 À revoir — le verbe garde sa fréquence habituelle."; fb.className="feedback";
+  }else{
+    nKo++; streak=0; memoMisses.push(c);
+    fb.textContent="❌ Non acquis — le verbe reviendra plus souvent."; fb.className="feedback bad";
+  }
+  updateStreak();
+  if(v==="ok") beep(true); else if(v==="ko") beep(false);
+  setHint("👆 Touche l'écran pour continuer");
+  schedule(next, 3000); // 3 s d'affichage — SAUTABLE par un tap
+}
+document.getElementById("mbtnOk").onclick=function(ev){ ev.stopPropagation(); memoVerdict("ok"); };
+document.getElementById("mbtnWarn").onclick=function(ev){ ev.stopPropagation(); memoVerdict("warn"); };
+document.getElementById("mbtnKo").onclick=function(ev){ ev.stopPropagation(); memoVerdict("ko"); };
+function next(){ idx++; if(idx>=deck.length) finish(); else nextPrompt(); }
 function finish(){
-  unschedule(); phase="idle"; setHint("");
+  unschedule(); stopCount(); phase="idle"; setHint("");
+  document.getElementById("memoCount").classList.add("hidden");
+  document.getElementById("memoBtns").classList.add("hidden");
   document.getElementById("progBar").style.width="100%";
   document.getElementById("scoreBig").textContent=`${score} / ${deck.length}`;
   const p=Math.round(100*score/deck.length);
@@ -665,25 +874,35 @@ function finish(){
   msg.textContent = p>=90 ? "🏆 Excellent ! Tu maîtrises." : p>=70 ? "👍 Bien joué ! Encore un effort." :
                       p>=50 ? "🙂 Pas mal — continue à t'entraîner." : "💪 Continue, tu vas progresser !";
   const st=document.getElementById("scoreStreak");
-  if(st) st.textContent = sessionBest>=2
-    ? `🔥 Meilleure série de la session : ${sessionBest}` + (META.bestStreak>sessionBest ? ` · record : ${META.bestStreak}` : "")
-    : "";
+  if(st) st.textContent = isMemo()
+    ? `✅ ${score} acquis · 🟠 ${nWarn} à revoir · ❌ ${nKo} non acquis` + (sessionBest>=2 ? ` · 🔥 série ${sessionBest}` : "")
+    : (sessionBest>=2
+      ? `🔥 Meilleure série de la session : ${sessionBest}` + (META.bestStreak>sessionBest ? ` · record : ${META.bestStreak}` : "")
+      : "");
   // les formes ratées de la session, à revoir en un clic
   const ul=document.getElementById("missesList"),
         mt=document.getElementById("missesTitle"),
         rb=document.getElementById("reviseBtn");
   ul.innerHTML="";
-  if(misses.length){
+  const list=isMemo()?memoMisses:misses;
+  if(list.length){
     mt.classList.remove("hidden"); ul.classList.remove("hidden"); rb.classList.remove("hidden");
-    for(const m of misses.slice(0,20)){
+    for(const m of list.slice(0,20)){
       const li=document.createElement("li");
-      const la=document.createElement("span"); la.className="la"; la.textContent=m._disp||m.f;
-      const fr=document.createElement("span"); fr.className="fr"; fr.textContent=[...ownTrads(m)].join(" · ");
+      const la=document.createElement("span"); la.className="la";
+      const fr=document.createElement("span"); fr.className="fr";
+      if(isMemo()){
+        la.textContent=m.w;
+        fr.textContent=`${m.pp} — ${m.trad}`;
+      }else{
+        la.textContent=m._disp||m.f;
+        fr.textContent=[...ownTrads(m)].join(" · ");
+      }
       li.appendChild(la); li.appendChild(fr); ul.appendChild(li);
     }
-    if(misses.length>20){
+    if(list.length>20){
       const li=document.createElement("li"), fr=document.createElement("span");
-      fr.className="fr"; fr.textContent=`… et ${misses.length-20} autre(s)`;
+      fr.className="fr"; fr.textContent=`… et ${list.length-20} autre(s)`;
       li.appendChild(fr); ul.appendChild(li);
     }
   }else{
@@ -697,20 +916,36 @@ document.getElementById("startBtn").onclick=function(ev){ ev.stopPropagation(); 
 document.getElementById("validBtn").onclick=function(ev){ ev.stopPropagation(); validate(); };
 document.getElementById("againBtn").onclick=function(ev){ ev.stopPropagation(); unschedule(); phase="idle"; updateProgStatus(); updateWeakBtn(); show("config"); };
 
-/* Tap = sauter l'attente : « think » → afficher les réponses ; « reveal » → question suivante */
+/* Tap = sauter l'attente : « think » → afficher les réponses ; « count » → révéler ;
+   « reveal » → question suivante */
 document.addEventListener("click", function(){
   if(screens.quiz.classList.contains("hidden")) return;
   if(phase==="think" || phase==="reveal") flush();
+  else if(phase==="count"){ stopCount(); revealCard(); }
 });
 function updateProgStatus(){ const el=document.getElementById("progStatus"); if(!el) return; const t=trackedCount();
-  el.textContent = t===0 ? "Aucun historique : les questions sont tirées au hasard. Les formes ratées seront privilégiées, les formes réussies écartées."
-    : `${t} forme(s) suivie(s) · ${weakCount()} fragile(s) (proposée(s) plus souvent) · ${masteredCount()} bien acquise(s) (proposée(s) moins souvent).`; }
+  if(isMemo()){
+    el.textContent = "Mode Mémoire — " + (t===0 ? "aucun historique : les verbes sont tirés au hasard. Les verbes ratés seront privilégiés, les verbes réussis écartés."
+      : `${t} verbe(s) suivi(s) · ${weakCount()} fragile(s) (proposé(s) plus souvent) · ${masteredCount()} bien acquis (proposé(s) moins souvent).`);
+    return;
+  }
+  el.textContent = "Mode QCM — " + (t===0 ? "aucun historique : les questions sont tirées au hasard. Les formes ratées seront privilégiées, les formes réussies écartées."
+    : `${t} forme(s) suivie(s) · ${weakCount()} fragile(s) (proposée(s) plus souvent) · ${masteredCount()} bien acquise(s) (proposée(s) moins souvent).`); }
 document.getElementById("resetProg").onclick=()=>{ if(confirm("Effacer toute la progression ? Les formes ne seront plus privilégiées.")) resetProgress(); };
 updateProgStatus();
 initConfig();
-/* clavier : 1-8 pour (dé)sélectionner une réponse, Entrée pour Valider */
+/* clavier : 1-8 pour (dé)sélectionner une réponse, Entrée pour Valider ;
+   en mode Mémoire : 1/2/3 = acquis / revoir / non acquis */
 document.addEventListener("keydown",function(e){
   if(screens.quiz.classList.contains("hidden")) return;
+  if(isMemo()){
+    if(phase==="answer" && !locked){
+      if(e.key==="1") memoVerdict("ok");
+      else if(e.key==="2") memoVerdict("warn");
+      else if(e.key==="3") memoVerdict("ko");
+    }
+    return;
+  }
   if(locked||phase!=="answer") return;
   const btns=document.getElementById("opts").querySelectorAll(".opt");
   if(["1","2","3","4","5","6","7","8"].includes(e.key)){

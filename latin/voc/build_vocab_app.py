@@ -133,6 +133,23 @@ try{ var _t=(JSON.parse(localStorage.getItem("vocab9e.settings.v1")||"{}")||{}).
   .feedback{text-align:center;font-weight:800;height:24px;margin-top:10px}
   .feedback.good{color:var(--ok)} .feedback.bad{color:var(--ko)}
   .hint{color:var(--muted);font-size:13px;font-weight:700;text-align:center;min-height:16px;margin-top:10px}
+  /* mode Mémoire : compte à rebours, révélation, auto-évaluation */
+  .memoCount{text-align:center;margin:14px 0 2px}
+  .memoCount .num{font-size:56px;font-weight:900;color:var(--accent);line-height:1;font-variant-numeric:tabular-nums}
+  .mbar{height:8px;background:var(--line);border-radius:999px;overflow:hidden;margin:12px auto 0;max-width:280px}
+  .mbar>i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));width:100%;transition:width 1s linear}
+  .memoReveal{text-align:left;margin-top:12px}
+  .mrow{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 12px;
+        border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:var(--field)}
+  .mrow .la{font-weight:800}
+  .mrow .fr{color:var(--muted);font-weight:600;text-align:right}
+  .mgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px}
+  .mbtn{padding:18px 6px;font-size:16px;font-weight:800;border-radius:14px;border:2px solid transparent;cursor:pointer;color:#fff}
+  .mbtn.ok{background:var(--ok);border-color:var(--ok)}
+  .mbtn.warn{background:#f59e0b;border-color:#d97706;color:#3b2500}
+  .mbtn.ko{background:var(--ko);border-color:var(--ko)}
+  .mbtn:active{transform:translateY(1px)}
+  @media (prefers-reduced-motion: reduce){ .mbar>i{transition:none} }
   /* score */
   .score{text-align:center}
   .score .big{font-size:64px;font-weight:900;margin:6px 0}
@@ -152,6 +169,12 @@ try{ var _t=(JSON.parse(localStorage.getItem("vocab9e.settings.v1")||"{}")||{}).
   <!-- ============ ÉCRAN 1 : CONFIGURATION ============ -->
   <section id="screen-config">
     <div class="card">
+      <fieldset>
+        <legend>🧠 Mode d'apprentissage</legend>
+        <div class="grid" id="modeList"></div>
+        <div class="tiny" id="modeHint" style="margin-left:0;margin-top:8px"></div>
+      </fieldset>
+
       <fieldset>
         <legend>🎓 Classe</legend>
         <div class="grid" id="classList"></div>
@@ -185,7 +208,7 @@ try{ var _t=(JSON.parse(localStorage.getItem("vocab9e.settings.v1")||"{}")||{}).
           </div>
           <button class="link-btn" id="resetProg" type="button">Réinitialiser la progression</button>
         </div>
-        <div class="tiny" style="margin-left:0;margin-top:8px">Chaque erreur double la fréquence d'un mot, chaque réussite la divise par deux — jusqu'à 10× moins souvent pour un mot bien acquis.</div>
+        <div class="tiny" id="adaptHint" style="margin-left:0;margin-top:8px">Chaque erreur double la fréquence d'un mot, chaque réussite la divise par deux — jusqu'à 10× moins souvent pour un mot bien acquis.</div>
         <div class="tiny" id="progStatus" style="margin-top:8px"></div>
         <button class="btn2 hidden" id="reviseWeak" type="button">🎯 Réviser mes mots fragiles</button>
       </fieldset>
@@ -212,6 +235,13 @@ try{ var _t=(JSON.parse(localStorage.getItem("vocab9e.settings.v1")||"{}")||{}).
       <div class="progress"><i id="progBar"></i></div>
       <div class="latin"><span class="pos" id="qPos"></span><span id="qLatin">…</span></div>
       <div class="think" id="think"><span>Réfléchis…</span><span class="dots"><i></i><i></i><i></i></span></div>
+      <div class="memoCount hidden" id="memoCount"><span class="num" id="countNum">5</span><div class="mbar"><i id="countBar"></i></div></div>
+      <div class="memoReveal hidden" id="memoReveal"></div>
+      <div class="mgrid hidden" id="memoBtns">
+        <button class="mbtn ok" id="mbtnOk" type="button">👍 Acquis</button>
+        <button class="mbtn warn" id="mbtnWarn" type="button">👀 Revoir</button>
+        <button class="mbtn ko" id="mbtnKo" type="button">🙅 Non acquis</button>
+      </div>
       <div class="opts hidden" id="opts"></div>
       <div class="feedback" id="feedback"></div>
       <div class="hint" id="tapHint"></div>
@@ -242,7 +272,7 @@ const ENTREE = VOCAB.entrees || [];
 /* ---- réglages & records persistés (localStorage, 100 % local) ---- */
 const SET_KEY = "vocab9e.settings.v1", META_KEY = "vocab9e.meta.v1";
 function readJSON(k){ try{ return JSON.parse(localStorage.getItem(k)||"{}")||{}; }catch(e){ return {}; } }
-let SET  = Object.assign({sound:true, theme:"auto", classe:"10e"}, readJSON(SET_KEY));
+let SET  = Object.assign({sound:true, theme:"auto", classe:"10e", mode:"memoire"}, readJSON(SET_KEY));
 let META = Object.assign({bestStreak:0}, readJSON(META_KEY));
 function saveSet(){ try{ localStorage.setItem(SET_KEY, JSON.stringify(SET)); }catch(e){} }
 function saveMeta(){ try{ localStorage.setItem(META_KEY, JSON.stringify(META)); }catch(e){} }
@@ -364,6 +394,36 @@ function updateSubtitle(){
   });
 })();
 
+/* sélecteur de mode : QCM (reconnaissance) ou Mémoire (rappel actif).
+   Défaut : Mémoire — l'élève se rappelle l'info complète, puis s'auto-évalue. */
+const modeList=document.getElementById("modeList");
+if(SET.mode!=="qcm" && SET.mode!=="memoire") SET.mode="memoire";
+(function(){
+  for(const o of [["qcm","❓ QCM"],["memoire","🧠 Mémoire"]]){
+    const id="mode_"+o[0], d=document.createElement("div"); d.className="chk";
+    d.innerHTML=`<input type="radio" name="mode" id="${id}" value="${o[0]}" ${o[0]===SET.mode?"checked":""}><label for="${id}">${o[1]}</label>`;
+    modeList.appendChild(d);
+  }
+  modeList.addEventListener("change",function(){
+    const sel=modeList.querySelector('input[name="mode"]:checked');
+    if(!sel) return;
+    SET.mode=sel.value; saveSet();
+    STATS=loadStats();               // chaque mode a sa propre progression
+    updateProgStatus(); updateWeakBtn(); updateModeHints();
+  });
+})();
+function isMemo(){ return SET.mode==="memoire"; }
+function updateModeHints(){
+  const mh=document.getElementById("modeHint");
+  if(mh) mh.textContent = isMemo()
+    ? "L'app affiche le mot au minimum (ex. « Consul »). Tu reformules tout dans ta tête, le décompte de 5 s passe, la fiche complète s'affiche — tu te notes."
+    : "L'app affiche le mot complet, tu reconnais la bonne traduction parmi quatre.";
+  const ah=document.getElementById("adaptHint");
+  if(ah) ah.textContent = isMemo()
+    ? "« Acquis » divise la fréquence d'un mot par 4, « Non acquis » la double — « Revoir » ne change rien."
+    : "Chaque erreur double la fréquence d'un mot, chaque réussite la divise par deux — jusqu'à 10× moins souvent pour un mot bien acquis.";
+}
+
 const countList=document.getElementById("countList");
 for(const c of COUNTS){
   const id="count_"+c;
@@ -382,15 +442,19 @@ soundBox.onchange=function(){ SET.sound=soundBox.checked; saveSet(); if(SET.soun
   if(i.value===SET.theme) i.checked=true;
   i.onchange=function(){ SET.theme=i.value; saveSet(); applyTheme(); };
 });
-function initConfig(){ applyTheme(); renderVocList(); renderTypeList(); updateSubtitle(); updateWeakBtn(); }
+function initConfig(){ applyTheme(); renderVocList(); renderTypeList(); updateSubtitle(); updateWeakBtn(); updateModeHints(); }
 
 /* ---- progression adaptative (localStorage, 100% local) ---- */
 /* v2 : la clé d'un mot inclut désormais l'année (un même mot en 9e et en 10e
        reste suivi séparément). */
 const STORE_KEY = "vocab9e.progress.v2";
-function loadStats(){ try{ return JSON.parse(localStorage.getItem(STORE_KEY)||"{}")||{}; }catch(e){ return {}; } }
+/* Progression SÉPARÉE par mode : reconnaître une traduction (QCM) et restituer
+   la fiche complète de mémoire (Mémoire) sont deux compétences distinctes. */
+const MEMO_STORE_KEY = "vocab9e.progress.memo.v1";
+function storeKey(){ return SET.mode==="memoire" ? MEMO_STORE_KEY : STORE_KEY; }
+function loadStats(){ try{ return JSON.parse(localStorage.getItem(storeKey())||"{}")||{}; }catch(e){ return {}; } }
 let STATS = loadStats();
-function saveStats(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(STATS)); }catch(e){} }
+function saveStats(){ try{ localStorage.setItem(storeKey(), JSON.stringify(STATS)); }catch(e){} }
 function wordId(e){ return anneeOf(e)+"|"+(e.lemme||e.forme||"")+"|"+(e.traduction_fr||""); }
 /* Poids d'un mot : ×2 à chaque erreur (jusqu'à 32, soit bien plus souvent),
    ÷2 à chaque réussite (jusqu'à 0.1, soit jusqu'à 10× MOINS souvent qu'un mot
@@ -405,11 +469,14 @@ function weakCount(){ let n=0; for(const id in STATS){ if((STATS[id].w||1)>=4) n
 function masteredCount(){ let n=0; for(const id in STATS){ if((STATS[id].w||1)<=0.25) n++; } return n; }
 function weakEntries(){ return scopeEntries().filter(function(e){ return weightOf(e)>=4; }); }
 function updateWeakBtn(){ const b=document.getElementById("reviseWeak"); if(!b) return;
-  const n=weakEntries().length;
+  const n=isMemo()?weakCards().length:weakEntries().length;
   b.classList.toggle("hidden", n===0);
   if(n) b.textContent=`🎯 Réviser mes ${n} mot(s) fragile(s)`;
 }
-function resetProgress(){ STATS={}; saveStats(); updateProgStatus(); updateWeakBtn(); }
+function resetProgress(){ STATS={}; saveStats();
+  /* les deux modes ayant une progression séparée, on efface aussi celle de l'autre */
+  try{ localStorage.removeItem(SET.mode==="memoire"?STORE_KEY:MEMO_STORE_KEY); }catch(e){}
+  updateProgStatus(); updateWeakBtn(); }
 
 /* tirage SANS doublon, pondéré par weightOf → les mots ratés sortent davantage */
 function weightedSample(items, k, wt){
@@ -422,6 +489,48 @@ function weightedSample(items, k, wt){
     out.push(pool[pick]); pool.splice(pick,1);
   }
   return out;
+}
+
+/* ---- mode Mémoire : une carte = un mot, regroupant toutes ses entrées ----
+   (ex. « socius » adjectif + nom → une seule carte, toutes les traductions) */
+function displayWord(e){
+  let w=(e.lemme||e.forme||"").trim();
+  if(/^[a-zà-öø-ÿ]/.test(w)) w=w.charAt(0).toUpperCase()+w.slice(1);
+  return w;
+}
+function fullInfo(e){ return (e.forme||e.formes_principales||e.lemme||"").trim(); }
+function buildCards(list){
+  const map=new Map();
+  for(const e of list){
+    const k=anneeOf(e)+"|"+(e.lemme||e.forme||"").toLowerCase();
+    let c=map.get(k);
+    if(!c){ c={w:displayWord(e), es:[], items:[]}; map.set(k,c); }
+    c.es.push(e);
+    const ik=fullInfo(e)+"|"+(e.traduction_fr||"");
+    if(!c.items.some(function(it){ return it.k===ik; }))
+      c.items.push({k:ik, la:fullInfo(e), fr:e.traduction_fr||"", ty:e.type||""});
+  }
+  return [...map.values()];
+}
+function cardWeight(c){ let w=1; for(const e of c.es){ const x=weightOf(e); if(x>w) w=x; } return w; }
+function makeCardDeck(cfg){
+  const cards=buildCards(filterPool(cfg));
+  if(cfg.adaptive && trackedCount()>0){
+    return weightedSample(cards, cfg.count, cardWeight);   // privilégie les cartes ratées
+  }
+  return shuffle(cards).slice(0, cfg.count);
+}
+function weakCards(){ return buildCards(scopeEntries()).filter(function(c){ return cardWeight(c)>=4; }); }
+/* Verdicts auto-évalués (renforcement du mode Mémoire) :
+   acquis → poids ÷4 (le mot s'efface vite), revoir → inchangé, non acquis → ×2. */
+function recordMemo(card,v){
+  for(const e of card.es){
+    const id=wordId(e); const s=STATS[id]||(STATS[id]={w:1,c:0,e:0});
+    if(v==="ok"){ s.w=Math.max(W_MIN,(s.w||1)/4); s.c=(s.c||0)+1; }
+    else if(v==="ko"){ s.w=Math.min(W_MAX,(s.w||1)*2); s.e=(s.e||0)+1; }
+    s.t=Date.now();
+  }
+  saveStats();
 }
 
 /* ---- sélection courante ---- */
@@ -475,8 +584,9 @@ function unschedule(){ if(curTimer){ clearTimeout(curTimer); curTimer=null; } pe
 function schedule(fn,ms){ unschedule(); pendingFn=fn; curTimer=setTimeout(function(){ curTimer=null; pendingFn=null; fn(); }, ms); }
 function flush(){ const f=pendingFn; unschedule(); if(f) f(); }
 
-let deck=[], idx=0, score=0, locked=false, phase="idle"; // idle | think | answer | reveal
+let deck=[], idx=0, score=0, locked=false, phase="idle"; // idle | think | count | answer | reveal
 let misses=[], streak=0, sessionBest=0;
+let memoMisses=[], nWarn=0, nKo=0, memoTimer=null;
 function setHint(t){ const el=document.getElementById("tapHint"); if(el) el.textContent=t||""; }
 
 /* ---- petit son généré à la volée (aucun fichier, fonctionne hors-ligne) ---- */
@@ -505,28 +615,30 @@ function beginDeck(list, warn){
     else { const w=document.getElementById("configWarn"); if(w) w.textContent="⚠️ Aucun mot pour cette sélection."; }
     return false;
   }
-  deck=list; idx=0; score=0; misses=[]; streak=0; sessionBest=0;
+  deck=list; idx=0; score=0; misses=[]; memoMisses=[]; nWarn=0; nKo=0; streak=0; sessionBest=0;
   updateStreak();
   const cw=document.getElementById("configWarn"); if(cw) cw.textContent="";
-  show("quiz"); askQuestion(); return true;
+  show("quiz"); nextPrompt(); return true;
 }
+function nextPrompt(){ if(isMemo()) askCard(); else askQuestion(); }
 function startQuiz(){
   const cfg=readConfig(), warn=document.getElementById("configWarn");
   if(cfg.vols.length===0){ warn.textContent="⚠️ Choisis au moins un vocabulaire."; return; }
   if(cfg.typeKeys.length===0){ warn.textContent="⚠️ Choisis au moins un type de questions."; return; }
   warn.textContent="";
-  beginDeck(makeDeck(cfg), warn);
+  beginDeck(isMemo()?makeCardDeck(cfg):makeDeck(cfg), warn);
 }
 /* Réviser uniquement les mots ratés de la session qui vient de finir */
 document.getElementById("reviseBtn").onclick=function(ev){
   ev.stopPropagation();
-  if(misses.length) beginDeck(dedupe(misses));
+  if(isMemo()){ if(memoMisses.length) beginDeck(memoMisses); }
+  else if(misses.length) beginDeck(dedupe(misses));
 };
 /* Réviser les mots fragiles mémorisés (poids élevé, toutes sessions confondues) */
 document.getElementById("reviseWeak").onclick=function(ev){
   ev.stopPropagation();
   const warn=document.getElementById("configWarn");
-  const w=dedupe(weakEntries());
+  const w=isMemo()?weakCards():dedupe(weakEntries());
   if(!w.length){ warn.textContent="⚠️ Aucun mot fragile pour l'instant : entraîne-toi un peu !"; return; }
   beginDeck(w, warn);
 };
@@ -540,6 +652,9 @@ function askQuestion(){
   document.getElementById("qLatin").textContent=e.forme||e.lemme||"";
   document.getElementById("feedback").textContent=""; document.getElementById("feedback").className="feedback";
   const optsBox=document.getElementById("opts"); optsBox.classList.add("hidden"); optsBox.classList.remove("locked"); optsBox.innerHTML="";
+  document.getElementById("memoCount").classList.add("hidden");
+  document.getElementById("memoReveal").classList.add("hidden");
+  document.getElementById("memoBtns").classList.add("hidden");
   document.getElementById("think").classList.remove("hidden");
   setHint("👆 Touche l'écran pour afficher les réponses");
 
@@ -558,6 +673,79 @@ function askQuestion(){
   };
   schedule(reveal, 3000); // révélation après 3 s — SAUTABLE par un tap
 }
+
+/* ---- machine du mode Mémoire ----
+   mot minimal → décompte visible de 5 s (sautable par un tap) → révélation de
+   la fiche complète (toutes les entrées + traductions) → 3 boutons de verdict. */
+function stopCount(){ if(memoTimer){ clearInterval(memoTimer); memoTimer=null; } }
+function askCard(){
+  unschedule(); stopCount(); locked=false; phase="count";
+  const c=deck[idx];
+  document.getElementById("qCount").textContent=`Carte ${idx+1} / ${deck.length}`;
+  document.getElementById("qType").textContent="Mémoire";
+  document.getElementById("progBar").style.width=(100*idx/deck.length)+"%";
+  document.getElementById("qPos").textContent="Rappel actif";
+  document.getElementById("qLatin").textContent=c.w;
+  document.getElementById("feedback").textContent=""; document.getElementById("feedback").className="feedback";
+  document.getElementById("think").classList.add("hidden");
+  const optsBox=document.getElementById("opts"); optsBox.classList.add("hidden"); optsBox.classList.remove("locked"); optsBox.innerHTML="";
+  document.getElementById("memoReveal").classList.add("hidden"); document.getElementById("memoReveal").innerHTML="";
+  document.getElementById("memoBtns").classList.add("hidden");
+  document.getElementById("memoCount").classList.remove("hidden");
+  setHint("👆 Touche pour révéler la réponse");
+  startCount(5);
+}
+function startCount(sec){
+  const num=document.getElementById("countNum"), bar=document.getElementById("countBar");
+  let left=sec;
+  const paint=function(){ num.textContent=left; bar.style.width=(100*left/sec)+"%"; };
+  paint();
+  memoTimer=setInterval(function(){
+    left--;
+    if(left<=0){ stopCount(); revealCard(); return; }
+    paint();
+  },1000);
+}
+function revealCard(){
+  if(phase!=="count") return;
+  stopCount(); phase="answer";
+  document.getElementById("memoCount").classList.add("hidden");
+  const box=document.getElementById("memoReveal"); box.innerHTML="";
+  const c=deck[idx];
+  for(const it of c.items){
+    const row=document.createElement("div"); row.className="mrow";
+    const la=document.createElement("span"); la.className="la"; la.textContent=it.la+(it.ty?"  ·  "+it.ty:"");
+    const fr=document.createElement("span"); fr.className="fr"; fr.textContent=it.fr;
+    row.appendChild(la); row.appendChild(fr); box.appendChild(row);
+  }
+  document.getElementById("memoBtns").classList.remove("hidden");
+  setHint("");
+}
+function memoVerdict(v){
+  if(locked || phase!=="answer") return; locked=true; phase="reveal";
+  document.getElementById("memoBtns").classList.add("hidden");
+  const c=deck[idx];
+  recordMemo(c,v);   // alimente l'entraînement adaptatif du mode Mémoire
+  const fb=document.getElementById("feedback");
+  if(v==="ok"){
+    score++; streak++; if(streak>sessionBest) sessionBest=streak;
+    if(streak>META.bestStreak){ META.bestStreak=streak; saveMeta(); }
+    fb.textContent="✅ Bien !"; fb.className="feedback good";
+  }else if(v==="warn"){
+    nWarn++;
+    fb.textContent="👀 À revoir — le mot garde sa fréquence habituelle."; fb.className="feedback";
+  }else{
+    nKo++; streak=0; memoMisses.push(c);
+    fb.textContent="❌ Non acquis — le mot reviendra plus souvent."; fb.className="feedback bad";
+  }
+  updateStreak();
+  if(v==="ok") beep(true); else if(v==="ko") beep(false);
+  setHint("👆 Touche l'écran pour continuer");
+  schedule(next, 3000); // 3 s d'affichage — SAUTABLE par un tap
+}
+document.getElementById("mbtnOk").onclick=function(ev){ ev.stopPropagation(); memoVerdict("ok"); };
+document.getElementById("mbtnWarn").onclick=function(ev){ ev.stopPropagation(); memoVerdict("warn"); };
+document.getElementById("mbtnKo").onclick=function(ev){ ev.stopPropagation(); memoVerdict("ko"); };
 function choose(btn,txt,correct){
   if(locked || phase!=="answer") return; locked=true; phase="reveal";
   const ok=(txt===correct);
@@ -585,9 +773,11 @@ function choose(btn,txt,correct){
   setHint("👆 Touche l'écran pour continuer");
   schedule(next, 3000); // 3 s d'affichage — SAUTABLE par un tap
 }
-function next(){ idx++; if(idx>=deck.length) finish(); else askQuestion(); }
+function next(){ idx++; if(idx>=deck.length) finish(); else nextPrompt(); }
 function finish(){
-  unschedule(); phase="idle"; setHint("");
+  unschedule(); stopCount(); phase="idle"; setHint("");
+  document.getElementById("memoCount").classList.add("hidden");
+  document.getElementById("memoBtns").classList.add("hidden");
   document.getElementById("progBar").style.width="100%";
   document.getElementById("scoreBig").textContent=`${score} / ${deck.length}`;
   const p=Math.round(100*score/deck.length);
@@ -595,25 +785,35 @@ function finish(){
   msg.textContent = p>=90 ? "🏆 Excellent ! Tu maîtrises." : p>=70 ? "👍 Bien joué ! Encore un effort." :
                       p>=50 ? "🙂 Pas mal — continue à t'entraîner." : "💪 Continue, tu vas progresser !";
   const st=document.getElementById("scoreStreak");
-  if(st) st.textContent = sessionBest>=2
-    ? `🔥 Meilleure série de la session : ${sessionBest}` + (META.bestStreak>sessionBest ? ` · record : ${META.bestStreak}` : "")
-    : "";
+  if(st) st.textContent = isMemo()
+    ? `✅ ${score} acquis · 🟠 ${nWarn} à revoir · ❌ ${nKo} non acquis` + (sessionBest>=2 ? ` · 🔥 série ${sessionBest}` : "")
+    : (sessionBest>=2
+      ? `🔥 Meilleure série de la session : ${sessionBest}` + (META.bestStreak>sessionBest ? ` · record : ${META.bestStreak}` : "")
+      : "");
   // les mots ratés de la session, à revoir en un clic
   const ul=document.getElementById("missesList"),
         mt=document.getElementById("missesTitle"),
         rb=document.getElementById("reviseBtn");
   ul.innerHTML="";
-  if(misses.length){
+  const list=isMemo()?memoMisses:misses;
+  if(list.length){
     mt.classList.remove("hidden"); ul.classList.remove("hidden"); rb.classList.remove("hidden");
-    for(const m of misses.slice(0,20)){
+    for(const m of list.slice(0,20)){
       const li=document.createElement("li");
-      const la=document.createElement("span"); la.className="la"; la.textContent=m.forme||m.lemme||"";
-      const fr=document.createElement("span"); fr.className="fr"; fr.textContent=m.traduction_fr||"";
+      const la=document.createElement("span"); la.className="la";
+      const fr=document.createElement("span"); fr.className="fr";
+      if(isMemo()){
+        la.textContent=m.w;
+        fr.textContent=m.items.map(function(it){ return it.fr; }).filter(Boolean).join(" · ");
+      }else{
+        la.textContent=m.forme||m.lemme||"";
+        fr.textContent=m.traduction_fr||"";
+      }
       li.appendChild(la); li.appendChild(fr); ul.appendChild(li);
     }
-    if(misses.length>20){
+    if(list.length>20){
       const li=document.createElement("li"), fr=document.createElement("span");
-      fr.className="fr"; fr.textContent=`… et ${misses.length-20} autre(s)`;
+      fr.className="fr"; fr.textContent=`… et ${list.length-20} autre(s)`;
       li.appendChild(fr); ul.appendChild(li);
     }
   }else{
@@ -626,19 +826,30 @@ function finish(){
 document.getElementById("startBtn").onclick=function(ev){ ev.stopPropagation(); startQuiz(); };
 document.getElementById("againBtn").onclick=function(ev){ ev.stopPropagation(); unschedule(); phase="idle"; updateProgStatus(); updateWeakBtn(); show("config"); };
 
-/* Tap = sauter l'attente : « think » → afficher les réponses ; « reveal » → question suivante */
+/* Tap = sauter l'attente : « think » → afficher les réponses ; « count » → révéler ;
+   « reveal » → question suivante */
 document.addEventListener("click", function(){
   if(screens.quiz.classList.contains("hidden")) return;
   if(phase==="think" || phase==="reveal") flush();
+  else if(phase==="count"){ stopCount(); revealCard(); }
 });
 function updateProgStatus(){ const el=document.getElementById("progStatus"); if(!el) return; const t=trackedCount();
-  el.textContent = t===0 ? "Aucun historique : les questions sont tirées au hasard. Les mots ratés seront privilégiés, les mots réussis écartés."
-    : `${t} mot(s) suivis · ${weakCount()} fragile(s) (proposés plus souvent) · ${masteredCount()} bien acquis (proposés moins souvent).`; }
+  const md = isMemo() ? "Mode Mémoire — " : "Mode QCM — ";
+  el.textContent = md + (t===0 ? "aucun historique : les questions sont tirées au hasard. Les mots ratés seront privilégiés, les mots réussis écartés."
+    : `${t} mot(s) suivis · ${weakCount()} fragile(s) (proposés plus souvent) · ${masteredCount()} bien acquis (proposés moins souvent).`); }
 document.getElementById("resetProg").onclick=()=>{ if(confirm("Effacer toute la progression ? Les mots ne seront plus privilégiés.")) resetProgress(); };
 updateProgStatus();
 initConfig();
 document.addEventListener("keydown",e=>{
   if(screens.quiz.classList.contains("hidden")) return;
+  if(isMemo()){
+    if(phase==="answer" && !locked){
+      if(e.key==="1") memoVerdict("ok");
+      else if(e.key==="2") memoVerdict("warn");
+      else if(e.key==="3") memoVerdict("ko");
+    }
+    return;
+  }
   if(locked||!["1","2","3","4"].includes(e.key)) return;
   const b=document.getElementById("opts").querySelectorAll(".opt")[+e.key-1];
   if(b && !b.disabled) b.click();

@@ -7,8 +7,8 @@ autonomes (un seul fichier HTML, données embarquées, fonctionnent hors-ligne).
 
 | App | URL |
 |---|---|
-| Vocabulaire latin (Forum 9ᵉ/10ᵉ, QCM latin → français) | <https://adrbaragt.github.io/lapo/> |
-| Conjugaisons des verbes (AMARE, LEGERE, DELERE, AUDIRE, CAPERE — formes latines à équivalents multiples) | <https://adrbaragt.github.io/lapo/verbes/> |
+| Vocabulaire latin (Forum 9ᵉ/10ᵉ — modes Mémoire (rappel actif : mot minimal → 5 s → fiche complète → auto-évaluation) et QCM latin → français) | <https://adrbaragt.github.io/lapo/> |
+| Conjugaisons des verbes (AMARE, LEGERE, DELERE, AUDIRE, CAPERE — modes Mémoire (lemme → formes principales + sens) et QCM (reconnaissance des formes latines à équivalents multiples)) | <https://adrbaragt.github.io/lapo/verbes/> |
 | Vocabulaire anglais (Nathan, semaines 10-14, QCM au choix anglais → français, français → anglais ou mélangé) | <https://adrbaragt.github.io/lapo/english/voc/app/> |
 | Verbes irréguliers anglais (140 verbes, QCM français → anglais, les 3 formes dans les 4 propositions, compte à rebours avant les réponses) | <https://adrbaragt.github.io/lapo/english/voc/app/verbes/> |
 
