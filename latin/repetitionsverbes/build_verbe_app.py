@@ -837,6 +837,7 @@ function revealCard(){
   const la=document.createElement("span"); la.className="la"; la.textContent=c.v.toLowerCase();
   const fr=document.createElement("span"); fr.className="fr"; fr.textContent=c.trad;
   row.appendChild(la); row.appendChild(fr); box.appendChild(row);
+  box.classList.remove("hidden");          // le sens doit être visible
   document.getElementById("memoBtns").classList.remove("hidden");
   setHint("");
 }

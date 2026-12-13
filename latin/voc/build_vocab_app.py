@@ -499,16 +499,26 @@ function displayWord(e){
   return w;
 }
 function fullInfo(e){ return (e.forme||e.formes_principales||e.lemme||"").trim(); }
+function lemmaKey(e){ return (e.lemme||e.forme||"").trim().toLowerCase(); }
 function buildCards(list){
   const map=new Map();
   for(const e of list){
-    const k=anneeOf(e)+"|"+(e.lemme||e.forme||"").toLowerCase();
+    const k=anneeOf(e)+"|"+lemmaKey(e);
     let c=map.get(k);
     if(!c){ c={w:displayWord(e), es:[], items:[]}; map.set(k,c); }
     c.es.push(e);
-    const ik=fullInfo(e)+"|"+(e.traduction_fr||"");
-    if(!c.items.some(function(it){ return it.k===ik; }))
-      c.items.push({k:ik, la:fullInfo(e), fr:e.traduction_fr||"", ty:e.type||""});
+  }
+  /* la révélation montre TOUTES les traductions du mot : on agrège toutes les
+     entrées du dictionnaire qui partagent le même lemme (toutes catégories,
+     tous vocabulaires, 9e et 10e), même si la sélection courante les exclut */
+  for(const c of map.values()){
+    const key=lemmaKey(c.es[0]);
+    for(const e of ENTREE){
+      if(lemmaKey(e)!==key) continue;
+      const ik=fullInfo(e)+"|"+(e.traduction_fr||"");
+      if(!c.items.some(function(it){ return it.k===ik; }))
+        c.items.push({k:ik, la:fullInfo(e), fr:e.traduction_fr||"", ty:e.type||""});
+    }
   }
   return [...map.values()];
 }
@@ -721,6 +731,7 @@ function revealCard(){
     const fr=document.createElement("span"); fr.className="fr"; fr.textContent=it.fr;
     row.appendChild(la); row.appendChild(fr); box.appendChild(row);
   }
+  box.classList.remove("hidden");          // les traductions doivent être visibles
   document.getElementById("memoBtns").classList.remove("hidden");
   setHint("");
 }
