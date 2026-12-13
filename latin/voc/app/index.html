@@ -125,8 +125,8 @@ try{ var _t=(JSON.parse(localStorage.getItem("vocab9e.settings.v1")||"{}")||{}).
         border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:var(--field)}
   .mrow .la{font-weight:800}
   .mrow .fr{color:var(--muted);font-weight:600;text-align:right}
-  .mgrid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}
-  .mbtn{width:100%;padding:18px 6px;font-size:17px;font-weight:800;border-radius:14px;border:2px solid transparent;cursor:pointer;color:#fff}
+  .mgrid{display:flex;flex-direction:column;gap:14px;margin-top:16px}
+  .mbtn{width:100%;margin:0;padding:18px 6px;line-height:1.2;font-size:17px;font-weight:800;border-radius:14px;border:2px solid transparent;cursor:pointer;color:#fff;box-sizing:border-box}
   .mbtn.ok{background:var(--ok);border-color:var(--ok)}
   .mbtn.warn{background:#f59e0b;border-color:#d97706;color:#3b2500}
   .mbtn.ko{background:var(--ko);border-color:var(--ko)}
