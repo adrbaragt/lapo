@@ -252,9 +252,9 @@ const VOCAB = {"meta":{"source":"Vocabulaire latin — Forum 9e","description":"
 const ENTREE = VOCAB.entrees || [];
 
 /* ---- réglages & records persistés (localStorage, 100 % local) ---- */
-const SET_KEY = "vocab9e.settings.v1", META_KEY = "vocab9e.meta.v1";
+const SET_KEY = "vocab9e.settings.v2", META_KEY = "vocab9e.meta.v1";
 function readJSON(k){ try{ return JSON.parse(localStorage.getItem(k)||"{}")||{}; }catch(e){ return {}; } }
-let SET  = Object.assign({sound:true, theme:"auto", classe:"10e", mode:"memoire"}, readJSON(SET_KEY));
+let SET  = Object.assign({sound:true, theme:"auto", classe:"11.5", mode:"memoire"}, readJSON(SET_KEY));
 let META = Object.assign({bestStreak:0}, readJSON(META_KEY));
 function saveSet(){ try{ localStorage.setItem(SET_KEY, JSON.stringify(SET)); }catch(e){} }
 function saveMeta(){ try{ localStorage.setItem(META_KEY, JSON.stringify(META)); }catch(e){} }
