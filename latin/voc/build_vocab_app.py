@@ -13,7 +13,7 @@ import json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 # Dictionnaires à embarquer (le 10e est optionnel : ignoré s'il est absent)
-SRCS = ["dico_latin_forum9.json", "dico_latin_forum10.json"]
+SRCS = ["dico_latin_forum9.json", "dico_latin_forum10.json", "dico_latin_11_5.json"]
 OUT = "vocabulaire_9e-10e.html"
 
 TEMPLATE = r"""<!DOCTYPE html>
@@ -30,7 +30,7 @@ TEMPLATE = r"""<!DOCTYPE html>
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#eef2ff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b1120" media="(prefers-color-scheme: dark)">
-<title>Latin 9ᵉ &amp; 10ᵉ — Vocabulaire</title>
+<title>Latin 9ᵉ, 10ᵉ &amp; 11.5 — Vocabulaire</title>
 <script>
 /* Applique le thème AVANT le premier rendu (évite le flash clair/sombre) */
 try{ var _t=(JSON.parse(localStorage.getItem("vocab9e.settings.v1")||"{}")||{}).theme||"auto";
@@ -162,7 +162,7 @@ try{ var _t=(JSON.parse(localStorage.getItem("vocab9e.settings.v1")||"{}")||{}).
 <div class="wrap">
   <header>
     <div class="kicker">Vocabulaire latin</div>
-    <h1>Forum 9ᵉ &amp; 10ᵉ</h1>
+    <h1>Forum 9ᵉ, 10ᵉ &amp; 11.5</h1>
     <p id="subtitle">Entraîne-toi sur les mots du manuel</p>
   </header>
 
@@ -262,7 +262,7 @@ try{ var _t=(JSON.parse(localStorage.getItem("vocab9e.settings.v1")||"{}")||{}).
     </div>
   </section>
 
-  <footer>Application autonome — données Forum 9ᵉ &amp; 10ᵉ embarquées (fonctionne hors-ligne).</footer>
+  <footer>Application autonome — données Forum 9ᵉ, 10ᵉ &amp; 11.5 embarquées (fonctionne hors-ligne).</footer>
 </div>
 
 <script>
@@ -291,7 +291,7 @@ const PLURIEL = {nom:"noms", verbe:"verbes", adjectif:"adjectifs", adverbe:"adve
                  interrogatif:"interrogatifs", locution:"locutions"};
 const ORDRE = ["nom","verbe","adjectif","adverbe","nombre"]; // priorité d'affichage
 const COUNTS = [10,20,30];
-const CL_LABEL = {"9e":"9ᵉ", "10e":"10ᵉ"};
+const CL_LABEL = {"9e":"9ᵉ", "10e":"10ᵉ", "11.5":"11.5"};
 const CLASSES = (VOCAB.classes && VOCAB.classes.length)
   ? VOCAB.classes : [...new Set(ENTREE.map(function(e){ return e.annee||"?"; }))];
 
@@ -371,15 +371,16 @@ function renderTypeList(){
 }
 function updateSubtitle(){
   const n=scopeEntries().length;
-  const cl = SET.classe==="tous" ? "9ᵉ + 10ᵉ" : (CL_LABEL[SET.classe]||SET.classe);
+  const cl = SET.classe==="tous" ? CLASSES.map(function(c){ return CL_LABEL[c]||c; }).join(" + ")
+                                 : (CL_LABEL[SET.classe]||SET.classe);
   document.getElementById("subtitle").textContent =
     `${n} mots · classe ${cl} · ${CATS.length-1} classes grammaticales`;
 }
 
-/* sélecteur de classe (9e / 10e / les deux) */
+/* sélecteur de classe (une option par classe présente dans les données) */
 (function(){
   const opts=CLASSES.map(function(c){ return [c, CL_LABEL[c]||c]; });
-  if(CLASSES.length>1) opts.push(["tous","Les deux"]);
+  if(CLASSES.length>1) opts.push(["tous", CLASSES.length===2 ? "Les deux" : "Toutes les classes"]);
   if(!opts.some(function(o){ return o[0]===SET.classe; })) SET.classe=opts[0][0];
   for(const o of opts){
     const id="class_"+o[0], d=document.createElement("div"); d.className="chk";
