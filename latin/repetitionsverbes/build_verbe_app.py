@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """Génère conjugaisons_verbes.html — application autonome d'entraînement sur
-LES FORMES FLÉCHIES des 5 verbes (AMARE, LEGERE, DELERE, AUDIRE, CAPERE).
+LES FORMES FLÉCHIES de 10 verbes (AMARE, LEGERE, DELERE, AUDIRE, CAPERE + les
+verbes déponents IMITARI, VERERI, UTI, BLANDIRI, PATI).
 
 Principe (miroir de latin/voc/build_vocab_app.py pour le vocabulaire) :
   - un seul fichier HTML, données JSON embarquées, fonctionne hors-ligne ;
@@ -15,7 +16,7 @@ Principe (miroir de latin/voc/build_vocab_app.py pour le vocabulaire) :
   - réglages et progression persistés dans localStorage (aucun serveur).
 
 Écran d'accueil : mode d'apprentissage (QCM = reconnaissance ; Mémoire = rappel
-actif, défaut) · verbe (5 + « tous », défaut tous) · temps
+actif, défaut) · verbe (10 + « les 5 déponents » + « tous », défaut tous) · temps
 (Réguliers = indicatif/subjonctif/impératif/infinitif, ou Tous, défaut
 Réguliers) · voix (actif/passif/tous, défaut tous) · nb questions
 (10/20/30, défaut 20) · entraînement adaptatif · réglages (son, thème).
@@ -43,7 +44,9 @@ import sys
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 ROOT = BASE_DIR                                   # les 5 dossiers de verbes sont voisins
-VERBS = ["AMARE", "LEGERE", "DELERE", "AUDIRE", "CAPERE"]
+VERBS = ["AMARE", "LEGERE", "DELERE", "AUDIRE", "CAPERE",
+         "IMITARI", "VERERI", "UTI", "BLANDIRI", "PATI"]
+DEPONENTS = ["IMITARI", "VERERI", "UTI", "BLANDIRI", "PATI"]   # groupe « déponents »
 OUT = "conjugaisons_verbes.html"
 
 MODES_REGULIERS = ("Ind.", "Subj.", "Imper.", "Inf.")   # « Réguliers »
@@ -100,9 +103,11 @@ def build_memo(entrees):
     for v in VERBS:
         c = MODS[v].CONJUGATIONS
         try:
-            pp = [c["Ind. Present"][1][0], c["Ind. Present"][2][0],
-                  c["Inf. Present"][0][0], c["Ind. Parfait"][1][0],
-                  c["Supin. Accusatif"][0][0]]
+            raw = [c["Ind. Present"][1][0], c["Ind. Present"][2][0],
+                   c["Inf. Present"][0][0], c["Ind. Parfait"][1][0],
+                   c["Supin. Accusatif"][0][0]]
+            # variante courte devant un doublet « x / y » (2e sg des déponents)
+            pp = [x.split(" / ")[0] for x in raw]
         except KeyError as err:
             print(f"  !! {v} : forme principale manquante ({err})", file=sys.stderr)
             continue
@@ -135,8 +140,10 @@ def build():
             print(f"  !! sens français manquant pour {c['v']} (infinitif {c['inf']})",
                   file=sys.stderr); souci += 1
 
-    data = {"verbes": VERBS, "cartes": cartes, "entrees": entrees,
-            "meta": {"source": "gen_<verbe>.py (AMARE, LEGERE, DELERE, AUDIRE, CAPERE)",
+    data = {"verbes": VERBS, "groupes": {"deponents": DEPONENTS},
+            "cartes": cartes, "entrees": entrees,
+            "meta": {"source": "gen_<verbe>.py — verbes actifs (AMARE…CAPERE) "
+                               "+ déponents (IMITARI…PATI)",
                      "nb_formes": len(entrees), "nb_multi": multi}}
     html = TEMPLATE.replace("__DATA__",
                             json.dumps(data, ensure_ascii=False,
@@ -312,7 +319,7 @@ try{ var _t=(JSON.parse(localStorage.getItem("verbes.settings.v1")||"{}")||{}).t
 <div class="wrap">
   <header>
     <div class="kicker">Conjugaisons latines — Forum 9ᵉ &amp; 10ᵉ</div>
-    <h1>AMARE · LEGERE · DELERE · AUDIRE · CAPERE</h1>
+    <h1>AMARE · LEGERE · DELERE · AUDIRE · CAPERE · DÉPONENTS</h1>
     <p id="subtitle">Reconnais chaque forme latine et donne tous ses équivalents français</p>
   </header>
 
@@ -416,6 +423,8 @@ try{ var _t=(JSON.parse(localStorage.getItem("verbes.settings.v1")||"{}")||{}).t
 const DATA = __DATA__;
 const ENTREE = DATA.entrees || [];
 const VERBES = DATA.verbes || [];
+const GRP = DATA.groupes || {};   /* pseudo-verbe → liste de verbes, ex. {deponents:[…]} */
+function verbMatch(v){ const g=GRP[SET.verbe]; return g ? g.indexOf(v)>=0 : v===SET.verbe; }
 
 /* ---- réglages & records persistés (localStorage, 100 % local) ---- */
 const SET_KEY = "verbes.settings.v1", META_KEY = "verbes.meta.v1";
@@ -444,7 +453,7 @@ function matchA(a){
   if(SET.voix==="passif" && a.x!=="pas") return false;
   return true;
 }
-function scopeEntries(){ return SET.verbe==="tous" ? ENTREE : ENTREE.filter(function(e){ return e.a.some(function(an){ return an.v===SET.verbe; }); }); }
+function scopeEntries(){ return SET.verbe==="tous" ? ENTREE : ENTREE.filter(function(e){ return e.a.some(function(an){ return verbMatch(an.v); }); }); }
 function matchEntries(){ return scopeEntries().filter(function(e){ return e.a.some(matchA); }); }
 function correctTrads(e){ const s=new Set(),out=[]; for(const a of e.a){ if(matchA(a)&&a.t&&!s.has(a.t)){ s.add(a.t); out.push(a.t);} } return out; }
 function ownTrads(e){ const s=new Set(); for(const a of e.a){ if(a.t) s.add(a.t); } return s; }
@@ -506,13 +515,13 @@ function weightedSample(items, k, wt){
    Les cartes viennent de build_memo() (formes principales des CONJUGATIONS). */
 function cardW(c){ const s=STATS["card|"+c.v]; if(!s||typeof s.w!=="number") return 1;
   return Math.min(Math.max(s.w,W_MIN),W_MAX); }
-function cardPool(){ return SET.verbe==="tous" ? CARTES.slice() : CARTES.filter(function(c){ return c.v===SET.verbe; }); }
+function cardPool(){ return SET.verbe==="tous" ? CARTES.slice() : CARTES.filter(function(c){ return verbMatch(c.v); }); }
 function recordMemo(c,v){ const id="card|"+c.v; const s=STATS[id]||(STATS[id]={w:1,c:0,e:0});
   if(v==="ok"){ s.w=Math.max(W_MIN,(s.w||1)/4); s.c=(s.c||0)+1; }
   else if(v==="ko"){ s.w=Math.min(W_MAX,(s.w||1)*2); s.e=(s.e||0)+1; }
   s.t=Date.now(); saveStats(); }
 function weakCards(){ return cardPool().filter(function(c){ return cardW(c)>=4; }); }
-/* Les 5 verbes sont peu nombreux → le deck peut répéter une carte pour
+/* Les 10 verbes sont peu nombreux → le deck peut répéter une carte pour
    atteindre le nombre choisi, jamais deux fois de suite. */
 function makeCardDeck(cfg){
   const pool=cardPool();
@@ -546,7 +555,7 @@ function radios(box, name, opts, cur, onpick){
     if(sel){ onpick(sel.value); }
   });
 }
-radios(verbList,"verbe", VERBES.map(v=>[v,v]).concat([["tous","Tous les verbes"]]), SET.verbe,
+radios(verbList,"verbe", VERBES.map(v=>[v,v]).concat([["deponents","⭐ Les 5 déponents"],["tous","Tous les verbes"]]), SET.verbe,
        function(v){ SET.verbe=v; saveSet(); updateSubtitle(); updateWeakBtn(); });
 radios(tempsList,"temps", T_OPTS, SET.temps,
        function(v){ SET.temps=v; saveSet(); updateSubtitle(); updateWeakBtn(); });
@@ -583,7 +592,8 @@ for(const c of COUNTS){
 }
 function updateSubtitle(){
   const n=matchEntries().length;
-  const v = SET.verbe==="tous" ? "tous les verbes" : SET.verbe.toLowerCase();
+  const v = SET.verbe==="tous" ? "tous les verbes"
+        : SET.verbe==="deponents" ? "les 5 déponents" : SET.verbe.toLowerCase();
   const t = T_OPTS.find(o=>o[0]===SET.temps)[1].split(" (")[0].toLowerCase();
   const x = X_OPTS.find(o=>o[0]===SET.voix)[1].toLowerCase();
   document.getElementById("subtitle").textContent =

@@ -8,7 +8,7 @@ autonomes (un seul fichier HTML, données embarquées, fonctionnent hors-ligne).
 | App | URL |
 |---|---|
 | Vocabulaire latin (Forum 9ᵉ/10ᵉ — modes Mémoire (rappel actif : mot minimal → 5 s → fiche complète → auto-évaluation) et QCM latin → français) | <https://adrbaragt.github.io/lapo/> |
-| Conjugaisons des verbes (AMARE, LEGERE, DELERE, AUDIRE, CAPERE — modes Mémoire (lemme → formes principales + sens) et QCM (reconnaissance des formes latines à équivalents multiples)) | <https://adrbaragt.github.io/lapo/verbes/> |
+| Conjugaisons des verbes (10 verbes — AMARE, LEGERE, DELERE, AUDIRE, CAPERE + les déponents IMITARI, VERERI, UTI, BLANDIRI, PATI, avec un groupe « ⭐ Les 5 déponents » en plus de « Tous les verbes » — modes Mémoire (lemme → formes principales + sens) et QCM (reconnaissance des formes latines à équivalents multiples)) | <https://adrbaragt.github.io/lapo/verbes/> |
 | Vocabulaire anglais (Nathan, semaines 10-14, QCM au choix anglais → français, français → anglais ou mélangé) | <https://adrbaragt.github.io/lapo/english/voc/app/> |
 | Verbes irréguliers anglais (140 verbes, QCM français → anglais, les 3 formes dans les 4 propositions, compte à rebours avant les réponses) | <https://adrbaragt.github.io/lapo/english/voc/app/verbes/> |
 
@@ -35,7 +35,9 @@ Les apps anglais lisent les dictionnaires JSON de `english/voc/dictionary/`
   (`gen_<verbe>.py`, `gen_tableau_<verbe>.py`, docs `.md` associés)
 - `latin/repetitionsverbes/IMITARI/`, `VERERI/`, `UTI/`, `BLANDIRI/`, `PATI/` —
   tableaux de conjugaison complets des déponents *imitor*, *vereor*, *utor*,
-  *blandior* et du « mixte » *patior* (formes vérifiées sur le Wiktionnaire)
+  *blandior* et du « mixte » *patior* (formes vérifiées sur le Wiktionnaire) ;
+  le `gen_<inf>.py` de chaque dossier alimente l'app conjugaisons (les 5 verbes
+  y figurent individuellement et en mélange via le groupe « Les 5 déponents »)
 - `latin/repetitionsverbes/TOUS/` — fiches mélangeant les 5 verbes
 - `latin/repetitionsomnis/`, `latin/bachottage/` — fiches noms/adjectifs
 - `latin/voc/` — dictionnaires JSON extraits du manuel Forum
