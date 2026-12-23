@@ -33,6 +33,9 @@ Les apps anglais lisent les dictionnaires JSON de `english/voc/dictionary/`
 
 - `latin/repetitionsverbes/<VERBE>/` — fiches de conjugaison par verbe
   (`gen_<verbe>.py`, `gen_tableau_<verbe>.py`, docs `.md` associés)
+- `latin/repetitionsverbes/IMITARI/`, `VERERI/`, `UTI/`, `BLANDIRI/`, `PATI/` —
+  tableaux de conjugaison complets des déponents *imitor*, *vereor*, *utor*,
+  *blandior* et du « mixte » *patior* (formes vérifiées sur le Wiktionnaire)
 - `latin/repetitionsverbes/TOUS/` — fiches mélangeant les 5 verbes
 - `latin/repetitionsomnis/`, `latin/bachottage/` — fiches noms/adjectifs
 - `latin/voc/` — dictionnaires JSON extraits du manuel Forum
