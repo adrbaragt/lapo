@@ -21,11 +21,12 @@ actif, défaut) · verbe (10 + « les 5 déponents » + « tous », défaut tous
 Réguliers) · voix (actif/passif/tous, défaut tous) · nb questions
 (10/20/30, défaut 20) · entraînement adaptatif · réglages (son, thème).
 
-Mode Mémoire (progression adaptative séparée du QCM) : l'app affiche le verbe
-au minimum (« Amo »), décompte visible de 5 s sautable par un tap, puis la
-fiche complète — « amo, as, amare, amavi, amatum — aimer » — et l'élève se
-note : « acquis » (fréquence ÷4), « revoir » (inchangée) ou « non acquis » (×2).
-Les formes principales viennent des CONJUGATIONS des scripts gen_<verbe>.py.
+Mode Mémoire (progression adaptative séparée du QCM) : l'app tire une forme
+latine au hasard (« amabam », « legemus », « deleam »…), décompte visible de
+5 s sautable par un tap, puis la réponse — temps, personne et tous les
+équivalents français — et l'élève se note : « acquis » (fréquence ÷4),
+« revoir » (inchangée) ou « non acquis » (×2). Les filtres verbe/temps/voix
+s'appliquent aussi au mode Mémoire (une forme ratée revient plus souvent).
 
 Les formes, analyses et traductions viennent des scripts gen_<verbe>.py des
 répertoires voisins (source unique de vérité : rien n'est dupliqué ici).
@@ -95,31 +96,6 @@ def build_entries():
 MODS = {v: _load(v) for v in VERBS}
 
 
-def build_memo(entrees):
-    """Cartes du mode Mémoire : lemme → 5 formes principales + sens français.
-    Tout est dérivé des scripts gen_<verbe>.py : les formes viennent des mêmes
-    CONJUGATIONS que les fiches PDF, le sens de la traduction de l'infinitif."""
-    cartes = []
-    for v in VERBS:
-        c = MODS[v].CONJUGATIONS
-        try:
-            raw = [c["Ind. Present"][1][0], c["Ind. Present"][2][0],
-                   c["Inf. Present"][0][0], c["Ind. Parfait"][1][0],
-                   c["Supin. Accusatif"][0][0]]
-            # variante courte devant un doublet « x / y » (2e sg des déponents)
-            pp = [x.split(" / ")[0] for x in raw]
-        except KeyError as err:
-            print(f"  !! {v} : forme principale manquante ({err})", file=sys.stderr)
-            continue
-        inf = pp[2]
-        trad = next((a["t"] for e in entrees if e["f"] == inf for a in e["a"]
-                     if a["v"] == v and a["x"] == "act"
-                     and a["l"].startswith("Inf. Present")), None)
-        cartes.append({"v": v, "w": pp[0][:1].upper() + pp[0][1:], "inf": inf,
-                       "pp": ", ".join(pp), "trad": trad})
-    return cartes
-
-
 def build():
     entrees = build_entries()
 
@@ -134,14 +110,8 @@ def build():
                       file=sys.stderr); souci += 1
     multi = sum(1 for e in entrees if len({a['t'] for a in e['a']}) > 1)
 
-    cartes = build_memo(entrees)
-    for c in cartes:
-        if not c["trad"]:
-            print(f"  !! sens français manquant pour {c['v']} (infinitif {c['inf']})",
-                  file=sys.stderr); souci += 1
-
     data = {"verbes": VERBS, "groupes": {"deponents": DEPONENTS},
-            "cartes": cartes, "entrees": entrees,
+            "entrees": entrees,
             "meta": {"source": "gen_<verbe>.py — verbes actifs (AMARE…CAPERE) "
                                "+ déponents (IMITARI…PATI)",
                      "nb_formes": len(entrees), "nb_multi": multi}}
@@ -161,8 +131,7 @@ def build():
     with open(os.path.join(raccourci, "index.html"), "w", encoding="utf-8") as f:
         f.write(html)
     print(f"✔ {OUT} généré ({len(html):,} octets) + app/index.html + verbes/index.html — "
-          f"{len(entrees)} formes, {multi} formes à équivalents multiples, "
-          f"{len(cartes)} cartes Mémoire"
+          f"{len(entrees)} formes (QCM + Mémoire), {multi} formes à équivalents multiples"
           + (f" — {souci} SOUCI(S)" if souci else ""))
 
 
@@ -431,7 +400,6 @@ const SET_KEY = "verbes.settings.v1", META_KEY = "verbes.meta.v1";
 function readJSON(k){ try{ return JSON.parse(localStorage.getItem(k)||"{}")||{}; }catch(e){ return {}; } }
 let SET  = Object.assign({sound:true, theme:"auto", verbe:"tous", temps:"reg", voix:"tous", mode:"memoire"}, readJSON(SET_KEY));
 let META = Object.assign({bestStreak:0}, readJSON(META_KEY));
-const CARTES = DATA.cartes || [];   /* mode Mémoire : lemme → formes principales + sens */
 function saveSet(){ try{ localStorage.setItem(SET_KEY, JSON.stringify(SET)); }catch(e){} }
 function saveMeta(){ try{ localStorage.setItem(META_KEY, JSON.stringify(META)); }catch(e){} }
 function applyTheme(){
@@ -511,27 +479,27 @@ function weightedSample(items, k, wt){
   return out;
 }
 
-/* ---- mode Mémoire : une carte = un verbe (lemme minimal → fiche complète) ----
-   Les cartes viennent de build_memo() (formes principales des CONJUGATIONS). */
-function cardW(c){ const s=STATS["card|"+c.v]; if(!s||typeof s.w!=="number") return 1;
+/* ---- mode Mémoire : une carte = une forme latine tirée au hasard ----
+   Le pool = les entrées filtrées par verbe/temps/voix (les mêmes qu'au QCM). */
+function cardW(c){ const s=STATS["form|"+c.f]; if(!s||typeof s.w!=="number") return 1;
   return Math.min(Math.max(s.w,W_MIN),W_MAX); }
-function cardPool(){ return SET.verbe==="tous" ? CARTES.slice() : CARTES.filter(function(c){ return verbMatch(c.v); }); }
-function recordMemo(c,v){ const id="card|"+c.v; const s=STATS[id]||(STATS[id]={w:1,c:0,e:0});
+function cardPool(){ return matchEntries(); }
+function recordMemo(c,v){ const id="form|"+c.f; const s=STATS[id]||(STATS[id]={w:1,c:0,e:0});
   if(v==="ok"){ s.w=Math.max(W_MIN,(s.w||1)/4); s.c=(s.c||0)+1; }
   else if(v==="ko"){ s.w=Math.min(W_MAX,(s.w||1)*2); s.e=(s.e||0)+1; }
   s.t=Date.now(); saveStats(); }
 function weakCards(){ return cardPool().filter(function(c){ return cardW(c)>=4; }); }
-/* Les 10 verbes sont peu nombreux → le deck peut répéter une carte pour
-   atteindre le nombre choisi, jamais deux fois de suite. */
+/* Si le pool est plus petit que le nombre choisi → le deck répète des formes
+   pour l'atteindre, jamais deux fois de suite. */
 function makeCardDeck(cfg){
   const pool=cardPool();
   if(!pool.length) return [];
   const adaptive = cfg.adaptive && trackedCount()>0;
   const out=[];
   while(out.length<cfg.count){
-    const batch = adaptive ? weightedSample(pool, pool.length, cardW) : shuffle(pool.slice());
+    const batch = adaptive ? weightedSample(pool.slice(), pool.length, cardW) : shuffle(pool.slice());
     if(!batch.length) break;
-    if(out.length && batch.length>1 && batch[0].v===out[out.length-1].v) batch.push(batch.shift());
+    if(out.length && batch.length>1 && batch[0].f===out[out.length-1].f) batch.push(batch.shift());
     for(const c of batch){ if(out.length<cfg.count) out.push(c); }
   }
   return out;
@@ -562,7 +530,7 @@ radios(tempsList,"temps", T_OPTS, SET.temps,
 radios(voixList,"voix", X_OPTS, SET.voix,
        function(v){ SET.voix=v; saveSet(); updateSubtitle(); updateWeakBtn(); });
 /* sélecteur de mode : QCM (reconnaissance) ou Mémoire (rappel actif).
-   Défaut : Mémoire — l'élève reformule les formes principales, puis s'auto-évalue. */
+   Défaut : Mémoire — l'élève répond temps, personne et sens, puis s'auto-évalue. */
 const modeList=document.getElementById("modeList");
 if(SET.mode!=="qcm" && SET.mode!=="memoire") SET.mode="memoire";
 radios(modeList,"mode", [["qcm","❓ QCM"],["memoire","🧠 Mémoire"]], SET.mode,
@@ -573,16 +541,12 @@ function isMemo(){ return SET.mode==="memoire"; }
 function updateModeHints(){
   const mh=document.getElementById("modeHint");
   if(mh) mh.textContent = isMemo()
-    ? "L'app affiche le verbe au minimum (ex. « Amo »). Tu reformules les 5 formes principales et le sens dans ta tête, le décompte de 5 s passe, la fiche complète s'affiche — tu te notes."
+    ? "L'app tire une forme latine au hasard (ex. « amabam »). Tu donnes temps, personne et sens dans ta tête, le décompte de 5 s passe, la réponse s'affiche — tu te notes."
     : "L'app affiche une forme latine complète, tu reconnais tous ses équivalents français.";
   const ah=document.getElementById("adaptHint");
   if(ah) ah.textContent = isMemo()
-    ? "« Acquis » divise la fréquence d'un verbe par 4, « Non acquis » la double — « Revoir » ne change rien."
+    ? "« Acquis » divise la fréquence d'une forme par 4, « Non acquis » la double — « Revoir » ne change rien."
     : "Chaque erreur double la fréquence d'une forme, chaque réussite la divise par deux — jusqu'à 10× moins souvent pour une forme bien acquise.";
-  /* les filtres « temps » et « voix » ne concernent que le QCM */
-  const ft=document.getElementById("fsTemps"), fv=document.getElementById("fsVoix");
-  if(ft) ft.classList.toggle("hidden", isMemo());
-  if(fv) fv.classList.toggle("hidden", isMemo());
 }
 for(const c of COUNTS){
   const id="count_"+c;
@@ -802,17 +766,17 @@ function validate(){
   schedule(next, 3000); // 3 s d'affichage — SAUTABLE par un tap
 }
 /* ---- machine du mode Mémoire ----
-   verbe minimal → décompte visible de 5 s (sautable par un tap) → révélation
-   des formes principales + du sens → 3 boutons de verdict (auto-évaluation). */
+   forme latine au hasard → décompte visible de 5 s (sautable par un tap) →
+   révélation temps + personne + traductions → 3 boutons de verdict. */
 function stopCount(){ if(memoTimer){ clearInterval(memoTimer); memoTimer=null; } }
 function askCard(){
   unschedule(); stopCount(); locked=false; phase="count";
   const c=deck[idx];
-  document.getElementById("qCount").textContent=`Carte ${idx+1} / ${deck.length}`;
-  document.getElementById("qType").textContent=c.v;
+  document.getElementById("qCount").textContent=`Forme ${idx+1} / ${deck.length}`;
+  document.getElementById("qType").textContent=verbsOf(c);
   document.getElementById("progBar").style.width=(100*idx/deck.length)+"%";
   document.getElementById("qPos").textContent="Rappel actif";
-  document.getElementById("qLatin").textContent=c.w;
+  document.getElementById("qLatin").textContent=c._disp||c.f;
   const fb=document.getElementById("feedback"); fb.textContent=""; fb.className="feedback";
   document.getElementById("think").classList.add("hidden");
   const optsBox=document.getElementById("opts"); optsBox.classList.add("hidden"); optsBox.classList.remove("locked"); optsBox.innerHTML="";
@@ -820,7 +784,7 @@ function askCard(){
   document.getElementById("memoReveal").classList.add("hidden"); document.getElementById("memoReveal").innerHTML="";
   document.getElementById("memoBtns").classList.add("hidden");
   document.getElementById("memoCount").classList.remove("hidden");
-  setHint("👆 Touche pour révéler la réponse");
+  setHint("👆 Temps, personne, sens… puis touche pour révéler");
   countStartedAt=Date.now();   // protège le début du décompte des taps « continuer »
   startCount(5);
 }
@@ -840,14 +804,19 @@ function revealCard(){
   stopCount(); phase="answer";
   document.getElementById("memoCount").classList.add("hidden");
   const c=deck[idx];
-  /* les formes principales complètes, en grand ; le sens en dessous */
-  document.getElementById("qLatin").textContent=c.pp;
+  /* la forme reste affichée en grand ; la révélation détaille chaque analyse
+     (formes ambiguës → une ligne par interprétation) */
   const box=document.getElementById("memoReveal"); box.innerHTML="";
-  const row=document.createElement("div"); row.className="mrow";
-  const la=document.createElement("span"); la.className="la"; la.textContent=c.v.toLowerCase();
-  const fr=document.createElement("span"); fr.className="fr"; fr.textContent=c.trad;
-  row.appendChild(la); row.appendChild(fr); box.appendChild(row);
-  box.classList.remove("hidden");          // le sens doit être visible
+  const seen=new Set();
+  for(const a of c.a){
+    if(!matchA(a)) continue;
+    const cle=a.l+"|"+a.t; if(seen.has(cle)) continue; seen.add(cle);
+    const row=document.createElement("div"); row.className="mrow";
+    const la=document.createElement("span"); la.className="la"; la.textContent=a.l;
+    const fr=document.createElement("span"); fr.className="fr"; fr.textContent=a.t;
+    row.appendChild(la); row.appendChild(fr); box.appendChild(row);
+  }
+  box.classList.remove("hidden");          // la réponse doit être visible
   document.getElementById("memoBtns").classList.remove("hidden");
   setHint("");
 }
@@ -863,10 +832,10 @@ function memoVerdict(v){
     fb.textContent="✅ Bien !"; fb.className="feedback good";
   }else if(v==="warn"){
     nWarn++;
-    fb.textContent="👀 À revoir — le verbe garde sa fréquence habituelle."; fb.className="feedback";
+    fb.textContent="👀 À revoir — la forme garde sa fréquence habituelle."; fb.className="feedback";
   }else{
     nKo++; streak=0; memoMisses.push(c);
-    fb.textContent="❌ Non acquis — le verbe reviendra plus souvent."; fb.className="feedback bad";
+    fb.textContent="❌ Non acquis — la forme reviendra plus souvent."; fb.className="feedback bad";
   }
   updateStreak();
   if(v==="ok") beep(true); else if(v==="ko") beep(false);
@@ -905,13 +874,8 @@ function finish(){
       const li=document.createElement("li");
       const la=document.createElement("span"); la.className="la";
       const fr=document.createElement("span"); fr.className="fr";
-      if(isMemo()){
-        la.textContent=m.w;
-        fr.textContent=`${m.pp} — ${m.trad}`;
-      }else{
-        la.textContent=m._disp||m.f;
-        fr.textContent=[...ownTrads(m)].join(" · ");
-      }
+      la.textContent=m._disp||m.f;
+      fr.textContent=[...ownTrads(m)].join(" · ");
       li.appendChild(la); li.appendChild(fr); ul.appendChild(li);
     }
     if(list.length>20){
@@ -941,8 +905,8 @@ document.addEventListener("click", function(){
 });
 function updateProgStatus(){ const el=document.getElementById("progStatus"); if(!el) return; const t=trackedCount();
   if(isMemo()){
-    el.textContent = "Mode Mémoire — " + (t===0 ? "aucun historique : les verbes sont tirés au hasard. Les verbes ratés seront privilégiés, les verbes réussis écartés."
-      : `${t} verbe(s) suivi(s) · ${weakCount()} fragile(s) (proposé(s) plus souvent) · ${masteredCount()} bien acquis (proposé(s) moins souvent).`);
+    el.textContent = "Mode Mémoire — " + (t===0 ? "aucun historique : les formes sont tirées au hasard. Les formes ratées seront privilégiées, les formes réussies écartées."
+      : `${t} forme(s) suivie(s) · ${weakCount()} fragile(s) (proposée(s) plus souvent) · ${masteredCount()} bien acquise(s) (proposée(s) moins souvent).`);
     return;
   }
   el.textContent = "Mode QCM — " + (t===0 ? "aucun historique : les questions sont tirées au hasard. Les formes ratées seront privilégiées, les formes réussies écartées."
