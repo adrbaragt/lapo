@@ -13,7 +13,8 @@ import json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 # Dictionnaires à embarquer (le 10e est optionnel : ignoré s'il est absent)
-SRCS = ["dico_latin_forum9.json", "dico_latin_forum10.json", "dico_latin_11_5.json"]
+SRCS = ["dico_latin_forum9.json", "dico_latin_forum10.json", "dico_latin_11_5.json",
+        "dico_latin_11_6.json"]
 OUT = "vocabulaire_9e-10e.html"
 
 TEMPLATE = r"""<!DOCTYPE html>
@@ -30,7 +31,7 @@ TEMPLATE = r"""<!DOCTYPE html>
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#eef2ff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b1120" media="(prefers-color-scheme: dark)">
-<title>Latin 9ᵉ, 10ᵉ &amp; 11.5 — Vocabulaire</title>
+<title>Latin 9ᵉ, 10ᵉ &amp; 11.5-11.6 — Vocabulaire</title>
 <script>
 /* Applique le thème AVANT le premier rendu (évite le flash clair/sombre) */
 try{ var _t=(JSON.parse(localStorage.getItem("vocab9e.settings.v1")||"{}")||{}).theme||"auto";
@@ -162,7 +163,7 @@ try{ var _t=(JSON.parse(localStorage.getItem("vocab9e.settings.v1")||"{}")||{}).
 <div class="wrap">
   <header>
     <div class="kicker">Vocabulaire latin</div>
-    <h1>Forum 9ᵉ, 10ᵉ &amp; 11.5</h1>
+    <h1>Forum 9ᵉ, 10ᵉ &amp; 11.5-11.6</h1>
     <p id="subtitle">Entraîne-toi sur les mots du manuel</p>
   </header>
 
@@ -262,7 +263,7 @@ try{ var _t=(JSON.parse(localStorage.getItem("vocab9e.settings.v1")||"{}")||{}).
     </div>
   </section>
 
-  <footer>Application autonome — données Forum 9ᵉ, 10ᵉ &amp; 11.5 embarquées (fonctionne hors-ligne).</footer>
+  <footer>Application autonome — données Forum 9ᵉ, 10ᵉ, 11.5 &amp; 11.6 embarquées (fonctionne hors-ligne).</footer>
 </div>
 
 <script>
@@ -270,9 +271,9 @@ const VOCAB = __VOCAB_DATA__;
 const ENTREE = VOCAB.entrees || [];
 
 /* ---- réglages & records persistés (localStorage, 100 % local) ---- */
-const SET_KEY = "vocab9e.settings.v2", META_KEY = "vocab9e.meta.v1";
+const SET_KEY = "vocab9e.settings.v3", META_KEY = "vocab9e.meta.v1";
 function readJSON(k){ try{ return JSON.parse(localStorage.getItem(k)||"{}")||{}; }catch(e){ return {}; } }
-let SET  = Object.assign({sound:true, theme:"auto", classe:"11.5", mode:"memoire"}, readJSON(SET_KEY));
+let SET  = Object.assign({sound:true, theme:"auto", classe:"11.6", mode:"memoire"}, readJSON(SET_KEY));
 let META = Object.assign({bestStreak:0}, readJSON(META_KEY));
 function saveSet(){ try{ localStorage.setItem(SET_KEY, JSON.stringify(SET)); }catch(e){} }
 function saveMeta(){ try{ localStorage.setItem(META_KEY, JSON.stringify(META)); }catch(e){} }
@@ -291,7 +292,7 @@ const PLURIEL = {nom:"noms", verbe:"verbes", adjectif:"adjectifs", adverbe:"adve
                  interrogatif:"interrogatifs", locution:"locutions"};
 const ORDRE = ["nom","verbe","adjectif","adverbe","nombre"]; // priorité d'affichage
 const COUNTS = [10,20,30];
-const CL_LABEL = {"9e":"9ᵉ", "10e":"10ᵉ", "11.5":"11.5"};
+const CL_LABEL = {"9e":"9ᵉ", "10e":"10ᵉ", "11.5":"11.5", "11.6":"11.6"};
 const CLASSES = (VOCAB.classes && VOCAB.classes.length)
   ? VOCAB.classes : [...new Set(ENTREE.map(function(e){ return e.annee||"?"; }))];
 

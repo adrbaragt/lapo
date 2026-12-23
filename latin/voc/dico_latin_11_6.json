@@ -1,0 +1,312 @@
+{
+ "meta": {
+  "source": "Vocabulaire latin — Forum 11.6 (voc11_6.pdf)",
+  "description": "Dictionnaire latin-français de la liste « Mots à retenir » 11.6 (fichier voc11_6.pdf, scan 1 page).",
+  "nb_entrees": 27,
+  "types": ["verbe", "nom", "adjectif", "adverbe", "conjonction"],
+  "note": "Entrées transcrites depuis le scan voc11_6.pdf ; les précisions syntaxiques (+ abl., + subj., + ind., etc.) sont conservées telles quelles dans « forme ». « cognovi » (parfait à sens présent) et « fit ut » (construction impersonnelle de fio) sont des cartes distinctes, comme sur la fiche.",
+  "classe": "11.6",
+  "annee": "11.6",
+  "forum": "Forum 11.6",
+  "champ_ajoute": "Chaque entrée porte « annee » (11.6) et « vocabulaire » (1 = la fiche « Mots à retenir »)."
+ },
+ "entrees": [
+  {
+   "type": "verbe",
+   "lemme": "cogito",
+   "conjugaison": "1re conjugaison",
+   "formes_principales": "cogito, -as, -are, -avi, -atum",
+   "traduction_fr": "penser, réfléchir",
+   "page_source": 1,
+   "annee": "11.6",
+   "vocabulaire": 1,
+   "forme": "cogito, -as, -are, -avi, -atum"
+  },
+  {
+   "type": "verbe",
+   "lemme": "cognosco",
+   "conjugaison": "3e conjugaison",
+   "formes_principales": "cognosco, -is, -ere, -novi, -nitum",
+   "traduction_fr": "apprendre à connaître, prendre connaissance de",
+   "page_source": 1,
+   "annee": "11.6",
+   "vocabulaire": 1,
+   "forme": "cognosco, -is, -ere, -novi, -nitum"
+  },
+  {
+   "type": "verbe",
+   "lemme": "cognovi",
+   "conjugaison": "parfait à sens présent (cognosco)",
+   "formes_principales": "cognovi, -isti, cognovisse",
+   "traduction_fr": "savoir, connaître",
+   "page_source": 1,
+   "annee": "11.6",
+   "vocabulaire": 1,
+   "forme": "cognovi, -isti, cognovisse"
+  },
+  {
+   "type": "verbe",
+   "lemme": "egeo",
+   "conjugaison": "2e conjugaison",
+   "formes_principales": "egeo, -es, -ere, -ui",
+   "traduction_fr": "avoir besoin de, manquer de",
+   "page_source": 1,
+   "annee": "11.6",
+   "vocabulaire": 1,
+   "forme": "egeo, -es, -ere, -ui, — (+ abl.)"
+  },
+  {
+   "type": "verbe",
+   "lemme": "fio",
+   "conjugaison": "irrégulière (passif de facio)",
+   "formes_principales": "fio, fis, fieri, factus sum",
+   "traduction_fr": "être fait; devenir",
+   "page_source": 1,
+   "annee": "11.6",
+   "vocabulaire": 1,
+   "forme": "fio, fis, fieri, factus sum"
+  },
+  {
+   "type": "verbe",
+   "lemme": "fit ut",
+   "conjugaison": "construction impersonnelle (de fio)",
+   "formes_principales": "fit ut / ut non + subj.",
+   "traduction_fr": "il arrive que",
+   "page_source": 1,
+   "annee": "11.6",
+   "vocabulaire": 1,
+   "forme": "fit ut / ut non + subj."
+  },
+  {
+   "type": "verbe",
+   "lemme": "judico",
+   "conjugaison": "1re conjugaison",
+   "formes_principales": "judico, -as, -are, -avi, -atum",
+   "traduction_fr": "juger",
+   "page_source": 1,
+   "annee": "11.6",
+   "vocabulaire": 1,
+   "forme": "judico, -as, -are, -avi, -atum"
+  },
+  {
+   "type": "verbe",
+   "lemme": "taceo",
+   "conjugaison": "2e conjugaison",
+   "formes_principales": "taceo, -es, -ere, tacui, tacitum",
+   "traduction_fr": "se taire; taire (qqch)",
+   "page_source": 1,
+   "annee": "11.6",
+   "vocabulaire": 1,
+   "forme": "taceo, -es, -ere, tacui, tacitum"
+  },
+  {
+   "type": "nom",
+   "lemme": "carmen",
+   "genitif": "inis",
+   "declinaison": 3,
+   "genre": "neutre",
+   "traduction_fr": "le poème",
+   "page_source": 1,
+   "annee": "11.6",
+   "vocabulaire": 1,
+   "forme": "carmen, carminis, n."
+  },
+  {
+   "type": "nom",
+   "lemme": "cursus",
+   "genitif": "i",
+   "declinaison": 2,
+   "genre": "masculin",
+   "traduction_fr": "la course",
+   "page_source": 1,
+   "annee": "11.6",
+   "vocabulaire": 1,
+   "forme": "cursus, -us, m."
+  },
+  {
+   "type": "nom",
+   "lemme": "discipulus",
+   "genitif": "i",
+   "declinaison": 2,
+   "genre": "masculin",
+   "traduction_fr": "l'élève",
+   "page_source": 1,
+   "annee": "11.6",
+   "vocabulaire": 1,
+   "forme": "discipulus, -i, m."
+  },
+  {
+   "type": "nom",
+   "lemme": "imago",
+   "genitif": "inis",
+   "declinaison": 3,
+   "genre": "féminin",
+   "traduction_fr": "le portrait; l'image",
+   "page_source": 1,
+   "annee": "11.6",
+   "vocabulaire": 1,
+   "forme": "imago, imaginis, f."
+  },
+  {
+   "type": "nom",
+   "lemme": "laetitia",
+   "genitif": "ae",
+   "declinaison": 1,
+   "genre": "féminin",
+   "traduction_fr": "la joie",
+   "page_source": 1,
+   "annee": "11.6",
+   "vocabulaire": 1,
+   "forme": "laetitia, -ae, f."
+  },
+  {
+   "type": "nom",
+   "lemme": "magister",
+   "genitif": "i",
+   "declinaison": 2,
+   "genre": "masculin",
+   "traduction_fr": "le maître (d'école)",
+   "page_source": 1,
+   "annee": "11.6",
+   "vocabulaire": 1,
+   "forme": "magister, -tri, m."
+  },
+  {
+   "type": "nom",
+   "lemme": "nobilitas",
+   "genitif": "atis",
+   "declinaison": 3,
+   "genre": "féminin",
+   "traduction_fr": "la noblesse",
+   "page_source": 1,
+   "annee": "11.6",
+   "vocabulaire": 1,
+   "forme": "nobilitas, -atis, f."
+  },
+  {
+   "type": "nom",
+   "lemme": "odium",
+   "genitif": "ii",
+   "declinaison": 2,
+   "genre": "neutre",
+   "traduction_fr": "la haine",
+   "page_source": 1,
+   "annee": "11.6",
+   "vocabulaire": 1,
+   "forme": "odium, odii, n."
+  },
+  {
+   "type": "nom",
+   "lemme": "ordo",
+   "genitif": "inis",
+   "declinaison": 3,
+   "genre": "masculin",
+   "traduction_fr": "l'ordre; le rang; la classe",
+   "page_source": 1,
+   "annee": "11.6",
+   "vocabulaire": 1,
+   "forme": "ordo, ordinis, m."
+  },
+  {
+   "type": "nom",
+   "lemme": "quies",
+   "genitif": "etis",
+   "declinaison": 3,
+   "genre": "féminin",
+   "traduction_fr": "le repos",
+   "page_source": 1,
+   "annee": "11.6",
+   "vocabulaire": 1,
+   "forme": "quies, quietis, f."
+  },
+  {
+   "type": "adjectif",
+   "lemme": "plerique",
+   "type_declinaison": "adjectif pronominal, usité seulement au pluriel (1re-2e décl.)",
+   "traduction_fr": "la plupart",
+   "page_source": 1,
+   "annee": "11.6",
+   "vocabulaire": 1,
+   "forme": "plerique, pleraeque, pleraque"
+  },
+  {
+   "type": "adjectif",
+   "lemme": "securus",
+   "type_declinaison": "adjectif à 3 terminaisons (1re-2e décl.)",
+   "traduction_fr": "en sécurité, sûr",
+   "page_source": 1,
+   "annee": "11.6",
+   "vocabulaire": 1,
+   "forme": "securus, -a, -um"
+  },
+  {
+   "type": "adjectif",
+   "lemme": "tristis",
+   "type_declinaison": "adjectif à 2 terminaisons (3e décl.)",
+   "traduction_fr": "triste; sinistre",
+   "page_source": 1,
+   "annee": "11.6",
+   "vocabulaire": 1,
+   "forme": "tristis, -is, -e"
+  },
+  {
+   "type": "adjectif",
+   "lemme": "velox",
+   "type_declinaison": "adjectif à 1 terminaison (3e décl., 3 genres)",
+   "traduction_fr": "rapide, agile",
+   "page_source": 1,
+   "annee": "11.6",
+   "vocabulaire": 1,
+   "forme": "velox, velocis, 3 g."
+  },
+  {
+   "type": "adjectif",
+   "lemme": "vicinus",
+   "type_declinaison": "adjectif à 3 terminaisons (1re-2e décl.)",
+   "traduction_fr": "voisin",
+   "page_source": 1,
+   "annee": "11.6",
+   "vocabulaire": 1,
+   "forme": "vicinus, -a, -um"
+  },
+  {
+   "type": "adverbe",
+   "lemme": "denique",
+   "traduction_fr": "enfin",
+   "page_source": 1,
+   "annee": "11.6",
+   "vocabulaire": 1,
+   "forme": "denique"
+  },
+  {
+   "type": "adverbe",
+   "lemme": "tantum",
+   "traduction_fr": "seulement; autant",
+   "page_source": 1,
+   "annee": "11.6",
+   "vocabulaire": 1,
+   "forme": "tantum"
+  },
+  {
+   "type": "conjonction",
+   "lemme": "vel",
+   "sous_type": "coordonnante",
+   "traduction_fr": "ou, ou bien",
+   "page_source": 1,
+   "annee": "11.6",
+   "vocabulaire": 1,
+   "forme": "vel"
+  },
+  {
+   "type": "conjonction",
+   "lemme": "cum",
+   "sous_type": "subordonnante",
+   "note": "+ indicatif",
+   "traduction_fr": "quand, lorsque",
+   "page_source": 1,
+   "annee": "11.6",
+   "vocabulaire": 1,
+   "forme": "cum + ind."
+  }
+ ]
+}
